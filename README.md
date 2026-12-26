@@ -1,8 +1,10 @@
 # ATLAS — Sport & Nutrition
 
-Version de référence : **V1.9.2 — correctifs visuels**, interface validée. Cette version sépare le code et les médias, sans ajout fonctionnel.
+Version de référence : **V1.10 — groupes musculaires**, intégrée à la V1.9.2 validée.
 
 Bandeaux Accueil et Mon programme : photographie panoramique unique, texte HTML en surimpression et aucun effet de fusion. Titre du coach : contour de focus parasite supprimé.
+
+Musculation → Bibliothèque d’exercices : sept groupes historiques (Pectoraux, Dos, Épaules, Biceps, Triceps, Jambes, Abdominaux), chacun avec une photo unique et le libellé superposé. Les cartes ouvrent une page de groupe réservée aux futures fiches. Aucun exercice ni programme n’a été inventé pour remplir ces pages.
 
 ## Démarrer
 Ouvrir `index.html` dans un navigateur moderne, en conservant les fichiers au même niveau. Pour publier sur GitHub Pages : Settings → Pages → Deploy from a branch → main → / (root) → Save. À faire après l'ajout des fichiers.
@@ -13,7 +15,8 @@ Tous les fichiers sont à la racine du dépôt pour rester compatibles avec le d
 - `base.css`, `app.css`, `hub.css` : styles de base, accueil et univers musculation.
 - `app.js`, `intro.js`, `coach.js` : logique du profil, de la navigation, de l'introduction et du coach.
 - `catalogues.js` : options du questionnaire et configuration des univers.
-- Médias `*.webp`, `*.jpg`, `*.woff`, `*.mp3` : images, polices et sons. Les médias utilisés sont ceux de la V1.9.
+- `muscles.js` : identifiants stables, noms et images des groupes ; `muscles.css` : grille et page de groupe. Les futurs exercices seront reliés à leur identifiant de groupe.
+- Médias `*.webp`, `*.jpg`, `*.woff`, `*.mp3` : images, polices et sons. Les médias déjà présents sont conservés et les sept photos de groupe sont ajoutées.
 - `test_hub.cjs` : contrôle automatisé de la logique (profil fictif, navigation, musculation, import de profil et réinitialisation). Lancer `node test_hub.cjs` avec Node.js. Ne remplace pas un essai dans le navigateur.
 
 ## Données et prochaines étapes
