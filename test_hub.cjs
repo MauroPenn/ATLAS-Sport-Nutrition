@@ -1,10 +1,10 @@
 const fs=require('fs'),vm=require('vm'),assert=require('assert');
 const path=require('path');
-const root=path.resolve(__dirname,'..');
+const root=__dirname;
 const read=f=>fs.readFileSync(path.join(root,f),'utf8');
 const html=read('index.html');
-const catalogue=read('data/catalogues.js');
-const scripts=['app','intro','coach'].map(n=>[null,read('js/'+n+'.js')]);
+const catalogue=read('catalogues.js');
+const scripts=['app','intro','coach'].map(n=>[null,read(n+'.js')]);
 assert.equal([...html.matchAll(/<script src="[^"]+"><\/script>/g)].length,4);
 assert(!html.includes('id="introSkip"'));
 const store=new Map(), listeners={}, elements=new Map(), body={appendChild(){}};

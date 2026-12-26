@@ -1,17 +1,18 @@
 # ATLAS — Sport & Nutrition
 
-Version de référence : **V1.9**, interface validée. Cette version sépare le code et les médias, sans ajout fonctionnel.
+Version de référence : **V1.9.1 — correctif de déploiement**, interface validée. Cette version sépare le code et les médias, sans ajout fonctionnel.
 
 ## Démarrer
-Ouvrir `index.html` dans un navigateur moderne, en gardant les dossiers à leurs emplacements. Pour publier sur GitHub Pages : Settings → Pages → Deploy from a branch → main → / (root) → Save. À faire après l'ajout des fichiers.
+Ouvrir `index.html` dans un navigateur moderne, en conservant les fichiers au même niveau. Pour publier sur GitHub Pages : Settings → Pages → Deploy from a branch → main → / (root) → Save. À faire après l'ajout des fichiers.
 
 ## Organisation
+Tous les fichiers sont à la racine du dépôt pour rester compatibles avec le dépôt manuel par glisser-déposer. Les styles, le code, la configuration et les médias restent séparés.
 - `index.html` : structure de la page, introduction et écrans.
-- `styles/` : styles de base, accueil et univers musculation.
-- `js/` : logique du profil, de la navigation, de l'introduction et du coach.
-- `data/catalogues.js` : options du questionnaire et configuration des univers.
-- `assets/` : images, polices et sons. Les médias utilisés sont ceux de la V1.9.
-- `tests/test_hub.cjs` : contrôle automatisé de la logique (profil fictif, navigation, musculation, import de profil et réinitialisation). Lancer `node tests/test_hub.cjs` avec Node.js. Ne remplace pas un essai dans le navigateur.
+- `base.css`, `app.css`, `hub.css` : styles de base, accueil et univers musculation.
+- `app.js`, `intro.js`, `coach.js` : logique du profil, de la navigation, de l'introduction et du coach.
+- `catalogues.js` : options du questionnaire et configuration des univers.
+- Médias `*.webp`, `*.jpg`, `*.woff`, `*.mp3` : images, polices et sons. Les médias utilisés sont ceux de la V1.9.
+- `test_hub.cjs` : contrôle automatisé de la logique (profil fictif, navigation, musculation, import de profil et réinitialisation). Lancer `node test_hub.cjs` avec Node.js. Ne remplace pas un essai dans le navigateur.
 
 ## Données et prochaines étapes
 Le profil reste stocké sur l'appareil (localStorage). Exporter un profil depuis un ancien emplacement puis l'importer sur le nouvel emplacement si nécessaire ; ne jamais déposer un profil personnel sur GitHub. Pas encore de synchronisation, de moteur IA connecté ou de bibliothèque complète d'exercices et recettes. Les futurs catalogues et médias seront ajoutés à part.

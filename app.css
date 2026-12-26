@@ -1,4 +1,4 @@
-:root{--sport-image:url(../assets/images/sport-univers.webp);--chef-image:url(../assets/images/chef-atlas.webp)}
+:root{--sport-image:url(sport-univers.webp);--chef-image:url(chef-atlas.webp)}
 /* ATLAS 1.8 — completed-profile application shell. Onboarding styles remain unchanged. */
 .shell.app-shell{display:block;max-width:1390px}
 .app-shell>.left{display:none}

@@ -2,7 +2,7 @@
 (() => {
 'use strict';
 const KEY='atlas.sport.profile.v1';
-const PHOTO='assets/images/athlete-profil.jpg';
+const PHOTO='athlete-profil.jpg';
 const STEPS=['Identité','Objectifs','Rythme sportif','Environnement','Précautions','Récapitulatif'];
 const DURATIONS=['15-30','30-45','45-60','60-75','75-90'];
 const LEGACY_DURATIONS={'20':'15-30','30':'30-45','45':'45-60','60':'60-75','75':'75-90'};
@@ -67,7 +67,7 @@ function stepContent(){
  default:return title('Récapitulatif','Ton profil, en un coup d’œil.','Vérifie tes réponses. Tu pourras les modifier à tout moment.')+cards()+'<div class="note">Le profil sera enregistré sur cet appareil. La génération intelligente de programmes sera développée à partir de ces informations.</div>';
  }
 }
-const COACH_PHOTO='assets/images/coach-atlas.webp';
+const COACH_PHOTO='coach-atlas.webp';
 let activeView='home';
 const MODULES=ATLAS_MODULES;
 const moduleBy=id=>MODULES.find(m=>m.id===id);

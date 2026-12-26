@@ -1,4 +1,4 @@
-:root{--hub-sprite-image:url(../assets/images/musculation-hub.webp)}
+:root{--hub-sprite-image:url(musculation-hub.webp)}
 /* Shared universe entry model — reused across Atlas hubs. */
 .hub-page{display:flex;flex-direction:column;gap:15px}
 .hub-banner{position:relative;isolation:isolate;border:1px solid #49433e;border-radius:20px;overflow:hidden;min-height:218px;background:#1a1e21;display:flex;align-items:center}
