@@ -1,6 +1,8 @@
 # ATLAS — Sport & Nutrition
 
-Version de référence : **V1.9.1 — correctif de déploiement**, interface validée. Cette version sépare le code et les médias, sans ajout fonctionnel.
+Version de référence : **V1.9.2 — correctifs visuels**, interface validée. Cette version sépare le code et les médias, sans ajout fonctionnel.
+
+Bandeaux Accueil et Mon programme : photographie panoramique unique, texte HTML en surimpression et aucun effet de fusion. Titre du coach : contour de focus parasite supprimé.
 
 ## Démarrer
 Ouvrir `index.html` dans un navigateur moderne, en conservant les fichiers au même niveau. Pour publier sur GitHub Pages : Settings → Pages → Deploy from a branch → main → / (root) → Save. À faire après l'ajout des fichiers.

@@ -68,6 +68,7 @@ function stepContent(){
  }
 }
 const COACH_PHOTO='coach-atlas.webp';
+const HOME_BANNER='atlas-accueil.webp';
 let activeView='home';
 const MODULES=ATLAS_MODULES;
 const moduleBy=id=>MODULES.find(m=>m.id===id);
@@ -80,7 +81,7 @@ function tileCard(m){return '<button type="button" class="universe-card" data-vi
 function homeStats(d){return '<div class="home-plan-stats" aria-label="Préférences de ton profil"><div class="plan-stat"><small>Séances / semaine</small><strong>'+esc(d.days)+'</strong></div><div class="plan-stat"><small>Durée / séance</small><strong>'+esc(durationText(d.duration))+' <span style="font-size:13px">min</span></strong></div><div class="plan-stat"><small>Niveau</small><strong class="plan-level">'+esc(desc('level',d.level))+'</strong></div></div>'}
 function home(){
  const d=state.data,date=new Intl.DateTimeFormat('fr-FR',{weekday:'long',day:'numeric',month:'long'}).format(new Date());
- return appNav()+'<section class="home-hero"><div class="home-hero-content"><p class="home-date">'+esc(date)+'</p><h1 tabindex="-1" id="stepHeading">Bonjour '+esc(d.name)+' !</h1><p class="home-goal">Ton objectif : <strong>'+esc(desc('goals',d.priority))+'</strong></p>'+homeStats(d)+viewButton('programme','Mon programme','btn primary')+'</div><div class="home-hero-visual"><img src="'+COACH_PHOTO+'" alt="Ton entraîneur virtuel ATLAS"></div></section><div class="home-universe-head"><h2>Tes univers</h2><p>Choisis ton activité</p></div><div class="universe-grid">'+MODULES.map(tileCard).join('')+'</div>';
+ return appNav()+'<section class="home-hero"><div class="home-hero-content"><p class="home-date">'+esc(date)+'</p><h1 tabindex="-1" id="stepHeading">Bonjour '+esc(d.name)+' !</h1><p class="home-goal">Ton objectif : <strong>'+esc(desc('goals',d.priority))+'</strong></p>'+homeStats(d)+viewButton('programme','Mon programme','btn primary')+'</div><div class="home-hero-visual"><img src="'+HOME_BANNER+'" alt="Ton entraîneur virtuel ATLAS dans une salle de sport"></div></section><div class="home-universe-head"><h2>Tes univers</h2><p>Choisis ton activité</p></div><div class="universe-grid">'+MODULES.map(tileCard).join('')+'</div>';
 }
 function profileFields(rows){return '<dl class="module-profile">'+rows.map(([k,v])=>'<div><dt>'+esc(k)+'</dt><dd>'+esc(v)+'</dd></div>').join('')+'</dl>'}
 function moduleProfile(id){
@@ -97,7 +98,7 @@ function modulePage(m){
 }
 function programmePage(){
  const d=state.data;
- return appNav()+'<div class="module-page"><section class="home-hero"><div class="home-hero-content"><p class="home-date">Ton programme personnalisé</p><h1 tabindex="-1" id="stepHeading">Mon programme</h1><p class="home-goal">Objectif : <strong>'+esc(desc('goals',d.priority))+'</strong></p>'+homeStats(d)+viewButton('profile','Modifier mon profil','btn primary')+'</div><div class="home-hero-visual"><img src="'+COACH_PHOTO+'" alt="Ton entraîneur virtuel ATLAS"></div></section><div class="module-layout"><section class="module-panel"><h2>Ton programme, bientôt</h2><div class="module-status">Ton profil est prêt. Le moteur de programme et les exercices illustrés seront reliés à cette page lors de leur intégration. Aucun programme automatique n’est encore créé.</div><h2>Données sélectionnées</h2>'+profileFields([['Activités',list('activities',d.activities)],['Environnement',desc('place',d.place)],['Matériel',list('equipment',d.equipment)],['Précautions',list('restrictions',d.restrictions)]])+'</section><section class="module-panel"><h2>Explorer les univers</h2><p>Retrouve la structure des différents espaces depuis ton accueil.</p><div style="margin-top:15px">'+viewButton('home','Retour à l’accueil')+'</div></section></div></div>';
+ return appNav()+'<div class="module-page"><section class="home-hero"><div class="home-hero-content"><p class="home-date">Ton programme personnalisé</p><h1 tabindex="-1" id="stepHeading">Mon programme</h1><p class="home-goal">Objectif : <strong>'+esc(desc('goals',d.priority))+'</strong></p>'+homeStats(d)+viewButton('profile','Modifier mon profil','btn primary')+'</div><div class="home-hero-visual"><img src="'+HOME_BANNER+'" alt="Ton entraîneur virtuel ATLAS dans une salle de sport"></div></section><div class="module-layout"><section class="module-panel"><h2>Ton programme, bientôt</h2><div class="module-status">Ton profil est prêt. Le moteur de programme et les exercices illustrés seront reliés à cette page lors de leur intégration. Aucun programme automatique n’est encore créé.</div><h2>Données sélectionnées</h2>'+profileFields([['Activités',list('activities',d.activities)],['Environnement',desc('place',d.place)],['Matériel',list('equipment',d.equipment)],['Précautions',list('restrictions',d.restrictions)]])+'</section><section class="module-panel"><h2>Explorer les univers</h2><p>Retrouve la structure des différents espaces depuis ton accueil.</p><div style="margin-top:15px">'+viewButton('home','Retour à l’accueil')+'</div></section></div></div>';
 }
 /* Data-only definitions: each universe shares renderHub, renderHubCard, renderHubChild. */
 const HUBS=ATLAS_HUBS;

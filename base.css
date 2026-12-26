@@ -84,6 +84,8 @@
 .coach-brand-label small{display:block;color:#aab1b4;font-family:Manrope,sans-serif;font-size:9px;letter-spacing:1.3px;margin-top:4px}
 .coach-message h1{font-size:clamp(29px,3.8vw,46px);line-height:1.12;letter-spacing:-1.6px;font-weight:700;margin:0}
 .coach-message h1 span{color:var(--accent)}
+/* Le titre est une cible de focus programmatique, pas une commande. Les boutons conservent leurs indicateurs de focus. */
+#coachHeading:focus{outline:none}
 .coach-message p{color:#d0d5d4;font-size:15px;line-height:1.7;margin:0;max-width:510px}
 .coach-speech{position:relative;border-left:3px solid #ff8b38;background:#23272a;border-radius:0 12px 12px 0;padding:16px 19px;margin:0;box-shadow:0 5px 25px #0001}
 .coach-speech p+p{margin-top:11px}

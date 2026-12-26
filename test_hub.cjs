@@ -7,6 +7,10 @@ const catalogue=read('catalogues.js');
 const scripts=['app','intro','coach'].map(n=>[null,read(n+'.js')]);
 assert.equal([...html.matchAll(/<script src="[^"]+"><\/script>/g)].length,4);
 assert(!html.includes('id="introSkip"'));
+assert(html.includes('id="coachArt" src="coach-atlas.webp"'));
+assert(fs.existsSync(path.join(root,'atlas-accueil.webp')));
+assert(/#coachHeading:focus\{outline:none\}/.test(read('base.css')));
+for(const rule of read('app.css').matchAll(/([^{}]*home-hero[^{}]*)\{([^{}]*)\}/g)){assert(!/(?:gradient|blur|filter)\(/.test(rule[2]),rule[0]);}
 const store=new Map(), listeners={}, elements=new Map(), body={appendChild(){}};
 function makeNode(){const classes=new Set();return {textContent:'',innerHTML:'',value:'',classList:{toggle(k,b){if(b)classes.add(k);else classes.delete(k)},add(k){classes.add(k)},remove(k){classes.delete(k)},contains(k){return classes.has(k)}},setAttribute(){},addEventListener(type,fn){this[type]=fn},scrollIntoView(){},focus(){},click(){},remove(){},dataset:{}}}
 const document={body,querySelector(q){if(!elements.has(q))elements.set(q,makeNode());return elements.get(q)},querySelectorAll(){return[]},addEventListener(k,v){listeners[k]=v},createElement(){return makeNode()}};
@@ -19,7 +23,7 @@ function action(action){click({action})}
 function choice(key,value){click({choice:key,value})}
 function input(field,value){listeners.input({target:{dataset:{field},value}})}
 function view(view){click({view})}
-function expectHome(){assert(content().includes('Bonjour Alex'));assert(content().includes('45–60'));assert(content().includes('Musculation'));assert(content().includes('Cardio &amp; sports'));assert(content().includes('Pilates &amp; mobilité'));assert(content().includes('Nutrition'));assert(content().includes('Mon suivi'));assert(content().includes('Mon programme'));assert(document.querySelector('.shell').classList.contains('app-shell'));assert(document.querySelector('#main').classList.contains('dashboard'))}
+function expectHome(){assert(content().includes('src="atlas-accueil.webp"'));assert(content().includes('Bonjour Alex'));assert(content().includes('45–60'));assert(content().includes('Musculation'));assert(content().includes('Cardio &amp; sports'));assert(content().includes('Pilates &amp; mobilité'));assert(content().includes('Nutrition'));assert(content().includes('Mon suivi'));assert(content().includes('Mon programme'));assert(document.querySelector('.shell').classList.contains('app-shell'));assert(document.querySelector('#main').classList.contains('dashboard'))}
 view('home');assert(!content().includes('Tes univers'));
 action('next');assert(document.querySelector('#error').textContent.includes('prénom'));
 input('name','Alex');input('age','35');input('height','170');input('weight','70');input('sex','male');action('next');assert.equal(state().step,1);
@@ -30,9 +34,9 @@ choice('restrictions','knee');choice('restrictions','back');choice('nutrition','
 action('next');assert(state().completed);expectHome();
 view('musculation');assert(content().includes('Musculation'));assert(content().includes('Bibliothèque d’exercices'));assert(content().includes('Créer une séance'));assert(content().includes('Mes séances'));assert(content().includes('Mon programme'));assert(content().includes('Mon matériel'));assert(content().includes('Élastiques'));assert(content().includes('Banc de musculation'));assert(content().includes('45–60 min'));assert(content().includes('À la maison'));assert(!content().includes('Contenu prévu'));
 for(const [id,title,needle] of [['muscu-library','Bibliothèque d’exercices','La bibliothèque sera le prochain écran'],['muscu-create','Créer une séance','Le créateur permettra'],['muscu-saved','Mes séances','Aucune séance']]){view(id);assert(content().includes(title));assert(content().includes(needle));assert(content().includes('En préparation'));assert(content().includes('Retour à musculation'));view('musculation');assert(content().includes('Mon matériel'))}
-view('programme');assert(content().includes('Aucun programme automatique'));view('home');expectHome();
+view('programme');assert(content().includes('src="atlas-accueil.webp"'));assert(content().includes('Aucun programme automatique'));view('home');expectHome();
 for(const [id,title,needle] of [['cardio','Cardio &amp; sports','Course à pied'],['stretch','Étirements','Nuque &amp; cervicales'],['pilates','Pilates &amp; mobilité','Pilates au sol'],['nutrition','Nutrition','Liste de courses'],['history','Mon suivi','Aucune donnée d’activité']]){view(id);assert(content().includes(title),id);assert(content().includes(needle),id);assert(content().includes('Contenu prévu'),id);view('home');expectHome()}
-view('programme');assert(content().includes('Aucun programme automatique'));assert(content().includes('Tapis de course'));view('profile');assert(content().includes('Retour à l’accueil'));assert(content().includes('Exporter mon profil'));assert(!document.querySelector('.shell').classList.contains('app-shell'));
+view('programme');assert(content().includes('src="atlas-accueil.webp"'));assert(content().includes('Aucun programme automatique'));assert(content().includes('Tapis de course'));view('profile');assert(content().includes('Retour à l’accueil'));assert(content().includes('Exporter mon profil'));assert(!document.querySelector('.shell').classList.contains('app-shell'));
 click({edit:'2'});choice('days','3');action('next');assert(state().completed);assert.equal(state().data.days,'3');assert(content().includes('Retour à l’accueil'));view('home');expectHome();assert(content().includes('<strong>3</strong>'));
 view('profile');click({edit:'2'});choice('days','5');action('cancel');assert(state().completed);assert.equal(state().data.days,'3');
 vm.runInContext(scripts[0][1],ctx);expectHome();
