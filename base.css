@@ -114,3 +114,6 @@
 .intro-launch-btn span{font-size:22px;line-height:1}.intro-launch-gate p{font-size:11px;color:#c9c4bd;margin:8px 0 0}
 .atlas-intro:not(.is-playing) .intro-progress{visibility:hidden}
 
+
+/* Titres ciblés lors de la navigation : aucun cadre parasite. Les contrôles gardent leur focus visible. */
+#stepHeading[tabindex="-1"]:focus{outline:none}

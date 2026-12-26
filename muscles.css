@@ -33,3 +33,17 @@
 .exercise-row:focus-visible{outline:2px solid #ff8b38;outline-offset:3px}
 @media(max-width:800px){.muscle-detail-layout{grid-template-columns:minmax(0,1fr);gap:14px}.muscle-detail-layout .muscle-detail-photo{max-width:none}.exercise-row{min-height:48px}}
 @media(prefers-reduced-motion:reduce){.exercise-row{transition:none}}
+
+/* Le filtre n'ajoute aucun texte ni image aux bandeaux nominatifs. */
+.exercise-column{display:flex;flex-direction:column;gap:12px;min-width:0}
+.exercise-filters{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.exercise-switch{display:flex;gap:4px;padding:4px;background:#1a1e21;border:1px solid #343a3d;border-radius:12px;max-width:100%}
+.exercise-scope{appearance:none;min-height:44px;background:transparent;border:1px solid transparent;border-radius:8px;padding:8px 13px;color:#c5cccd;font:700 13px/1.2 Manrope,sans-serif;cursor:pointer}
+.exercise-scope.active{background:#302923;border-color:#654932;color:#ffad75}
+.exercise-scope:hover{color:#ffad75}
+.exercise-count{margin:0;color:#aab3b5;font-size:12px}
+.exercise-gear{width:min(100%,660px);border:1px solid #343a3d;border-radius:14px;background:#1a1e21;padding:18px 20px}
+.exercise-gear h2{margin:0 0 8px;font-size:16px}
+.exercise-gear p{margin:0 0 8px}
+.exercise-gear .exercise-availability{margin:0;color:#8ccfa8;font-size:13px}
+.exercise-gear .exercise-availability.unavailable{color:#ffad75}

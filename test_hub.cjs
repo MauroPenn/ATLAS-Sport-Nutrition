@@ -14,6 +14,8 @@ assert(!html.includes('id="introSkip"'));
 assert(html.includes('id="coachArt" src="coach-atlas.webp"'));
 assert(fs.existsSync(path.join(root,'atlas-accueil.webp')));
 assert(/#coachHeading:focus\{outline:none\}/.test(read('base.css')));
+assert(read('base.css').includes('#stepHeading[tabindex="-1"]:focus{outline:none}'));
+assert(read('base.css').includes('button:focus-visible'));
 for(const rule of read('app.css').matchAll(/([^{}]*home-hero[^{}]*)\{([^{}]*)\}/g)){assert(!/(?:gradient|blur|filter)\(/.test(rule[2]),rule[0]);}
 const store=new Map(), listeners={}, elements=new Map(), body={appendChild(){}};
 function makeNode(){const classes=new Set();return {textContent:'',innerHTML:'',value:'',classList:{toggle(k,b){if(b)classes.add(k);else classes.delete(k)},add(k){classes.add(k)},remove(k){classes.delete(k)},contains(k){return classes.has(k)}},setAttribute(){},addEventListener(type,fn){this[type]=fn},scrollIntoView(){},focus(){},click(){},remove(){},dataset:{}}}
@@ -37,15 +39,49 @@ choice('place','home');choice('equipment','dumbbells');choice('equipment','bands
 choice('restrictions','knee');choice('restrictions','back');choice('nutrition','yes');action('next');assert.equal(state().step,5);
 action('next');assert(state().completed);expectHome();
 view('musculation');assert(content().includes('Musculation'));assert(content().includes('Bibliothèque d’exercices'));assert(content().includes('Créer une séance'));assert(content().includes('Mes séances'));assert(content().includes('Mon programme'));assert(content().includes('Mon matériel'));assert(content().includes('Élastiques'));assert(content().includes('Banc de musculation'));assert(content().includes('45–60 min'));assert(content().includes('À la maison'));assert(!content().includes('Contenu prévu'));
-const bicepsExercises=[['curl-marteau','Curl marteau'],['curl-classique','Curl classique'],['curl-alterne','Curl alterné'],['curl-concentration','Curl concentration'],['curl-zottman','Curl Zottman'],['curl-prise-inversee','Curl prise inversée'],['curl-assis','Curl assis'],['curl-unilateral','Curl unilatéral'],['curl-isometrique','Curl isométrique'],['curl-kettlebell','Curl kettlebell']];
+const bicepsExercises=JSON.parse(vm.runInContext('JSON.stringify(ATLAS_EXERCISES)',ctx));
+const gearKeys=JSON.parse(vm.runInContext('JSON.stringify(ATLAS_OPTIONS.equipment.map(e=>e[0]))',ctx));
+assert.equal(bicepsExercises.length,28);assert.equal(new Set(bicepsExercises.map(e=>e.id)).size,28);
+for(const e of bicepsExercises){assert(e.name&&e.gear&&e.equipment.length);assert(e.equipment.every(k=>gearKeys.includes(k)))}
+const expectedFor=(equipment)=>bicepsExercises.filter(e=>e.equipment.every(k=>equipment.includes(k)));
+function expectBiceps(expected){
+ assert(content().includes('class="muscle-detail-layout"'));assert(content().includes('src="groupe-biceps.webp"'));
+ assert.equal((content().match(/class="exercise-row"/g)||[]).length,expected.length);
+ assert(content().includes(expected.length+' / 28 exercices'));
+ assert(!content().includes('Les exercices de ce groupe seront ajoutés progressivement'));
+ if(!expected.length){assert(content().includes('Aucun exercice correspondant'));return}
+ const list=content().match(/<ul class="exercise-list"[\s\S]*?<\/ul>/)[0];
+ assert(!/<img|<video|<canvas|<svg/.test(list));
+ for(const e of bicepsExercises){assert.equal(list.includes('data-view="muscu-exercise-biceps-'+e.id+'">'+e.name+'</button>'),expected.some(x=>x.id===e.id),e.name)}
+}
+function scope(mode){click({exerciseScope:mode})}
 const muscleGroups=[['pectoraux','Pectoraux'],['dos','Dos'],['epaules','Épaules'],['biceps','Biceps'],['triceps','Triceps'],['jambes','Jambes'],['abdominaux','Abdominaux']];
 const expectGroups=()=>{assert(content().includes('Bibliothèque d’exercices'));assert(content().includes('Retour à la musculation'));assert.equal((content().match(/class="muscle-card"/g)||[]).length,7);assert(!content().includes('En préparation'));for(const [id,name] of muscleGroups){assert(content().includes('data-view="muscu-group-'+id+'"'));assert(content().includes('src="groupe-'+id+'.webp"'));assert(content().includes('>'+name+'</span>'));assert(fs.existsSync(path.join(root,'groupe-'+id+'.webp')))}};
 view('muscu-library');expectGroups();
 for(const [id,name] of muscleGroups){view('muscu-group-'+id);assert(content().includes('id="stepHeading" tabindex="-1">'+name+'</h1>'));assert(content().includes('src="groupe-'+id+'.webp"'));assert(content().includes('Retour aux groupes musculaires'));if(id==='biceps'){
- const expectBiceps=()=>{assert(content().includes('class="muscle-detail-layout"'));assert(content().includes('src="groupe-biceps.webp"'));assert.equal((content().match(/class="exercise-row"/g)||[]).length,10);const list=content().match(/<ul class="exercise-list"[\s\S]*?<\/ul>/)[0];assert(!/<img|<video|<canvas|<svg/.test(list));assert(!content().includes('Les exercices de ce groupe seront ajoutés progressivement'));for(const [eid,title] of bicepsExercises){assert(list.includes('data-view="muscu-exercise-biceps-'+eid+'">'+title+'</button>'))}};
- expectBiceps();
- for(const [eid,title] of bicepsExercises){view('muscu-exercise-biceps-'+eid);assert(content().includes('id="stepHeading" tabindex="-1">'+title+'</h1>'));assert(content().includes('Retour — Biceps'));assert(content().includes('Démonstration et fiche technique à venir.'));assert(!/<img|<video|<canvas/.test(content()));view('muscu-group-biceps');expectBiceps();}
+ const selected=expectedFor(state().data.equipment);assert.equal(selected.length,13);
+ expectBiceps(selected);
+ assert(content().includes('data-exercise-scope="compatible" aria-pressed="true"'));
+ scope('all');expectBiceps(bicepsExercises);
+ for(const e of bicepsExercises){view('muscu-exercise-biceps-'+e.id);assert(content().includes('id="stepHeading" tabindex="-1">'+e.name+'</h1>'));assert(content().includes('Retour — Biceps'));assert(content().includes('Matériel nécessaire'));assert(content().includes(e.gear));assert(content().includes('Démonstration et fiche technique à venir.'));assert.equal(content().includes('Compatible avec le matériel de ton profil.'),selected.some(x=>x.id===e.id));assert(!/<img|<video|<canvas/.test(content()));view('muscu-group-biceps');expectBiceps(bicepsExercises);}
+ scope('compatible');expectBiceps(selected);
  }else{assert(content().includes('Les exercices de ce groupe seront ajoutés progressivement'));assert(!content().includes('class="exercise-row"'))}view('muscu-library');expectGroups()}
+// Update the real profile via the existing edit workflow, without rewriting it.
+const originalEquipment=state().data.equipment.slice();
+function setEquipment(gear){view('profile');click({edit:'3'});for(const k of state().data.equipment)if(!gear.includes(k))choice('equipment',k);for(const k of gear)if(!state().data.equipment.includes(k))choice('equipment',k);action('next');assert(state().completed);view('muscu-group-biceps');const expected=expectedFor(gear);expectBiceps(expected);assert(content().includes('data-exercise-scope="compatible" aria-pressed="true"'));return expected}
+assert.equal(setEquipment(['dumbbells','kettlebell']).length,10);
+assert.equal(setEquipment(['bands']).length,4);
+assert.equal(setEquipment(['inclinebench']).length,0);
+assert.equal(setEquipment(['dumbbells','inclinebench']).length,11);
+assert.equal(setEquipment(['cable']).length,4);
+assert.equal(setEquipment(['machines']).length,0);
+assert.equal(setEquipment(['bicepsmachine']).length,1);
+assert.equal(setEquipment(['ezbar','preacherbench']).length,3);
+assert.equal(setEquipment(['dumbbells','preacherbench']).length,10);
+assert.equal(setEquipment(['bodyweight']).length,0);
+scope('all');expectBiceps(bicepsExercises);scope('compatible');expectBiceps([]);
+setEquipment(originalEquipment);
+vm.runInContext(scripts[0][1],ctx);view('muscu-group-biceps');expectBiceps(expectedFor(originalEquipment));
 view('musculation');assert(content().includes('Mon matériel'));
 for(const [id,title,needle] of [['muscu-create','Créer une séance','Le créateur permettra'],['muscu-saved','Mes séances','Aucune séance']]){view(id);assert(content().includes(title));assert(content().includes(needle));assert(content().includes('En préparation'));assert(content().includes('Retour à musculation'));view('musculation');assert(content().includes('Mon matériel'))}
 view('programme');assert(content().includes('src="atlas-accueil.webp"'));assert(content().includes('Aucun programme automatique'));view('home');expectHome();
@@ -56,4 +92,4 @@ view('profile');click({edit:'2'});choice('days','5');action('cancel');assert(sta
 vm.runInContext(scripts[0][1],ctx);expectHome();
 const saved=state();const old=JSON.parse(JSON.stringify(saved));old.data.duration='45';old.data.activities=['cardio','weights'];old.data.equipment=['cardio','bench','mat'];store.set('atlas.sport.profile.v1',JSON.stringify(old));vm.runInContext(scripts[0][1],ctx);expectHome();view('profile');assert(content().includes('Banc de musculation'));assert(content().includes('Autre cardio / à préciser'));
 (async()=>{for(const [v,range] of [['20','15–30'],['30','30–45'],['45','45–60'],['60','60–75'],['75','75–90']]){const data=structuredClone(old);data.data.duration=v;const handler=document.querySelector('#importInput').change;await handler({target:{files:[{size:1024,text:async()=>JSON.stringify(data)}],value:''}});assert(content().includes('Bonjour Alex'));assert(content().includes(range));assert(state().completed);assert.equal(state().data.duration,range.replace('–','-'))}
-view('profile');action('reset');assert(!state().completed);assert.equal(state().data.name,'');assert(!document.querySelector('.shell').classList.contains('app-shell'));assert(!content().includes('Tes univers'));console.log('PASS: 10 text-only Biceps rows and exercise detail navigation; seven muscle groups and return navigation, onboarding and V1.8 home, new Musculation hub, all 4 entries, return navigation, real profile equipment/preferences, unchanged other universes, existing programme, profile edits/import/reset.')})().catch(e=>{console.error(e);process.exit(1)});
+view('profile');action('reset');assert(!state().completed);assert.equal(state().data.name,'');assert(!document.querySelector('.shell').classList.contains('app-shell'));assert(!content().includes('Tes univers'));console.log('PASS: 28 Biceps entries, equipment filtering and exact combined requirements, empty state, full catalogue, profile updates and exercise navigation; seven muscle groups and return navigation, onboarding and V1.8 home, new Musculation hub, all 4 entries, return navigation, real profile equipment/preferences, unchanged other universes, existing programme, profile edits/import/reset.')})().catch(e=>{console.error(e);process.exit(1)});
