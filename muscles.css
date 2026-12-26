@@ -21,3 +21,15 @@
 @media(max-width:800px){.muscle-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.muscle-library,.muscle-detail{gap:14px}}
 @media(max-width:500px){.muscle-grid{grid-template-columns:1fr;gap:12px}.muscle-head{align-items:flex-start;flex-direction:column;gap:12px}.muscle-head h1{font-size:38px}.muscle-card .muscle-name{font-size:32px}.muscle-card{border-radius:15px}}
 @media(prefers-reduced-motion:reduce){.muscle-card{transition:none}.muscle-card:hover{transform:none}}
+
+/* V1.10.1 : photo non retouchée + bandeaux nominatifs, sans vignette. */
+.muscle-detail-layout{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}
+.muscle-detail-layout .muscle-detail-photo{width:100%;max-width:660px}
+.exercise-list{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:7px;min-width:0}
+.exercise-list li{min-width:0}
+.exercise-row{appearance:none;display:flex;align-items:center;width:100%;min-height:44px;padding:8px 18px;background:#1a1e21;border:1px solid #343a3d;border-radius:10px;color:#f4f4f2;font:700 19px/1.3 Manrope,sans-serif;text-align:left;overflow-wrap:anywhere;cursor:pointer;transition:background .15s,border-color .15s,color .15s}
+.exercise-row:hover{background:#24282b;border-color:#ff8b38;color:#ffad75}
+.exercise-row:active{background:#302923}
+.exercise-row:focus-visible{outline:2px solid #ff8b38;outline-offset:3px}
+@media(max-width:800px){.muscle-detail-layout{grid-template-columns:minmax(0,1fr);gap:14px}.muscle-detail-layout .muscle-detail-photo{max-width:none}.exercise-row{min-height:48px}}
+@media(prefers-reduced-motion:reduce){.exercise-row{transition:none}}

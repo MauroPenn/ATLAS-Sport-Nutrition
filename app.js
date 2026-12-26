@@ -132,6 +132,11 @@ function renderHubChild(c){
 const MUSCLE_GROUPS=ATLAS_MUSCLE_GROUPS;
 const muscleViewId=g=>'muscu-group-'+g.id;
 const muscleGroupBy=id=>MUSCLE_GROUPS.find(g=>muscleViewId(g)===id)||null;
+const EXERCISES=ATLAS_EXERCISES;
+const exerciseViewId=e=>'muscu-exercise-'+e.groupId+'-'+e.id;
+const exerciseBy=id=>EXERCISES.find(e=>exerciseViewId(e)===id)||null;
+function exerciseRow(e){return '<li><button type="button" class="exercise-row" data-view="'+esc(exerciseViewId(e))+'">'+esc(e.name)+'</button></li>'}
+
 function muscleBack(id,text){return '<button type="button" class="btn secondary small" data-view="'+esc(id)+'"><span class="arrow" aria-hidden="true">‹</span> '+esc(text)+'</button>'}
 function musclePhoto(g){return '<img src="'+esc(g.image)+'" alt="" width="900" height="600" decoding="async">'}
 function muscleCard(g){return '<button type="button" class="muscle-card" data-view="'+muscleViewId(g)+'" aria-label="'+esc(g.name)+'">'+musclePhoto(g)+'<span class="muscle-name">'+esc(g.name)+'</span></button>'}
@@ -139,11 +144,18 @@ function muscleLibrary(){
  return appNav()+'<section class="muscle-library" aria-labelledby="stepHeading"><div class="muscle-head"><h1 id="stepHeading" tabindex="-1">Bibliothèque d’exercices</h1>'+muscleBack('musculation','Retour à la musculation')+'</div><div class="muscle-grid" aria-label="Groupes musculaires">'+MUSCLE_GROUPS.map(muscleCard).join('')+'</div></section>';
 }
 function muscleGroupPage(g){
- return appNav()+'<section class="muscle-detail" aria-labelledby="stepHeading"><div class="muscle-head">'+muscleBack('muscu-library','Retour aux groupes musculaires')+'</div><div class="muscle-detail-photo">'+musclePhoto(g)+'<h1 class="muscle-name" id="stepHeading" tabindex="-1">'+esc(g.name)+'</h1></div><div class="muscle-empty" role="status">Les exercices de ce groupe seront ajoutés progressivement.</div></section>';
+ const exercises=EXERCISES.filter(e=>e.groupId===g.id);
+ const photo='<div class="muscle-detail-photo">'+musclePhoto(g)+'<h1 class="muscle-name" id="stepHeading" tabindex="-1">'+esc(g.name)+'</h1></div>';
+ const body=exercises.length?'<div class="muscle-detail-layout">'+photo+'<ul class="exercise-list" aria-label="Exercices — '+esc(g.name)+'">'+exercises.map(exerciseRow).join('')+'</ul></div>':photo+'<div class="muscle-empty" role="status">Les exercices de ce groupe seront ajoutés progressivement.</div>';
+ return appNav()+'<section class="muscle-detail" aria-labelledby="stepHeading"><div class="muscle-head">'+muscleBack('muscu-library','Retour aux groupes musculaires')+'</div>'+body+'</section>';
+}
+function exercisePage(e){
+ const group=MUSCLE_GROUPS.find(g=>g.id===e.groupId);
+ return appNav()+'<section class="muscle-detail exercise-detail" aria-labelledby="stepHeading"><div class="muscle-head">'+muscleBack(muscleViewId(group),'Retour — '+group.name)+'</div><div class="muscle-head"><h1 id="stepHeading" tabindex="-1">'+esc(e.name)+'</h1></div><div class="muscle-empty" role="status">Démonstration et fiche technique à venir.</div></section>';
 }
 
-function appContent(){if(activeView==='home')return home();if(activeView==='programme')return programmePage();if(activeView==='muscu-library')return muscleLibrary();const group=muscleGroupBy(activeView);if(group)return muscleGroupPage(group);const h=hubBy(activeView);if(h)return renderHub(h);const c=hubChildBy(activeView);if(c)return renderHubChild(c);const m=moduleBy(activeView);return m?modulePage(m):home()}
-function routeView(id){if(!state.completed)return;if(!['home','programme','profile'].includes(id)&&!moduleBy(id)&&!hubBy(id)&&!hubChildBy(id)&&!muscleGroupBy(id))return;activeView=id;render(true)}
+function appContent(){if(activeView==='home')return home();if(activeView==='programme')return programmePage();if(activeView==='muscu-library')return muscleLibrary();const group=muscleGroupBy(activeView);if(group)return muscleGroupPage(group);const exercise=exerciseBy(activeView);if(exercise)return exercisePage(exercise);const h=hubBy(activeView);if(h)return renderHub(h);const c=hubChildBy(activeView);if(c)return renderHubChild(c);const m=moduleBy(activeView);return m?modulePage(m):home()}
+function routeView(id){if(!state.completed)return;if(!['home','programme','profile'].includes(id)&&!moduleBy(id)&&!hubBy(id)&&!hubChildBy(id)&&!muscleGroupBy(id)&&!exerciseBy(id))return;activeView=id;render(true)}
 
 function dashboard(){
  const d=state.data;return '<div class="dash-head"><div><div class="status-text">✓ Profil créé</div><h1 tabindex="-1" id="stepHeading">Bonjour '+esc(d.name)+' !</h1><p class="tiny">Retrouve et ajuste ton profil sportif.</p></div><div class="avatar" aria-hidden="true">'+esc(d.name.trim().slice(0,1).toUpperCase())+'</div></div><div class="summary-banner"><div class="banner-copy"><div class="eyebrow">Ton objectif principal</div><h2>'+esc(desc('goals',d.priority))+'</h2><p>'+esc(d.goals.length>1?'Objectifs complémentaires : '+d.goals.filter(x=>x!==d.priority).map(x=>desc('goals',x)).join(', '):'Ton objectif pour les prochaines séances.')+'</p></div><img class="banner-photo" src="'+PHOTO+'" alt="Athlète ATLAS"></div><div class="metrics"><div class="metric"><small>Séances / semaine</small><strong>'+esc(d.days)+'</strong></div><div class="metric"><small>Durée / séance</small><strong class="range">'+esc(durationText(d.duration))+' <span style="font-size:16px">min</span></strong></div><div class="metric"><small>Niveau</small><strong class="label-size">'+esc(desc('level',d.level))+'</strong></div></div>'+cards()+'<div class="coach-box"><div class="coach-icon" aria-hidden="true">✦</div><div><strong>Coach personnalisé — à venir</strong><p>Ton profil est prêt à être utilisé par le futur moteur de programme. Aucun programme ni service d’IA n’est encore connecté dans cette version.</p></div></div><div class="actions"><button class="btn secondary small" data-action="export">Exporter mon profil (JSON)</button><button class="btn small" data-action="import">Importer un profil</button><button class="btn danger small" data-action="reset">Réinitialiser</button></div><p class="tiny">Le fichier JSON contient tes réponses personnelles. Conserve-le dans un endroit sûr.</p>'
