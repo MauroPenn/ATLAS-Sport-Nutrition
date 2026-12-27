@@ -6,10 +6,11 @@ const html=read('index.html');
 const catalogue=read('catalogues.js');
 const muscles=read('muscles.js');
 const exercises=read('exercices.js');
+const sheets=read('fiches.js');
 assert(read('muscles.css').includes('object-fit:contain'));
 assert(!/(?:gradient|blur|filter|mask)\s*\(/.test(read('muscles.css')));
 const scripts=['app','intro','coach'].map(n=>[null,read(n+'.js')]);
-assert.equal([...html.matchAll(/<script src="[^"]+"><\/script>/g)].length,6);
+assert.equal([...html.matchAll(/<script src="[^"]+"><\/script>/g)].length,7);
 assert(!html.includes('id="introSkip"'));
 assert(html.includes('id="coachArt" src="coach-atlas.webp"'));
 assert(fs.existsSync(path.join(root,'atlas-accueil.webp')));
@@ -21,7 +22,13 @@ const store=new Map(), listeners={}, elements=new Map(), body={appendChild(){}};
 function makeNode(){const classes=new Set();return {textContent:'',innerHTML:'',value:'',classList:{toggle(k,b){if(b)classes.add(k);else classes.delete(k)},add(k){classes.add(k)},remove(k){classes.delete(k)},contains(k){return classes.has(k)}},setAttribute(){},addEventListener(type,fn){this[type]=fn},scrollIntoView(){},focus(){},click(){},remove(){},dataset:{}}}
 const document={body,querySelector(q){if(!elements.has(q))elements.set(q,makeNode());return elements.get(q)},querySelectorAll(){return[]},addEventListener(k,v){listeners[k]=v},createElement(){return makeNode()}};
 const ctx={document,window:{scrollTo(){},scrollY:0},localStorage:{getItem:k=>store.get(k)||null,setItem:(k,v)=>store.set(k,v),removeItem:k=>store.delete(k)},setTimeout:()=>0,clearTimeout(){},requestAnimationFrame:cb=>cb(),confirm:()=>true,Blob,URL,console};
-vm.createContext(ctx);vm.runInContext(catalogue,ctx);vm.runInContext(muscles,ctx);vm.runInContext(exercises,ctx);vm.runInContext(scripts[0][1],ctx);
+vm.createContext(ctx);vm.runInContext(catalogue,ctx);vm.runInContext(muscles,ctx);vm.runInContext(exercises,ctx);vm.runInContext(sheets,ctx);vm.runInContext(scripts[0][1],ctx);
+const pilot=JSON.parse(vm.runInContext('JSON.stringify(ATLAS_EXERCISE_SHEETS["biceps/curl-marteau"])',ctx));
+assert.equal(vm.runInContext('Object.keys(ATLAS_EXERCISE_SHEETS).length',ctx),1);
+assert.equal(pilot.steps.length,4);
+assert(fs.statSync(path.join(root,pilot.demonstration.src)).size>100000);
+assert(fs.statSync(path.join(root,pilot.demonstration.poster)).size>10000);
+assert(read('muscles.css').includes('@media(max-width:900px){.exercise-sheet-grid{grid-template-columns:minmax(0,1fr)'));
 const state=()=>JSON.parse(store.get('atlas.sport.profile.v1'));
 const content=()=>document.querySelector('#content').innerHTML;
 function click(dataset){listeners.click({target:{closest:()=>({dataset,disabled:false})}})}
@@ -63,7 +70,15 @@ for(const [id,name] of muscleGroups){view('muscu-group-'+id);assert(content().in
  expectBiceps(selected);
  assert(content().includes('data-exercise-scope="compatible" aria-pressed="true"'));
  scope('all');expectBiceps(bicepsExercises);
- for(const e of bicepsExercises){view('muscu-exercise-biceps-'+e.id);assert(content().includes('id="stepHeading" tabindex="-1">'+e.name+'</h1>'));assert(content().includes('Retour — Biceps'));assert(content().includes('Matériel nécessaire'));assert(content().includes(e.gear));assert(content().includes('Démonstration et fiche technique à venir.'));assert.equal(content().includes('Compatible avec le matériel de ton profil.'),selected.some(x=>x.id===e.id));assert(!/<img|<video|<canvas/.test(content()));view('muscu-group-biceps');expectBiceps(bicepsExercises);}
+ for(const e of bicepsExercises){view('muscu-exercise-biceps-'+e.id);assert(content().includes('id="stepHeading" tabindex="-1">'+e.name+'</h1>'));assert(content().includes('Retour — Biceps'));assert(content().includes('Matériel nécessaire'));assert(content().includes(e.gear));assert.equal(content().includes('Compatible avec le matériel de ton profil.'),selected.some(x=>x.id===e.id));if(e.id==='curl-marteau'){
+ assert(content().includes('class="exercise-sheet-grid"'));
+ assert(content().includes('id="exerciseDemo"'));assert(content().includes('controls muted loop playsinline'));assert(content().includes('src="'+pilot.demonstration.src+'"'));
+ assert(content().includes('poster="'+pilot.demonstration.poster+'"'));
+ assert(content().includes('Muscles sollicités'));for(const m of pilot.muscles)assert(content().includes(m));
+ assert(content().includes('Exécution du mouvement'));for(const step of pilot.steps){assert(content().includes(step.title));assert(content().includes(step.text))}
+ assert(content().includes('Erreurs à éviter'));for(const err of pilot.errors)assert(content().includes(err));
+ assert(content().includes('Conseil du coach'));assert(content().includes('Exemple à adapter'));assert(content().includes('Repères de séance'));assert(!content().includes('Démonstration et fiche technique à venir.'));
+ }else{assert(content().includes('Démonstration et fiche technique à venir.'));assert(!/<img|<video|<canvas/.test(content()));}view('muscu-group-biceps');expectBiceps(bicepsExercises);}
  scope('compatible');expectBiceps(selected);
  }else{assert(content().includes('Les exercices de ce groupe seront ajoutés progressivement'));assert(!content().includes('class="exercise-row"'))}view('muscu-library');expectGroups()}
 // Update the real profile via the existing edit workflow, without rewriting it.
@@ -92,4 +107,4 @@ view('profile');click({edit:'2'});choice('days','5');action('cancel');assert(sta
 vm.runInContext(scripts[0][1],ctx);expectHome();
 const saved=state();const old=JSON.parse(JSON.stringify(saved));old.data.duration='45';old.data.activities=['cardio','weights'];old.data.equipment=['cardio','bench','mat'];store.set('atlas.sport.profile.v1',JSON.stringify(old));vm.runInContext(scripts[0][1],ctx);expectHome();view('profile');assert(content().includes('Banc de musculation'));assert(content().includes('Autre cardio / à préciser'));
 (async()=>{for(const [v,range] of [['20','15–30'],['30','30–45'],['45','45–60'],['60','60–75'],['75','75–90']]){const data=structuredClone(old);data.data.duration=v;const handler=document.querySelector('#importInput').change;await handler({target:{files:[{size:1024,text:async()=>JSON.stringify(data)}],value:''}});assert(content().includes('Bonjour Alex'));assert(content().includes(range));assert(state().completed);assert.equal(state().data.duration,range.replace('–','-'))}
-view('profile');action('reset');assert(!state().completed);assert.equal(state().data.name,'');assert(!document.querySelector('.shell').classList.contains('app-shell'));assert(!content().includes('Tes univers'));console.log('PASS: 28 Biceps entries, equipment filtering and exact combined requirements, empty state, full catalogue, profile updates and exercise navigation; seven muscle groups and return navigation, onboarding and V1.8 home, new Musculation hub, all 4 entries, return navigation, real profile equipment/preferences, unchanged other universes, existing programme, profile edits/import/reset.')})().catch(e=>{console.error(e);process.exit(1)});
+view('profile');action('reset');assert(!state().completed);assert.equal(state().data.name,'');assert(!document.querySelector('.shell').classList.contains('app-shell'));assert(!content().includes('Tes univers'));console.log('PASS: populated Curl marteau pilot, looping demonstration assets, remaining 27 placeholders; 28 Biceps entries, equipment filtering and exact combined requirements, empty state, full catalogue, profile updates and exercise navigation; seven muscle groups and return navigation, onboarding and V1.8 home, new Musculation hub, all 4 entries, return navigation, real profile equipment/preferences, unchanged other universes, existing programme, profile edits/import/reset.')})().catch(e=>{console.error(e);process.exit(1)});

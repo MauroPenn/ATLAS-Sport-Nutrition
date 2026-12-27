@@ -159,11 +159,33 @@ function muscleGroupPage(g){
  const body=exercises.length?'<div class="muscle-detail-layout">'+photo+'<div class="exercise-column">'+exerciseFilters(visible.length,exercises.length)+rows+'</div></div>':photo+'<div class="muscle-empty" role="status">Les exercices de ce groupe seront ajoutés progressivement.</div>';
  return appNav()+'<section class="muscle-detail" aria-labelledby="stepHeading"><div class="muscle-head">'+muscleBack('muscu-library','Retour aux groupes musculaires')+'</div>'+body+'</section>';
 }
+function exerciseGear(e,missing,availability){
+ return '<div class="exercise-gear"><h2>Matériel nécessaire</h2><p>'+esc(e.gear)+'</p><p class="exercise-availability'+(missing.length?' unavailable':'')+'">'+esc(availability)+'</p></div>';
+}
+function exerciseDemonstration(sheet){
+ const d=sheet.demonstration;
+ if(!d)return '<div class="exercise-panel" role="status">Démonstration à venir.</div>';
+ return '<figure class="exercise-demo"><video class="exercise-video" id="exerciseDemo" width="'+d.width+'" height="'+d.height+'" controls muted loop playsinline preload="metadata" poster="'+esc(d.poster)+'" aria-label="'+esc(d.label)+'"><source src="'+esc(d.src)+'" type="'+esc(d.type)+'">Ton navigateur ne peut pas lire cette démonstration.</video><figcaption>Face et profil · Démonstration en boucle</figcaption></figure>';
+}
+function exerciseExample(example){
+ if(!example)return '';
+ const columns=[['Séries',example.sets],['Répétitions',example.reps],['Repos',example.rest],['Tempo',example.tempo]];
+ return '<section class="exercise-panel exercise-example"><div class="exercise-panel-heading"><h2>Repères de séance</h2><span>Exemple à adapter</span></div><dl class="exercise-metrics">'+columns.map(([label,value])=>'<div><dt>'+esc(label)+'</dt><dd>'+esc(value)+'</dd></div>').join('')+'</dl></section>';
+}
 function exercisePage(e){
  const group=MUSCLE_GROUPS.find(g=>g.id===e.groupId);
  const missing=missingEquipment(e);
  const availability=missing.length?'Matériel non renseigné : '+missing.map(k=>desc('equipment',k)).join(' · '):'Compatible avec le matériel de ton profil.';
- return appNav()+'<section class="muscle-detail exercise-detail" aria-labelledby="stepHeading"><div class="muscle-head">'+muscleBack(muscleViewId(group),'Retour — '+group.name)+'</div><div class="muscle-head"><h1 id="stepHeading" tabindex="-1">'+esc(e.name)+'</h1></div><div class="exercise-gear"><h2>Matériel nécessaire</h2><p>'+esc(e.gear)+'</p><p class="exercise-availability'+(missing.length?' unavailable':'')+'">'+esc(availability)+'</p></div><div class="muscle-empty" role="status">Démonstration et fiche technique à venir.</div></section>';
+ const sheet=ATLAS_EXERCISE_SHEETS[e.groupId+'/'+e.id];
+ const head=appNav()+'<section class="muscle-detail exercise-detail" aria-labelledby="stepHeading"><div class="muscle-head">'+muscleBack(muscleViewId(group),'Retour — '+group.name)+'</div><div class="exercise-title"><h1 id="stepHeading" tabindex="-1">'+esc(e.name)+'</h1>'+(sheet?'<p>'+esc(sheet.summary)+'</p>':'')+'</div>';
+ const gear=exerciseGear(e,missing,availability);
+ if(!sheet)return head+gear+'<div class="muscle-empty" role="status">Démonstration et fiche technique à venir.</div></section>';
+ const muscles='<section class="exercise-panel"><h2>Muscles sollicités</h2><div class="exercise-muscles">'+sheet.muscles.map(m=>'<span>'+esc(m)+'</span>').join('')+'</div><p class="exercise-movement">'+esc(sheet.movement)+'</p></section>';
+ const steps='<section class="exercise-panel"><h2>Exécution du mouvement</h2><ol class="exercise-steps">'+sheet.steps.map(step=>'<li><div><h3>'+esc(step.title)+'</h3><p>'+esc(step.text)+'</p></div></li>').join('')+'</ol></section>';
+ const errors='<section class="exercise-panel exercise-errors"><h2>Erreurs à éviter</h2><ul>'+sheet.errors.map(error=>'<li>'+esc(error)+'</li>').join('')+'</ul></section>';
+ const advice='<section class="exercise-panel exercise-tip"><h2>Conseil du coach</h2><p>'+esc(sheet.tip)+'</p></section>';
+ const source=sheet.source?'<p class="exercise-source">Référence technique : <a href="'+esc(sheet.source.url)+'" target="_blank" rel="noopener noreferrer">'+esc(sheet.source.name)+'</a></p>':'';
+ return head+'<div class="exercise-sheet-grid"><div class="exercise-sheet-primary">'+exerciseDemonstration(sheet)+exerciseExample(sheet.example)+advice+'</div><div class="exercise-sheet-secondary">'+gear+muscles+steps+errors+'</div></div>'+source+'</section>';
 }
 
 function appContent(){if(activeView==='home')return home();if(activeView==='programme')return programmePage();if(activeView==='muscu-library')return muscleLibrary();const group=muscleGroupBy(activeView);if(group)return muscleGroupPage(group);const exercise=exerciseBy(activeView);if(exercise)return exercisePage(exercise);const h=hubBy(activeView);if(h)return renderHub(h);const c=hubChildBy(activeView);if(c)return renderHubChild(c);const m=moduleBy(activeView);return m?modulePage(m):home()}
@@ -183,6 +205,8 @@ function render(focus=false){
  $('#content').innerHTML=stepContent()+'<div id="error" class="error" role="alert"></div>';
  $('#footer').innerHTML=(editMode?'<button class="btn" data-action="cancel">Annuler</button>':state.step>0?'<button class="btn" data-action="back"><span class="arrow">‹</span> Retour</button>':'<button class="btn" data-action="import">Importer</button>')+'<div class="footer-right"><span class="footer-hint">'+(state.step===5?'Vérifie tes informations':'Enregistrement local')+'</span><button class="btn primary" data-action="next">'+(state.step===5?'Enregistrer mon profil':editMode?'Valider':'Continuer')+' <span class="arrow">'+(state.step===5?'✓':'›')+'</span></button></div>'
  }
+ const demo=$('#exerciseDemo');
+ if(demo&&typeof demo.play==='function'&&!(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)){demo.muted=true;demo.play().catch(()=>{});}
  if(focus){window.scrollTo({top:0,behavior:'instant'});requestAnimationFrame(()=>$('#stepHeading')?.focus({preventScroll:true}))}
 }
 function setError(msg){const el=$('#error');if(el){el.textContent=msg;el.classList.toggle('visible',Boolean(msg));if(msg)el.scrollIntoView({block:'nearest',behavior:'smooth'})}}

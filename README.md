@@ -1,6 +1,6 @@
 # ATLAS — Sport & Nutrition
 
-Version de référence : **V1.10.2 — bibliothèque Biceps et filtre par matériel**, intégrée à la V1.10.1.
+Version de référence : **V1.10.3 — fiche pilote Curl marteau**, intégrée à la V1.10.2 validée.
 
 Bandeaux Accueil et Mon programme : photographie panoramique unique, texte HTML en surimpression et aucun effet de fusion. Titres du coach et de toutes les pages : suppression du contour de focus parasite sur les titres ciblés par la navigation ; les boutons et autres contrôles gardent leur focus visible.
 
@@ -8,7 +8,7 @@ Musculation → Bibliothèque d’exercices : sept groupes historiques (Pectorau
 
 Par défaut, « Mon matériel » ne montre que les exercices dont tous les équipements sportifs requis sont renseignés dans le profil. « Tous les exercices » permet de consulter le catalogue complet, sans modifier le profil. Le compteur reflète le nombre de bandeaux affichés. Les sièges stables sont des accessoires domestiques et ne sont pas filtrés. Une barre de traction reste requise pour les tractions ; le banc inclinable est associé aux haltères ; la machine guidée à biceps doit être renseignée spécifiquement (la catégorie générale de machines ne suffit pas). Les accessoires précis des poulies et les conditions réelles d'usage restent à vérifier à la lecture des fiches.
 
-Chaque bandeau ouvre une fiche portant le nom, le matériel nécessaire et l'indication de compatibilité, avec un retour aux biceps. Les démonstrations et les consignes techniques restent à compléter. Les autres groupes restent inchangés. Le profil existant est conservé ; de nouveaux choix sont proposés dans Environnement (barre EZ, pupitre Scott et machine à biceps).
+Chaque bandeau ouvre une fiche portant le nom, le matériel nécessaire et l'indication de compatibilité, avec un retour aux biceps. Le Curl marteau présente le modèle pilote : démonstration ATLAS en quatre poses (face/profil), lecture muette en boucle avec commandes natives, poster, matériel, muscles, quatre étapes, erreurs, conseil du coach et exemple de paramètres de séance (non personnalisé). La lecture automatique est désactivée si le système demande une réduction des animations. En écran étroit, la fiche passe en une colonne. La technique a été vérifiée sur le guide ACE : https://www.acefitness.org/resources/everyone/exercise-library/10/hammer-curl/ ; illustration fournie par le projet ATLAS, reprise sans changement du MP4 ATLAS_B_Curl_marteau_4_positions.mp4 daté du 25 décembre. Les 27 autres fiches restent des fiches nominatives en attendant la validation du modèle. Les autres groupes restent inchangés. Le profil existant est conservé ; de nouveaux choix sont proposés dans Environnement (barre EZ, pupitre Scott et machine à biceps).
 
 ## Démarrer
 Ouvrir `index.html` dans un navigateur moderne, en conservant les fichiers au même niveau. Pour publier sur GitHub Pages : Settings → Pages → Deploy from a branch → main → / (root) → Save. À faire après l'ajout des fichiers.
@@ -21,8 +21,9 @@ Tous les fichiers sont à la racine du dépôt pour rester compatibles avec le d
 - `catalogues.js` : options du questionnaire et configuration des univers.
 - `muscles.js` : identifiants stables, noms et images des groupes ; `muscles.css` : grille et page de groupe. Les futurs exercices seront reliés à leur identifiant de groupe.
 - `exercices.js` : catalogue indépendant (ID, groupe, nom, matériel requis et matériel détaillé), prêt à accueillir les autres groupes et les illustrations.
-- Médias `*.webp`, `*.jpg`, `*.woff`, `*.mp3` : images, polices et sons. Les médias déjà présents sont conservés ; aucun nouveau média dans cette version.
-- `test_hub.cjs` : contrôle automatisé de la logique (profil fictif, navigation, 28 bandeaux Biceps, fiches, filtre par matériel, combinaisons d’équipements et cas sans résultats, musculation, import de profil et réinitialisation). Lancer `node test_hub.cjs` avec Node.js. Ne remplace pas un essai dans le navigateur.
+- `fiches.js` : contenu des fiches complètes, indexé par groupe/ID, indépendant du catalogue et du rendu.
+- Médias `*.webp`, `*.jpg`, `*.woff`, `*.mp3` : images, polices et sons. Les médias déjà présents sont conservés ; la vidéo du Curl marteau et son image fixe initiale sont ajoutées.
+- `test_hub.cjs` : contrôle automatisé de la logique (profil fictif, navigation, 28 bandeaux Biceps, fiche pilote, média et contenu de la fiche, filtre par matériel, combinaisons d’équipements et cas sans résultats, musculation, import de profil et réinitialisation). Lancer `node test_hub.cjs` avec Node.js. Ne remplace pas un essai dans le navigateur.
 
 ## Données et prochaines étapes
 Le profil reste stocké sur l'appareil (localStorage). Exporter un profil depuis un ancien emplacement puis l'importer sur le nouvel emplacement si nécessaire ; ne jamais déposer un profil personnel sur GitHub. Pas encore de synchronisation, de moteur IA connecté ou de bibliothèque complète d'exercices et recettes. Les futurs catalogues et médias seront ajoutés à part.
