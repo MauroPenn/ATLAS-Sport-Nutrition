@@ -26,6 +26,8 @@ vm.createContext(ctx);vm.runInContext(catalogue,ctx);vm.runInContext(muscles,ctx
 const pilot=JSON.parse(vm.runInContext('JSON.stringify(ATLAS_EXERCISE_SHEETS["biceps/curl-marteau"])',ctx));
 assert.equal(vm.runInContext('Object.keys(ATLAS_EXERCISE_SHEETS).length',ctx),1);
 assert.equal(pilot.steps.length,4);
+assert(pilot.demonstration.label.includes("sept positions"));
+assert.equal(pilot.demonstration.src,"biceps-curl-marteau-v7-corrige.mp4");
 assert(fs.statSync(path.join(root,pilot.demonstration.src)).size>100000);
 assert(fs.statSync(path.join(root,pilot.demonstration.poster)).size>10000);
 assert(read('muscles.css').includes('@media(max-width:900px){.exercise-sheet-grid{grid-template-columns:minmax(0,1fr)'));

@@ -7,10 +7,10 @@ const ATLAS_EXERCISE_SHEETS=Object.freeze({
   movement:'Isolation des fléchisseurs du coude',
   demonstration:{
    type:'video/mp4',
-   src:'biceps-curl-marteau.mp4',
-   poster:'biceps-curl-marteau-poster.jpg',
+   src:'biceps-curl-marteau-v7-corrige.mp4',
+   poster:'biceps-curl-marteau-v7-corrige-poster.jpg',
    width:1440,height:1040,
-   label:'Curl marteau : démonstration en quatre positions, de face et de profil.'
+   label:'Curl marteau : démonstration en sept positions, de face et de profil.'
   },
   steps:[
    {title:'Position de départ',text:'Debout, pieds stables, un haltère dans chaque main. Bras près du buste et paumes tournées l’une vers l’autre.'},
