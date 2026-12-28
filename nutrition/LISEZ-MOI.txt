@@ -1,16 +1,17 @@
-ATLAS NUTRITION — V18 — RETOUR DE LA BIBLIOTHÈQUE HISTORIQUE
-625 recettes · 14 catégories · 625 illustrations (125 nouvelles)
+ATLAS SPORT & NUTRITION — V19
+725 recettes · 625 illustrations conservées · 100 nouvelles fiches à illustrer
+Lot 07 : 60 recettes de pâtes et sauces, 25 pizzas, 15 focaccias.
+Trois filtres thématiques : Pâtes et sauces, Pizzas maison, Focaccias.
+Les filtres pâtes et pizzas incluent certaines anciennes fiches sans modifier leurs catégories d'origine.
+Les 625 anciennes fiches, leurs identifiants et leurs images sont strictement conservés.
+Les valeurs nutritionnelles restent des estimations génériques, à valider avec CIQUAL et les étiquettes ; IG des plats non mesuré. Les nouvelles recettes restent à tester en cuisine.
 
-Cette mise à jour conserve les 500 recettes, leurs identifiants, leurs photos et leurs favoris d'origine.
-Elle ajoute les 125 recettes de l'ancienne bibliothèque (la source originale intégrale est conservée dans chaque fiche JSON importée).
-Les nouvelles catégories : Pains, pizzas & bruschettas ; Quiches & tartes ; Cakes salés & terrines ; Pâtes à tartiner ; Mijoteuse.
-Les variantes de pains aux lentilles corail restent des recettes distinctes. Les titres de deux pâtes à tartiner et pains sont précisés pour éviter la confusion.
-Mesures, variantes, informations et conseils originaux conservés. Les temps historiques sont estimatifs si non renseignés. Les rendements historiques non précisés sont proposés, à valider.
-Valeurs nutritionnelles : 47 nouvelles recettes avec repères indicatifs (calcul générique ou fiche d’origine), 78 à calculer, jamais remplacées par de faux zéros. Vérifier les allergènes, les étiquettes, les temps de cuisson et les portions. Aucun IG du plat mesuré.
-Photos : fichiers WebP (960 × 720 et miniatures 480 × 360), chargement progressif, cadrage conservé. Nouvelles illustrations générées, à valider visuellement. 0 photos historiques restant à produire.
-
-INSTALLATION DEPUIS V17 : Extraire cette archive dans le dossier nutrition du dépôt ATLAS-Sport-Nutrition déjà cloné.
-Accepter le remplacement de index.html et LISEZ-MOI.txt ; conserver le dossier assets, qui reçoit 250 nouveaux fichiers WebP.
-Le fichier ATLAS_Nutrition_625_recettes.json est le catalogue complet. L'ancien fichier ATLAS_Nutrition_500_recettes.json peut rester : il n'est plus utilisé par la page.
-Ne jamais remplacer index.html à la racine du dépôt Sport. Dans GitHub Desktop, saisir « ATLAS Nutrition V18 – 625 recettes historiques », Commit to main, puis Push origin.
-Site nutrition : https://mauropenn.github.io/ATLAS-Sport-Nutrition/nutrition/
+MISE À JOUR DEPUIS V18 (GitHub Desktop)
+1. Extraire cette archive dans le dossier nutrition de votre dépôt ATLAS-Sport-Nutrition.
+2. Accepter le remplacement de index.html et LISEZ-MOI.txt.
+3. Conserver intégralement le dossier assets existant et ses images WebP.
+4. Dans GitHub Desktop, vérifier les 3 fichiers ajoutés/modifiés ; saisir :
+   ATLAS Nutrition V19 - 725 recettes
+5. Commit to main, puis Push origin. Attendre le déploiement GitHub Pages et actualiser la page Nutrition.
+Cette archive est une mise à jour différentielle, pas une application complète autonome.
+Les 100 photos seront ajoutées dans un lot distinct, aux formats WebP optimisés habituels.
