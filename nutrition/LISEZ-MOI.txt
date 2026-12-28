@@ -1,15 +1,17 @@
-ATLAS SPORT & NUTRITION — V20.1
+ATLAS SPORT & NUTRITION — V21
 725 recettes illustrées · 18 catégories
-Correction du classement : l'ancienne catégorie Pains, pizzas & bruschettas est remplacée par :
-- Pains maison : 11 recettes (fougasse incluse).
-- Bruschettas : 14 recettes.
-- Les 2 recettes de pizza rejoignent Pizzas maison, qui conserve 29 fiches visibles (dont deux fiches transversales).
-Toutes les recettes et les images WebP, les identifiants, les favoris et les autres fonctionnalités sont conservés.
-Les valeurs nutritionnelles restent des estimations génériques, à valider avec CIQUAL et les étiquettes ; IG des plats non mesuré.
+NOUVEAUTÉ : VALIDATION CULINAIRE PERSONNELLE
+- Dans une fiche, ouvrir Mon avis. Choisir À tester / Testée, à améliorer / Testée & approuvée.
+- Note facultative sur 5, remarques personnelles et date de dernière mise à jour.
+- Enregistrer : le statut et la note s'affichent sur la fiche et dans le catalogue.
+- Filtre Validation culinaire : tous les statuts, recettes testées, à tester, à améliorer, approuvées.
+- Sauvegarde des avis : export JSON et import depuis un autre appareil, fusion par dernière mise à jour.
+- Les avis sont locaux au navigateur/appareil (pas de synchronisation automatique). Exporter une copie avant d'effacer les données du navigateur.
+Aucune recette prévalidée : les statuts sont uniquement tes retours. Les favoris, listes de courses et identifiants sont conservés sans changement. Les valeurs nutritionnelles demeurent indicatives.
 
-MISE À JOUR DEPUIS V20 (GitHub Desktop)
+MISE À JOUR DEPUIS V20.1 (GitHub Desktop)
 1. Extraire cette archive dans le dossier nutrition de votre dépôt ATLAS-Sport-Nutrition.
-2. Accepter le remplacement des 3 fichiers. Ne rien supprimer du dossier assets.
-3. Dans GitHub Desktop, saisir : ATLAS Nutrition V20.1 - Categories pains et bruschettas
+2. Accepter le remplacement de index.html et LISEZ-MOI.txt ; ne rien supprimer du dossier assets ni du catalogue JSON.
+3. Dans GitHub Desktop, saisir : ATLAS Nutrition V21 - Validation culinaire
 4. Commit to main, puis Push origin. Attendre le déploiement GitHub Pages et actualiser la page Nutrition.
 Cette archive est une mise à jour différentielle, pas une application complète autonome.

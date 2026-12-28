@@ -42,6 +42,67 @@ dialog{background:var(--panel);color:var(--text);border:1px solid #495154;border
 @media(max-width:900px){.recipe-hero.has-photo{grid-template-columns:min(38%,340px) minmax(0,1fr);gap:18px;padding:15px}.recipe-hero.has-photo .recipe-info{padding:9px 5px 9px 0;gap:10px}.recipe-hero.has-photo .recipe-info h1{font-size:clamp(30px,4vw,36px)}}
 @media(max-width:680px){.catalog-stats strong:nth-of-type(3){margin-left:5px}.recipe-card-content{padding:14px 15px}.recipe-list-card.illustrated .recipe-card-content{min-height:0}.recipe-thumb{aspect-ratio:4/3}.recipe-hero.has-photo{display:flex;flex-direction:column;align-items:stretch;gap:0;min-height:0;padding:13px}.recipe-hero.has-photo .food{width:min(100%,400px);height:auto;align-self:center;aspect-ratio:4/3;min-height:0;border-radius:11px}.recipe-hero.has-photo .recipe-info{padding:17px 4px 5px}.recipe-hero.has-photo .recipe-info h1{font-size:clamp(31px,8.5vw,37px)}}
 .recipe-thumb{height:auto}.catalog-more{display:flex;justify-content:center;align-items:center;margin:15px auto 0;min-height:44px;min-width:220px}.catalog-more[hidden]{display:none!important}
+/* V21 — retours culinaires personnels */
+.tags{align-items:center}
+.review-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 15px}
+.review-filter-wrap{display:flex;gap:10px;align-items:center;flex-wrap:wrap;min-width:0}
+.review-filter-wrap label{font-size:12px;color:var(--muted);font-weight:700}
+.review-select{font:700 13px/1.3 Manrope,system-ui,sans-serif;color:var(--text);background:var(--panel2);border:1px solid #485155;border-radius:10px;padding:10px 32px 10px 12px;min-height:44px;max-width:100%;color-scheme:dark;cursor:pointer}
+.review-select:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.review-toolbar .btn{font-size:12px;min-height:44px;padding:9px 13px}
+.review-badge{display:inline-flex;align-items:center;gap:5px;font-weight:700;font-size:12px;line-height:1.35;color:#c2c9cc;background:#252b2e;border:1px solid #465055;border-radius:9px;padding:5px 9px;width:fit-content;max-width:100%}
+button.review-badge{cursor:pointer;min-height:44px;font:700 12px/1.3 Manrope,system-ui,sans-serif;padding:9px 12px;text-align:left}
+button.review-badge:hover{border-color:var(--accent)}
+.review-badge.approved{color:#a7e1b9;background:#20372c;border-color:#416b50}
+.review-badge.improve{color:#ffbc83;background:#392a20;border-color:#845631}
+.review-cardline{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:3px}
+.review-cardline .review-badge{font-size:11px;padding:4px 8px}
+.review-score{font-size:12px!important;font-weight:700;color:var(--accent2)}
+.review-recipe-title{font:700 24px/1.2 Barlow,Manrope,system-ui,sans-serif;color:var(--text);margin:0 0 5px}
+.review-dialog-note{font-size:12px;color:var(--muted);margin:0 0 18px}
+.review-label{font-size:13px;font-weight:700;display:block;margin:0 0 8px}
+.review-status-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 17px}
+.review-choice{background:#24292c;color:var(--text);border:1px solid #465055;border-radius:12px;min-height:68px;padding:10px;font-size:12px;line-height:1.3;text-align:left;display:flex;flex-direction:column;justify-content:center;gap:4px}
+.review-choice .review-symbol{font-size:19px;line-height:1.15;font-weight:700;color:var(--muted)}
+.review-choice[aria-pressed=true]{border:2px solid #929c9f;background:#303638;padding:9px}
+.review-choice.improve[aria-pressed=true]{border-color:#e7914d;background:#392a20;color:#ffc18d}
+.review-choice.approved[aria-pressed=true]{border-color:#73b889;background:#20372c;color:#b1e6bf}
+.review-choice.improve .review-symbol{color:var(--accent2)}
+.review-choice.approved .review-symbol{color:var(--green)}
+.review-rating-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:6px}
+.review-rating-top .review-label{margin:0}
+.review-rating-value{font-size:12px;color:var(--muted)}
+.review-stars{display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin-bottom:15px}
+.review-star{width:46px;min-height:46px;border:1px solid #465055;border-radius:10px;display:grid;place-items:center;background:#24292c;font:28px/1 system-ui,sans-serif;color:#a6afb1;padding:2px}
+.review-star[aria-pressed=true]{color:#ffb36c;background:#3a2a20;border-color:#a66a42}
+.review-erase{background:transparent;border:0;color:var(--muted);min-height:44px;padding:0 4px;font-size:12px;text-decoration:underline}
+.review-comment{width:100%;resize:vertical;min-height:100px;max-height:240px;background:#14181a;border:1px solid #465055;color:var(--text);border-radius:11px;padding:12px;line-height:1.45;font-size:14px}
+.review-comment::placeholder{color:#899397}
+.review-meta{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-top:5px;flex-wrap:wrap;font-size:11px;color:var(--muted)}
+.review-feedback{font-size:12px;color:var(--accent2);min-height:18px;margin-top:8px}
+.review-feedback:empty{display:none}
+.review-reset{background:transparent;border:0;color:var(--muted);font-size:12px;text-decoration:underline;padding:4px 0;min-height:44px}
+.review-backup-note{color:var(--muted);font-size:13px;line-height:1.55;margin-bottom:15px}
+.review-backup-actions{display:grid;gap:10px}
+.review-backup-actions .btn{justify-content:flex-start}
+.review-backup-info{margin-top:13px;font-size:12px;color:var(--accent2);white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:680px){
+ .review-toolbar{gap:7px;margin-bottom:12px;align-items:stretch}
+ .review-filter-wrap{flex:1;gap:5px;flex-direction:column;align-items:stretch;min-width:150px}
+ .review-filter-wrap label{font-size:11px}
+ .review-select{width:100%;font-size:12px;min-height:44px;padding:10px 5px 10px 9px}
+ .review-toolbar>.btn{align-self:flex-end;padding:10px;font-size:11px}
+ .review-status-grid{grid-template-columns:1fr;gap:6px;margin-bottom:15px}
+ .review-choice{flex-direction:row;align-items:center;justify-content:flex-start;min-height:45px;padding:9px 12px}
+ .review-choice[aria-pressed=true]{padding:8px 11px}
+ .review-choice .review-symbol{font-size:19px;width:22px;text-align:center;flex:none}
+ .review-stars{gap:6px}
+ .review-star{width:44px;min-height:44px}
+ .review-erase{min-height:38px}
+ .review-recipe-title{font-size:22px}
+ .review-comment{min-height:92px}
+}
+
 </style>
 </head>
 <body>
@@ -52,6 +113,11 @@ dialog{background:var(--panel);color:var(--text);border:1px solid #495154;border
 <main class="wrap catalog" id="catalog">
 <section class="catalog-hero"><div class="catalog-hero-copy"><h1>Les recettes ATLAS</h1><p>725 recettes maison, dont 100 nouvelles recettes de pâtes, pizzas et focaccias.</p><div class="catalog-stats"><strong>725</strong><span>recettes</span><strong>18</strong><span>catégories</span><strong>725</strong><span>illustrées</span></div></div><div class="catalog-visual"><img id="catalogChef" alt="Chef ATLAS Sport et Nutrition"></div></section>
 <div class="catalog-tools"><label class="sr-only" for="recipeSearch">Rechercher une recette</label><input id="recipeSearch" type="search" placeholder="Rechercher une recette, un ingrédient…" autocomplete="off"><button type="button" class="btn secondary" id="favoriteFilter" aria-pressed="false">♡ Favoris</button></div>
+ <div class="review-toolbar">
+   <div class="review-filter-wrap"><label for="reviewFilter">Validation culinaire</label><select class="review-select" id="reviewFilter"><option value="all">Tous les statuts</option><option value="tested">Recettes testées</option><option value="untested">À tester</option><option value="improve">À améliorer</option><option value="approved">Approuvées</option></select></div>
+   <button type="button" class="btn secondary" id="reviewBackupOpen">Sauvegarde des avis</button>
+ </div>
+
 <div class="categories" id="categoryFilters" role="group" aria-label="Catégories"></div>
 <div class="catalog-summary"><h2 id="catalogHeading">Toutes les recettes</h2><span id="resultsCount" aria-live="polite"></span></div>
 <div class="recipe-cards" id="recipeCards"></div>
@@ -67,7 +133,7 @@ dialog{background:var(--panel);color:var(--text);border:1px solid #495154;border
    <div class="eyebrow" id="recipeEyebrow"></div>
    <h1 id="recipeTitle"></h1>
    <p class="desc" id="recipeDesc"></p>
-   <div class="meta" id="recipeMeta"></div><div class="tags"><span class="tag" id="imageTag">Photo à venir</span></div>
+   <div class="meta" id="recipeMeta"></div><div class="tags"><span class="tag" id="imageTag">Photo à venir</span><button type="button" class="review-badge" id="reviewTrigger">Mon avis · À tester</button></div>
    <div class="hero-buttons"><button class="btn primary" type="button" id="mainCook" data-cook><span class="symbol" aria-hidden="true">▷</span> Cuisiner avec moi</button><button class="btn secondary" type="button" id="jumpIngredients">Voir les ingrédients ↓</button></div>
   </div>
  </article>
@@ -104,7 +170,7 @@ dialog{background:var(--panel);color:var(--text);border:1px solid #495154;border
    <div class="extra-card"><h3>Variantes &amp; substitutions</h3><ul id="variantsList"></ul></div>
    <div class="extra-card"><h3>Allergènes à connaître</h3><p id="allergenText"></p></div>
  </div></section>
- <footer class="foot">Formulation originale ATLAS · Fiche V3 · Premier lot à tester en cuisine.</footer>
+ <footer class="foot">Recette ATLAS · Avis culinaire personnel.</footer>
 </main>
 <div class="mobile-bar" id="mobileCookBar" hidden><button type="button" class="btn primary" data-cook>▷ &nbsp; Cuisiner avec moi</button></div>
 <dialog id="cookDialog" aria-labelledby="cookTitle">
@@ -124,6 +190,48 @@ dialog{background:var(--panel);color:var(--text);border:1px solid #495154;border
  <div class="dialog-body"><p class="dialog-note" id="shoppingInfo">Liste de cette recette, conservée sur cet appareil.</p><ul class="shopping-list" id="shoppingList"></ul><div class="shopping-buttons"><button type="button" class="btn secondary" id="copyShopping">Copier</button><button type="button" class="btn secondary" id="downloadShopping">Télécharger (.txt)</button><button type="button" class="btn" id="clearShopping">Vider</button></div></div>
  <div class="dialog-foot"><button type="button" class="btn primary" id="closeShopping2">Terminé</button></div>
 </dialog>
+<dialog id="reviewDialog" aria-labelledby="reviewTitle">
+ <div class="dialog-head"><h2 id="reviewTitle">Mon avis culinaire</h2><button class="x" type="button" id="reviewClose" aria-label="Fermer mon avis">×</button></div>
+ <div class="dialog-body">
+  <h3 class="review-recipe-title" id="reviewRecipeName"></h3>
+  <p class="review-dialog-note">À renseigner selon ton expérience en cuisine.</p>
+  <span class="review-label" id="reviewStatusLabel">Statut de la recette</span>
+  <div class="review-status-grid" role="group" aria-labelledby="reviewStatusLabel">
+   <button type="button" class="review-choice" id="reviewUntested" aria-pressed="true"><span class="review-symbol" aria-hidden="true">○</span>À tester</button>
+   <button type="button" class="review-choice improve" id="reviewImprove" aria-pressed="false"><span class="review-symbol" aria-hidden="true">↻</span>Testée, à améliorer</button>
+   <button type="button" class="review-choice approved" id="reviewApproved" aria-pressed="false"><span class="review-symbol" aria-hidden="true">✓</span>Testée &amp; approuvée</button>
+  </div>
+  <div class="review-rating-top"><span class="review-label" id="reviewRatingLabel">Ma note (facultative)</span><span id="reviewRatingValue" class="review-rating-value" aria-live="polite">Non notée</span></div>
+  <div class="review-stars" role="group" aria-labelledby="reviewRatingLabel">
+   <button type="button" class="review-star" id="reviewStar1" aria-label="1 étoile sur 5" aria-pressed="false">☆</button>
+   <button type="button" class="review-star" id="reviewStar2" aria-label="2 étoiles sur 5" aria-pressed="false">☆</button>
+   <button type="button" class="review-star" id="reviewStar3" aria-label="3 étoiles sur 5" aria-pressed="false">☆</button>
+   <button type="button" class="review-star" id="reviewStar4" aria-label="4 étoiles sur 5" aria-pressed="false">☆</button>
+   <button type="button" class="review-star" id="reviewStar5" aria-label="5 étoiles sur 5" aria-pressed="false">☆</button>
+   <button class="review-erase" id="reviewClearRating" type="button">Retirer la note</button>
+  </div>
+  <label class="review-label" for="reviewComment">Mes remarques (facultatif)</label>
+  <textarea class="review-comment" id="reviewComment" rows="4" maxlength="2000" placeholder="Goût, texture, temps de cuisson, ingrédients à modifier…"></textarea>
+  <div class="review-meta"><span id="reviewSavedDate">Aucun avis enregistré</span><span id="reviewCharCount">0 / 2000</span></div>
+  <button type="button" class="review-reset" id="reviewReset">Réinitialiser l'avis</button>
+  <div class="review-feedback" id="reviewFeedback" role="status" aria-live="polite"></div>
+ </div>
+ <div class="dialog-foot"><button type="button" class="btn secondary" id="reviewCancel">Annuler</button><button type="button" class="btn primary" id="reviewSave">Enregistrer mon avis</button></div>
+</dialog>
+<dialog id="reviewBackupDialog" aria-labelledby="reviewBackupTitle">
+ <div class="dialog-head"><h2 id="reviewBackupTitle">Sauvegarde des avis</h2><button type="button" class="x" id="reviewBackupClose" aria-label="Fermer la sauvegarde">×</button></div>
+ <div class="dialog-body">
+  <p class="review-backup-note">Tes avis sont enregistrés dans ce navigateur, sur cet appareil. Exporte-les pour en garder une copie ou les transférer vers un autre appareil. L'importation conserve la version la plus récente de chaque avis.</p>
+  <div class="review-backup-actions">
+   <button type="button" class="btn secondary" id="reviewExport">Exporter mes avis (.json)</button>
+   <button type="button" class="btn secondary" id="reviewImport">Importer mes avis (.json)</button>
+   <input type="file" id="reviewImportFile" accept=".json,application/json" hidden>
+  </div>
+  <p class="review-backup-info" id="reviewBackupInfo" role="status" aria-live="polite"></p>
+ </div>
+ <div class="dialog-foot"><button type="button" class="btn primary" id="reviewBackupDone">Terminé</button></div>
+</dialog>
+
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
 'use strict';
@@ -141,7 +249,163 @@ let portions=recipe.basePortions;let checked=new Set();let favorite=!!get('favor
 let shopping=get('shopping',[]);if(!Array.isArray(shopping))shopping=[];
 let toastTimeout;
 function toast(message){$('toast').textContent=message;$('toast').classList.add('show');clearTimeout(toastTimeout);toastTimeout=setTimeout(()=>$('toast').classList.remove('show'),2800);}
-function servingLabel(r,n){return n===1?(r.servingSingular||'personne'):(r.servingPlural||'personnes')}
+/* V21 — données personnelles séparées du catalogue, pour les 725 recettes. */
+const reviewStatuses={
+ untested:{label:'À tester',symbol:'○'},
+ improve:{label:'Testée, à améliorer',symbol:'↻'},
+ approved:{label:'Testée & approuvée',symbol:'✓'}
+};
+const reviewStorage=new Map();
+const reviewRecipeIds=new Set(recipes.map(r=>r.id));
+const emptyReview=()=>({status:'untested',rating:0,comment:'',updatedAt:null});
+const reviewLimit=2000;
+function validateReview(v){
+ if(!v||typeof v!=='object'||!Object.prototype.hasOwnProperty.call(reviewStatuses,v.status)||!Number.isInteger(v.rating)||v.rating<0||v.rating>5||typeof v.comment!=='string'||v.comment.length>reviewLimit||typeof v.updatedAt!=='string')return null;
+ const timestamp=Date.parse(v.updatedAt);
+ if(!Number.isFinite(timestamp))return null;
+ return {status:v.status,rating:v.rating,comment:v.comment,updatedAt:new Date(timestamp).toISOString()};
+}
+for(const r of recipes){const item=validateReview(getFor(r.id,'review',null));if(item)reviewStorage.set(r.id,item)}
+function getReview(id){return reviewStorage.get(id)||emptyReview()}
+function persistReview(id,review){
+ reviewStorage.set(id,review);
+ try{localStorage.setItem(storagePrefix+id+'.review',JSON.stringify(review));return true}catch{return false}
+}
+function tested(review){return review.status!=='untested'}
+function matchReview(id,filter){
+ const review=getReview(id);
+ return filter==='all'||(filter==='tested'?tested(review):review.status===filter);
+}
+function reviewCounts(){
+ const counts={all:recipes.length,untested:0,improve:0,approved:0,tested:0};
+ for(const r of recipes)counts[getReview(r.id).status]++;
+ counts.tested=counts.improve+counts.approved;
+ return counts;
+}
+function renderReviewFilter(){
+ const counts=reviewCounts(),select=$('reviewFilter');
+ const opts=[['all','Tous les statuts'],['tested','Recettes testées'],['untested','À tester'],['improve','À améliorer'],['approved','Approuvées']];
+ select.replaceChildren();
+ for(const [key,label] of opts){const option=document.createElement('option');option.value=key;option.textContent=label+' · '+counts[key];select.append(option)}
+ select.value=reviewFilter;
+}
+function reviewLabel(item){return reviewStatuses[item.status].symbol+' '+reviewStatuses[item.status].label}
+function renderReviewTrigger(){
+ const item=getReview(recipe.id),trigger=$('reviewTrigger');
+ trigger.className='review-badge '+item.status;
+ trigger.textContent='Mon avis · '+reviewLabel(item)+(item.rating?' · '+item.rating+'/5 ★':'');
+ trigger.setAttribute('aria-label','Modifier mon avis : '+reviewStatuses[item.status].label+(item.rating?', '+item.rating+' étoiles sur 5':''));
+}
+function addReviewCard(inner,r){
+ const v=getReview(r.id);
+ if(v.status==='untested'&&!v.rating)return;
+ const row=document.createElement('div');row.className='review-cardline';
+ const badge=document.createElement('span');badge.className='review-badge '+v.status;badge.textContent=reviewLabel(v);row.append(badge);
+ if(v.rating){const score=document.createElement('span');score.className='review-score';score.textContent='★ '+v.rating+'/5';row.append(score)}
+ inner.append(row);
+}
+let reviewFilter='all',reviewDraft=emptyReview(),reviewEditingId=null;
+const statusButtons={untested:'reviewUntested',improve:'reviewImprove',approved:'reviewApproved'};
+function renderReviewDraft(){
+ for(const [status,id] of Object.entries(statusButtons))$(id).setAttribute('aria-pressed',String(reviewDraft.status===status));
+ for(let n=1;n<=5;n++){
+  const star=$('reviewStar'+n);star.textContent=n<=reviewDraft.rating?'★':'☆';star.setAttribute('aria-pressed',String(n<=reviewDraft.rating));
+ }
+ $('reviewRatingValue').textContent=reviewDraft.rating?reviewDraft.rating+' / 5':'Non notée';
+ $('reviewClearRating').disabled=!reviewDraft.rating;
+ $('reviewComment').value=reviewDraft.comment;
+ $('reviewCharCount').textContent=reviewDraft.comment.length+' / '+reviewLimit;
+}
+function openReview(){
+ reviewEditingId=recipe.id;
+ const item=getReview(reviewEditingId);reviewDraft={...item};
+ $('reviewRecipeName').textContent=recipe.title;
+ $('reviewSavedDate').textContent=item.updatedAt?'Dernière mise à jour : '+new Intl.DateTimeFormat('fr-FR',{dateStyle:'medium'}).format(new Date(item.updatedAt)):'Aucun avis enregistré';
+ $('reviewFeedback').textContent='';
+ renderReviewDraft();$('reviewDialog').showModal();
+}
+$('reviewTrigger').addEventListener('click',openReview);
+for(const [status,id] of Object.entries(statusButtons))$(id).addEventListener('click',()=>{reviewDraft.status=status;$('reviewFeedback').textContent='';renderReviewDraft()});
+for(let n=1;n<=5;n++)$('reviewStar'+n).addEventListener('click',()=>{reviewDraft.rating=n;$('reviewFeedback').textContent='';renderReviewDraft()});
+$('reviewClearRating').addEventListener('click',()=>{reviewDraft.rating=0;$('reviewFeedback').textContent='';renderReviewDraft()});
+$('reviewComment').addEventListener('input',()=>{
+ reviewDraft.comment=$('reviewComment').value.slice(0,reviewLimit);
+ $('reviewCharCount').textContent=reviewDraft.comment.length+' / '+reviewLimit;
+});
+$('reviewReset').addEventListener('click',()=>{
+ reviewDraft=emptyReview();renderReviewDraft();$('reviewFeedback').textContent='Enregistre pour effacer ton avis précédent.';
+});
+for(const id of ['reviewCancel','reviewClose'])$(id).addEventListener('click',()=>$('reviewDialog').close());
+$('reviewDialog').addEventListener('close',()=>{reviewEditingId=null;reviewDraft=emptyReview()});
+$('reviewSave').addEventListener('click',()=>{
+ if(!reviewEditingId||!reviewRecipeIds.has(reviewEditingId))return;
+ const item={status:reviewDraft.status,rating:reviewDraft.rating,comment:$('reviewComment').value.trim().slice(0,reviewLimit),updatedAt:new Date().toISOString()};
+ const ok=persistReview(reviewEditingId,item);
+ renderReviewTrigger();$('reviewDialog').close();
+ toast(ok?'Avis culinaire enregistré.':'Avis conservé pour cette session seulement : sauvegarde-le en JSON.');
+});
+$('reviewFilter').addEventListener('change',()=>{
+ const choice=$('reviewFilter').value;
+ reviewFilter=['all','tested','untested','improve','approved'].includes(choice)?choice:'all';renderCatalog();
+});
+function reviewBackupData(){
+ return {schemaVersion:'atlas.nutrition.reviews.v1',exportedAt:new Date().toISOString(),reviews:[...reviewStorage.entries()].map(([recipeId,item])=>({recipeId,...item}))};
+}
+function openReviewBackup(){
+ const c=reviewCounts();$('reviewBackupInfo').textContent=c.tested+' recette'+(c.tested===1?'':'s')+' testée'+(c.tested===1?'':'s')+' · '+c.approved+' approuvée'+(c.approved===1?'':'s')+'.';
+ $('reviewBackupDialog').showModal();
+}
+$('reviewBackupOpen').addEventListener('click',openReviewBackup);
+for(const id of ['reviewBackupClose','reviewBackupDone'])$(id).addEventListener('click',()=>$('reviewBackupDialog').close());
+$('reviewExport').addEventListener('click',()=>{
+ try{
+  const data=reviewBackupData();
+  const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json;charset=utf-8'}));
+  const a=document.createElement('a');a.href=url;a.download='ATLAS_Nutrition_Avis_'+new Date().toISOString().slice(0,10)+'.json';
+  $('reviewBackupDialog').append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);
+  $('reviewBackupInfo').textContent='Export préparé : '+data.reviews.length+' avis ou réinitialisations enregistrés.';
+ }catch{$('reviewBackupInfo').textContent='Impossible de télécharger la sauvegarde sur cet appareil.'}
+});
+$('reviewImport').addEventListener('click',()=>$('reviewImportFile').click());
+function mergeReviewBackup(data){
+ if(!data||data.schemaVersion!=='atlas.nutrition.reviews.v1'||!Array.isArray(data.reviews)||data.reviews.length>10000)throw Error('Fichier de sauvegarde ATLAS non reconnu.');
+ const imported=new Map();let unknown=0;
+ for(const entry of data.reviews){
+  if(!entry||typeof entry.recipeId!=='string')throw Error('Sauvegarde invalide : identifiant absent.');
+  const item=validateReview(entry);
+  if(!item)throw Error('Sauvegarde invalide : un avis est incomplet ou incorrect.');
+  if(!reviewRecipeIds.has(entry.recipeId)){unknown++;continue}
+  if(imported.has(entry.recipeId))throw Error('Sauvegarde invalide : recette en double.');
+  imported.set(entry.recipeId,item);
+ }
+ let added=0,kept=0,session=0;
+ for(const [id,item] of imported){
+  const current=getReview(id);
+  if(current.updatedAt&&Date.parse(current.updatedAt)>=Date.parse(item.updatedAt)){kept++;continue}
+  if(!persistReview(id,item))session++;
+  added++;
+ }
+ return {added,kept,unknown,session};
+}
+$('reviewImportFile').addEventListener('change',async()=>{
+ const input=$('reviewImportFile'),file=input.files&&input.files[0];if(!file)return;
+ try{
+  if(file.size>10000000)throw Error('Ce fichier dépasse la taille maximale de 10 Mo.');
+  const result=mergeReviewBackup(JSON.parse(await file.text()));
+  const msg=result.added+' avis importé'+(result.added===1?'':'s')+' · '+result.kept+' avis local'+(result.kept===1?' conservé':'s conservés')+(result.unknown?' · '+result.unknown+' recette(s) inconnue(s) ignorée(s)':'')+(result.session?' · Attention : '+result.session+' avis non persistants (session uniquement)':'')+'.';
+  $('reviewBackupInfo').textContent=msg;renderCatalog();
+ }catch(error){$('reviewBackupInfo').textContent='Importation impossible : '+(error instanceof SyntaxError?'JSON invalide.':error.message);}
+ finally{input.value='';}
+});
+window.addEventListener('storage',e=>{
+ if(typeof e.key!=='string'||!e.key.startsWith(storagePrefix)||!e.key.endsWith('.review'))return;
+ const id=e.key.slice(storagePrefix.length,-7);
+ if(!reviewRecipeIds.has(id))return;
+ try{const item=validateReview(e.newValue&&JSON.parse(e.newValue));if(item)reviewStorage.set(id,item);else reviewStorage.delete(id)}catch{return}
+ if(!$('catalog').hidden)renderCatalog();else if(recipe.id===id)renderReviewTrigger();
+});
+
+ function servingLabel(r,n){return n===1?(r.servingSingular||'personne'):(r.servingPlural||'personnes')}
 function quantity(item){if(item.qty===null)return item.qtyLabel||'Au goût';const scale=portions/recipe.basePortions;const amount=item.qty*scale;const f=n=>new Intl.NumberFormat('fr-FR',{maximumFractionDigits:2}).format(n);const max=item.qtyMax==null?null:item.qtyMax*scale;const unit=item.unit==='gousse'?(amount>1?'gousses':'gousse'):item.unit==='pièce'?(amount>1?'pièces':'pièce'):item.unit;return f(amount)+(max==null?'':' à '+f(max))+' '+unit}
 function renderIngredients(){const target=$('ingredients');target.replaceChildren();recipe.ingredients.forEach((item,index)=>{const li=document.createElement('li');li.className='ingredient';const label=document.createElement('label');const input=document.createElement('input');input.type='checkbox';input.checked=checked.has(index);input.addEventListener('change',()=>{if(input.checked)checked.add(index);else checked.delete(index);renderCount()});const name=document.createElement('span');name.className='name';name.textContent=item.name;if(item.detail){const detail=document.createElement('span');detail.className='detail';detail.textContent=item.detail;name.append(detail)}const qty=document.createElement('span');qty.className='qty';qty.textContent=quantity(item);label.append(input,name,qty);li.append(label);target.append(li)});$('portion').textContent=portions;$('portionLabel').textContent=servingLabel(recipe,portions);$('minus').disabled=portions===1;$('plus').disabled=portions===12;renderCount();}
 function renderCount(){$('checkedCount').textContent=checked.size+' / '+recipe.ingredients.length;$('ingredientProgress').style.width=100*checked.size/recipe.ingredients.length+'%';$('uncheck').disabled=checked.size===0;$('addShopping').disabled=checked.size===recipe.ingredients.length;}
@@ -168,7 +432,7 @@ function openCook(){activeStep=0;renderGuide();$('cookDialog').showModal();reque
 function closeCook(){cancelVoice();if(wakeLock){try{wakeLock.release()}catch{}wakeLock=null}}
 document.querySelectorAll('[data-cook]').forEach(b=>b.addEventListener('click',openCook));$('closeCook').addEventListener('click',()=>$('cookDialog').close());$('cookDialog').addEventListener('close',closeCook);
 $('prevStep').addEventListener('click',()=>{if(activeStep>0){cancelVoice();activeStep--;renderGuide()}});
-$('nextStep').addEventListener('click',()=>{cancelVoice();if(activeStep===recipe.steps.length-1){$('cookDialog').close();toast('Bon appétit !');return}activeStep++;renderGuide()});
+$('nextStep').addEventListener('click',()=>{cancelVoice();if(activeStep===recipe.steps.length-1){$('cookDialog').close();toast('Bon appétit ! Pense à renseigner ton avis quand tu auras goûté le plat.');return}activeStep++;renderGuide()});
 $('readStep').addEventListener('click',()=>{if(!('speechSynthesis' in window))return;try{if(speechSynthesis.speaking){cancelVoice();$('readStep').textContent='♪  Lire l’étape';return}const s=recipe.steps[activeStep];const u=new SpeechSynthesisUtterance(s.title+'. '+s.text);u.lang='fr-FR';u.rate=.95;const voices=speechSynthesis.getVoices();const french=voices.find(v=>v.lang.toLowerCase()==='fr-fr');if(french)u.voice=french;u.onend=()=>{$('readStep').textContent='♪  Lire l’étape'};u.onerror=()=>{$('readStep').textContent='♪  Lire l’étape';$('guideMessage').textContent='La lecture vocale n’est pas disponible sur cet appareil.'};$('readStep').textContent='■  Arrêter la lecture';speechSynthesis.speak(u)}catch{$('guideMessage').textContent='La lecture vocale n’est pas disponible sur cet appareil.'}});
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&$('cookDialog').open)requestWake()});
 function syncMobileCook(){const main=$('mainCook'),bar=$('mobileCookBar');bar.hidden=$('recipePage').hidden||!(window.innerWidth<=680&&main.getBoundingClientRect().bottom<=0)}
@@ -198,7 +462,7 @@ function createRecipeCard(r){
  if(picture){
    b.classList.add('illustrated');const image=document.createElement('img');image.className='recipe-thumb';image.alt=r.imageAlt;image.loading='lazy';image.decoding='async';image.width=thumbWidth;image.height=thumbHeight;image.src=picture;b.append(image);
  }
- const inner=document.createElement('div');inner.className='recipe-card-content';inner.append(cat,h,d,m);b.append(inner);
+ const inner=document.createElement('div');inner.className='recipe-card-content';inner.append(cat,h,d,m);addReviewCard(inner,r);b.append(inner);
  b.addEventListener('click',()=>openRecipe(r));return b;
 }
 function appendCatalogPage(){
@@ -212,14 +476,14 @@ function appendCatalogPage(){
  $('catalogMore').textContent='Afficher la suite · '+(matchingRecipes.length-renderedCount)+' restantes';
 }
 function renderCatalog(){
- stopCatalogObserver();
+ stopCatalogObserver();renderReviewFilter();
  const catRoot=$('categoryFilters');catRoot.replaceChildren();
  for(const cat of categories){
    const b=document.createElement('button');b.type='button';b.className='cat';b.setAttribute('aria-pressed',String(cat===currentCategory));b.textContent=(cat==='Toutes'?'Toutes':cat)+' · '+categoryCounts[cat];
    b.addEventListener('click',()=>{currentCategory=cat;renderCatalog()});catRoot.append(b);
  }
  const query=norm($('recipeSearch').value.trim()),terms=query.split(/\s+/).filter(Boolean);
- matchingRecipes=recipes.filter(r=>inCategory(r,currentCategory)&&(!favoritesOnly||getFor(r.id,'favorite',false))&&terms.every(t=>searchIndex.get(r.id).includes(t)));
+ matchingRecipes=recipes.filter(r=>inCategory(r,currentCategory)&&matchReview(r.id,reviewFilter)&&(!favoritesOnly||getFor(r.id,'favorite',false))&&terms.every(t=>searchIndex.get(r.id).includes(t)));
  renderedCount=0;
  $('catalogHeading').textContent=currentCategory==='Toutes'?'Toutes les recettes':currentCategory;
  $('resultsCount').textContent=matchingRecipes.length+' recette'+(matchingRecipes.length===1?'':'s');$('favoriteFilter').setAttribute('aria-pressed',String(favoritesOnly));
@@ -251,7 +515,7 @@ function openRecipe(r){
  $('stepCount').textContent=r.steps.length+' étapes';$('chefText').textContent=r.chefTip;$('chefText').style.whiteSpace=r.legacyOriginal?'pre-line':'';$('allergenText').textContent=(r.allergens.length?r.allergens.join(' · ')+'. ':'Aucun allergène identifié dans les ingrédients de base. ')+r.allergenNote;
  const v=$('variantsList');v.replaceChildren();for(const t of r.variants){const li=document.createElement('li');li.textContent=t;v.append(li)}
  $('shoppingInfo').textContent='Liste de cette recette, conservée sur cet appareil.';
- $('catalog').hidden=true;$('recipePage').hidden=false;$('recipeActions').hidden=false;renderIngredients();renderSteps();renderFavorite();renderShopping();window.scrollTo(0,0);syncMobileCook();
+ $('catalog').hidden=true;$('recipePage').hidden=false;$('recipeActions').hidden=false;renderIngredients();renderSteps();renderFavorite();renderShopping();renderReviewTrigger();window.scrollTo(0,0);syncMobileCook();
 }
 function openCatalog(){cancelVoice();$('recipePhoto').removeAttribute('src');$('recipePage').hidden=true;$('recipeActions').hidden=true;$('catalog').hidden=false;renderCatalog();window.scrollTo(0,0);syncMobileCook()}
 $('recipeSearch').addEventListener('input',renderCatalog);$('favoriteFilter').addEventListener('click',()=>{favoritesOnly=!favoritesOnly;renderCatalog()});$('backCatalog').addEventListener('click',openCatalog);
