@@ -1,16 +1,15 @@
-ATLAS SPORT & NUTRITION — V20
-725 recettes · 725 illustrations optimisées · 17 catégories
-Lot 07 : 60 recettes de pâtes et sauces, 25 pizzas, 15 focaccias.
-100 nouvelles illustrations originales générées et intégrées aux fiches ; 625 anciennes illustrations conservées.
-Images WebP : détail 960 × 720, miniature 480 × 360.
-Les ingrédients, recettes, identifiants, favoris, estimations nutritionnelles et fonctionnalités de la V19 sont inchangés.
+ATLAS SPORT & NUTRITION — V20.1
+725 recettes illustrées · 18 catégories
+Correction du classement : l'ancienne catégorie Pains, pizzas & bruschettas est remplacée par :
+- Pains maison : 11 recettes (fougasse incluse).
+- Bruschettas : 14 recettes.
+- Les 2 recettes de pizza rejoignent Pizzas maison, qui conserve 29 fiches visibles (dont deux fiches transversales).
+Toutes les recettes et les images WebP, les identifiants, les favoris et les autres fonctionnalités sont conservés.
 Les valeurs nutritionnelles restent des estimations génériques, à valider avec CIQUAL et les étiquettes ; IG des plats non mesuré.
 
-MISE À JOUR DEPUIS V19 (GitHub Desktop)
+MISE À JOUR DEPUIS V20 (GitHub Desktop)
 1. Extraire cette archive dans le dossier nutrition de votre dépôt ATLAS-Sport-Nutrition.
-2. Accepter le remplacement de index.html, ATLAS_Nutrition_725_recettes.json et LISEZ-MOI.txt.
-3. Conserver intégralement le dossier assets existant et ses images WebP.
-4. Dans GitHub Desktop, vérifier les 203 fichiers ajoutés/modifiés ; saisir :
-   ATLAS Nutrition V20 - 725 recettes illustrees
-5. Commit to main, puis Push origin. Attendre le déploiement GitHub Pages et actualiser la page Nutrition.
+2. Accepter le remplacement des 3 fichiers. Ne rien supprimer du dossier assets.
+3. Dans GitHub Desktop, saisir : ATLAS Nutrition V20.1 - Categories pains et bruschettas
+4. Commit to main, puis Push origin. Attendre le déploiement GitHub Pages et actualiser la page Nutrition.
 Cette archive est une mise à jour différentielle, pas une application complète autonome.
