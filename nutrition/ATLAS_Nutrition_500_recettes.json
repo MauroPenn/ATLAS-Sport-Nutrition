@@ -48236,10 +48236,11 @@
         "basis": "par portion",
         "status": "provisional_generic_estimate"
       },
-      "image": null,
-      "imageStatus": "à créer",
+      "image": "assets/nutrition/atlas-L05-351.webp",
+      "imageStatus": "illustration générée",
       "recipeStatus": "à tester en cuisine",
-      "source": "Formulation originale ATLAS Nutrition, lot 05"
+      "source": "Formulation originale ATLAS Nutrition, lot 05",
+      "imageAlt": "Tartines de seigle au houmous de fèves et œufs mollets — illustration culinaire générée"
     },
     {
       "id": "atlas-L05-352",
@@ -48340,10 +48341,11 @@
         "basis": "par portion",
         "status": "provisional_generic_estimate"
       },
-      "image": null,
-      "imageStatus": "à créer",
+      "image": "assets/nutrition/atlas-L05-352.webp",
+      "imageStatus": "illustration générée",
       "recipeStatus": "à tester en cuisine",
-      "source": "Formulation originale ATLAS Nutrition, lot 05"
+      "source": "Formulation originale ATLAS Nutrition, lot 05",
+      "imageAlt": "Bowl façon fraisier au cottage, fraises et pistaches — illustration culinaire générée"
     },
     {
       "id": "atlas-L05-353",
@@ -48452,10 +48454,11 @@
         "basis": "par portion",
         "status": "provisional_generic_estimate"
       },
-      "image": null,
-      "imageStatus": "à créer",
+      "image": "assets/nutrition/atlas-L05-353.webp",
+      "imageStatus": "illustration générée",
       "recipeStatus": "à tester en cuisine",
-      "source": "Formulation originale ATLAS Nutrition, lot 05"
+      "source": "Formulation originale ATLAS Nutrition, lot 05",
+      "imageAlt": "Omelette soufflée aux asperges et parmesan, tartine complète — illustration culinaire générée"
     },
     {
       "id": "atlas-L05-354",
@@ -48571,10 +48574,11 @@
         "basis": "par portion",
         "status": "provisional_generic_estimate"
       },
-      "image": null,
-      "imageStatus": "à créer",
+      "image": "assets/nutrition/atlas-L05-354.webp",
+      "imageStatus": "illustration générée",
       "recipeStatus": "à tester en cuisine",
-      "source": "Formulation originale ATLAS Nutrition, lot 05"
+      "source": "Formulation originale ATLAS Nutrition, lot 05",
+      "imageAlt": "Gaufres de pois chiches au citron, skyr et mûres — illustration culinaire générée"
     },
     {
       "id": "atlas-L05-355",
@@ -48682,10 +48686,11 @@
         "basis": "par portion",
         "status": "provisional_generic_estimate"
       },
-      "image": null,
-      "imageStatus": "à créer",
+      "image": "assets/nutrition/atlas-L05-355.webp",
+      "imageStatus": "illustration générée",
       "recipeStatus": "à tester en cuisine",
-      "source": "Formulation originale ATLAS Nutrition, lot 05"
+      "source": "Formulation originale ATLAS Nutrition, lot 05",
+      "imageAlt": "Avoine crémeuse façon chocolat-liégeois aux cerises — illustration culinaire générée"
     },
     {
       "id": "atlas-L05-356",
@@ -48810,11 +48815,12 @@
         "basis": "par portion",
         "status": "provisional_generic_estimate"
       },
-      "image": null,
-      "imageStatus": "à créer",
+      "image": "assets/nutrition/atlas-L05-356.webp",
+      "imageStatus": "illustration générée",
       "recipeStatus": "à tester en cuisine",
       "source": "Formulation originale ATLAS Nutrition, lot 05",
-      "restMinutes": 45
+      "restMinutes": 45,
+      "imageAlt": "Petits pains vapeur complets farcis aux œufs et au tofu — illustration culinaire générée"
     },
     {
       "id": "atlas-L05-357",
@@ -48923,10 +48929,11 @@
         "basis": "par portion",
         "status": "provisional_generic_estimate"
       },
-      "image": null,
-      "imageStatus": "à créer",
+      "image": "assets/nutrition/atlas-L05-357.webp",
+      "imageStatus": "illustration générée",
       "recipeStatus": "à tester en cuisine",
-      "source": "Formulation originale ATLAS Nutrition, lot 05"
+      "source": "Formulation originale ATLAS Nutrition, lot 05",
+      "imageAlt": "Tortilla du matin aux champignons shiitakés et cottage — illustration culinaire générée"
     },
     {
       "id": "atlas-L05-358",
@@ -49034,11 +49041,12 @@
         "basis": "par portion",
         "status": "provisional_generic_estimate"
       },
-      "image": null,
-      "imageStatus": "à créer",
+      "image": "assets/nutrition/atlas-L05-358.webp",
+      "imageStatus": "illustration générée",
       "recipeStatus": "à tester en cuisine",
       "source": "Formulation originale ATLAS Nutrition, lot 05",
-      "restMinutes": 60
+      "restMinutes": 60,
+      "imageAlt": "Pudding de millet au lait ribot, cassis et amandes — illustration culinaire générée"
     },
     {
       "id": "atlas-L05-359",
@@ -49140,10 +49148,11 @@
         "basis": "par portion",
         "status": "provisional_generic_estimate"
       },
-      "image": null,
-      "imageStatus": "à créer",
+      "image": "assets/nutrition/atlas-L05-359.webp",
+      "imageStatus": "illustration générée",
       "recipeStatus": "à tester en cuisine",
-      "source": "Formulation originale ATLAS Nutrition, lot 05"
+      "source": "Formulation originale ATLAS Nutrition, lot 05",
+      "imageAlt": "Crumble matinal de prunes à l’avoine et au lupin — illustration culinaire générée"
     },
     {
       "id": "atlas-L05-360",
@@ -49253,10 +49262,11 @@
         "basis": "par portion",
         "status": "provisional_generic_estimate"
       },
-      "image": null,
-      "imageStatus": "à créer",
+      "image": "assets/nutrition/atlas-L05-360.webp",
+      "imageStatus": "illustration générée",
       "recipeStatus": "à tester en cuisine",
-      "source": "Formulation originale ATLAS Nutrition, lot 05"
+      "source": "Formulation originale ATLAS Nutrition, lot 05",
+      "imageAlt": "Pain de seigle grillé, crème de crabe et concombre — illustration culinaire générée"
     },
     {
       "id": "atlas-L05-361",
@@ -49365,10 +49375,11 @@
         "basis": "par portion",
         "status": "provisional_generic_estimate"
       },
-      "image": null,
-      "imageStatus": "à créer",
+      "image": "assets/nutrition/atlas-L05-361.webp",
+      "imageStatus": "illustration générée",
       "recipeStatus": "à tester en cuisine",
-      "source": "Formulation originale ATLAS Nutrition, lot 05"
+      "source": "Formulation originale ATLAS Nutrition, lot 05",
+      "imageAlt": "Galettes moelleuses à la banane, avoine et ricotta — illustration culinaire générée"
     },
     {
       "id": "atlas-L05-362",
@@ -49492,10 +49503,11 @@
         "basis": "par portion",
         "status": "provisional_generic_estimate"
       },
-      "image": null,
-      "imageStatus": "à créer",
+      "image": "assets/nutrition/atlas-L05-362.webp",
+      "imageStatus": "illustration générée",
       "recipeStatus": "à tester en cuisine",
-      "source": "Formulation originale ATLAS Nutrition, lot 05"
+      "source": "Formulation originale ATLAS Nutrition, lot 05",
+      "imageAlt": "Œufs façon menemen aux poivrons, feta et lentilles — illustration culinaire générée"
     },
     {
       "id": "atlas-L05-363",
@@ -49595,10 +49607,11 @@
         "basis": "par portion",
         "status": "provisional_generic_estimate"
       },
-      "image": null,
-      "imageStatus": "à créer",
+      "image": "assets/nutrition/atlas-L05-363.webp",
+      "imageStatus": "illustration générée",
       "recipeStatus": "à tester en cuisine",
-      "source": "Formulation originale ATLAS Nutrition, lot 05"
+      "source": "Formulation originale ATLAS Nutrition, lot 05",
+      "imageAlt": "Porridge de riz noir à la poire, skyr et cardamome — illustration culinaire générée"
     },
     {
       "id": "atlas-L05-364",
@@ -49707,10 +49720,11 @@
         "basis": "par portion",
         "status": "provisional_generic_estimate"
       },
-      "image": null,
-      "imageStatus": "à créer",
+      "image": "assets/nutrition/atlas-L05-364.webp",
+      "imageStatus": "illustration générée",
       "recipeStatus": "à tester en cuisine",
-      "source": "Formulation originale ATLAS Nutrition, lot 05"
+      "source": "Formulation originale ATLAS Nutrition, lot 05",
+      "imageAlt": "Sandwich chaud de pita aux œufs, artichauts et chèvre — illustration culinaire générée"
     },
     {
       "id": "atlas-L05-365",
@@ -49819,11 +49833,12 @@
         "basis": "par portion",
         "status": "provisional_generic_estimate"
       },
-      "image": null,
-      "imageStatus": "à créer",
+      "image": "assets/nutrition/atlas-L05-365.webp",
+      "imageStatus": "illustration générée",
       "recipeStatus": "à tester en cuisine",
       "source": "Formulation originale ATLAS Nutrition, lot 05",
-      "restMinutes": 30
+      "restMinutes": 30,
+      "imageAlt": "Crème de petit-déjeuner papaye, citron et tofu soyeux — illustration culinaire générée"
     },
     {
       "id": "atlas-L05-366",
@@ -49932,10 +49947,11 @@
         "basis": "par portion",
         "status": "provisional_generic_estimate"
       },
-      "image": null,
-      "imageStatus": "à créer",
+      "image": "assets/nutrition/atlas-L05-366.webp",
+      "imageStatus": "illustration générée",
       "recipeStatus": "à tester en cuisine",
-      "source": "Formulation originale ATLAS Nutrition, lot 05"
+      "source": "Formulation originale ATLAS Nutrition, lot 05",
+      "imageAlt": "Omelette en rubans, boulgour et poêlée de courgettes — illustration culinaire générée"
     },
     {
       "id": "atlas-L05-367",
@@ -50061,10 +50077,11 @@
         "basis": "par portion",
         "status": "provisional_generic_estimate"
       },
-      "image": null,
-      "imageStatus": "à créer",
+      "image": "assets/nutrition/atlas-L05-367.webp",
+      "imageStatus": "illustration générée",
       "recipeStatus": "à tester en cuisine",
-      "source": "Formulation originale ATLAS Nutrition, lot 05"
+      "source": "Formulation originale ATLAS Nutrition, lot 05",
+      "imageAlt": "Muffins matinaux cacao, framboises et fromage blanc — illustration culinaire générée"
     },
     {
       "id": "atlas-L05-368",
@@ -50165,10 +50182,11 @@
         "basis": "par portion",
         "status": "provisional_generic_estimate"
       },
-      "image": null,
-      "imageStatus": "à créer",
+      "image": "assets/nutrition/atlas-L05-368.webp",
+      "imageStatus": "illustration générée",
       "recipeStatus": "à tester en cuisine",
-      "source": "Formulation originale ATLAS Nutrition, lot 05"
+      "source": "Formulation originale ATLAS Nutrition, lot 05",
+      "imageAlt": "Toast complet à la ricotta fouettée, figues rôties et noisettes — illustration culinaire générée"
     },
     {
       "id": "atlas-L05-369",
@@ -50277,10 +50295,11 @@
         "basis": "par portion",
         "status": "provisional_generic_estimate"
       },
-      "image": null,
-      "imageStatus": "à créer",
+      "image": "assets/nutrition/atlas-L05-369.webp",
+      "imageStatus": "illustration générée",
       "recipeStatus": "à tester en cuisine",
-      "source": "Formulation originale ATLAS Nutrition, lot 05"
+      "source": "Formulation originale ATLAS Nutrition, lot 05",
+      "imageAlt": "Bol salé de pois cassés, épinards et œufs durs — illustration culinaire générée"
     },
     {
       "id": "atlas-L05-370",
@@ -50397,10 +50416,11 @@
         "basis": "par portion",
         "status": "provisional_generic_estimate"
       },
-      "image": null,
-      "imageStatus": "à créer",
+      "image": "assets/nutrition/atlas-L05-370.webp",
+      "imageStatus": "illustration générée",
       "recipeStatus": "à tester en cuisine",
-      "source": "Formulation originale ATLAS Nutrition, lot 05"
+      "source": "Formulation originale ATLAS Nutrition, lot 05",
+      "imageAlt": "Brioche perdue de pain complet à la chicorée et aux poires — illustration culinaire générée"
     },
     {
       "id": "atlas-L05-371",
@@ -50524,10 +50544,11 @@
         "basis": "par portion",
         "status": "provisional_generic_estimate"
       },
-      "image": null,
-      "imageStatus": "à créer",
+      "image": "assets/nutrition/atlas-L05-371.webp",
+      "imageStatus": "illustration générée",
       "recipeStatus": "à tester en cuisine",
-      "source": "Formulation originale ATLAS Nutrition, lot 05"
+      "source": "Formulation originale ATLAS Nutrition, lot 05",
+      "imageAlt": "Bœuf mironton aux oignons fondants et haricots blancs — illustration culinaire générée"
     },
     {
       "id": "atlas-L05-372",
@@ -50651,10 +50672,11 @@
         "basis": "par portion",
         "status": "provisional_generic_estimate"
       },
-      "image": null,
-      "imageStatus": "à créer",
+      "image": "assets/nutrition/atlas-L05-372.webp",
+      "imageStatus": "illustration générée",
       "recipeStatus": "à tester en cuisine",
-      "source": "Formulation originale ATLAS Nutrition, lot 05"
+      "source": "Formulation originale ATLAS Nutrition, lot 05",
+      "imageAlt": "Fricadelles maison de veau et seigle, purée de carottes et lentilles — illustration culinaire générée"
     },
     {
       "id": "atlas-L05-373",
@@ -50780,10 +50802,11 @@
         "basis": "par portion",
         "status": "provisional_generic_estimate"
       },
-      "image": null,
-      "imageStatus": "à créer",
+      "image": "assets/nutrition/atlas-L05-373.webp",
+      "imageStatus": "illustration générée",
       "recipeStatus": "à tester en cuisine",
-      "source": "Formulation originale ATLAS Nutrition, lot 05"
+      "source": "Formulation originale ATLAS Nutrition, lot 05",
+      "imageAlt": "Bœuf façon phở aux nouilles de sarrasin et légumes — illustration culinaire générée"
     },
     {
       "id": "atlas-L05-374",
@@ -50899,10 +50922,11 @@
         "basis": "par portion",
         "status": "provisional_generic_estimate"
       },
-      "image": null,
-      "imageStatus": "à créer",
+      "image": "assets/nutrition/atlas-L05-374.webp",
+      "imageStatus": "illustration générée",
       "recipeStatus": "à tester en cuisine",
-      "source": "Formulation originale ATLAS Nutrition, lot 05"
+      "source": "Formulation originale ATLAS Nutrition, lot 05",
+      "imageAlt": "Parmentier de canard maigre et purée de haricots blancs — illustration culinaire générée"
     },
     {
       "id": "atlas-L05-375",
@@ -51017,10 +51041,11 @@
         "basis": "par portion",
         "status": "provisional_generic_estimate"
       },
-      "image": null,
-      "imageStatus": "à créer",
+      "image": "assets/nutrition/atlas-L05-375.webp",
+      "imageStatus": "illustration générée",
       "recipeStatus": "à tester en cuisine",
-      "source": "Formulation originale ATLAS Nutrition, lot 05"
+      "source": "Formulation originale ATLAS Nutrition, lot 05",
+      "imageAlt": "Paupiettes de porc farcies aux pruneaux et lentilles vertes — illustration culinaire générée"
     },
     {
       "id": "atlas-L05-376",
@@ -51138,11 +51163,12 @@
         "basis": "par portion",
         "status": "provisional_generic_estimate"
       },
-      "image": null,
-      "imageStatus": "à créer",
+      "image": "assets/nutrition/atlas-L05-376.webp",
+      "imageStatus": "illustration générée",
       "recipeStatus": "à tester en cuisine",
       "source": "Formulation originale ATLAS Nutrition, lot 05",
-      "restMinutes": 30
+      "restMinutes": 30,
+      "imageAlt": "Veau façon vitello tonnato, haricots verts et seigle — illustration culinaire générée"
     },
     {
       "id": "atlas-L05-377",
@@ -51267,10 +51293,11 @@
         "basis": "par portion",
         "status": "provisional_generic_estimate"
       },
-      "image": null,
-      "imageStatus": "à créer",
+      "image": "assets/nutrition/atlas-L05-377.webp",
+      "imageStatus": "illustration générée",
       "recipeStatus": "à tester en cuisine",
-      "source": "Formulation originale ATLAS Nutrition, lot 05"
+      "source": "Formulation originale ATLAS Nutrition, lot 05",
+      "imageAlt": "Mijoté d’agneau façon korma aux amandes et pois chiches — illustration culinaire générée"
     },
     {
       "id": "atlas-L05-378",
@@ -51395,11 +51422,12 @@
         "basis": "par portion",
         "status": "provisional_generic_estimate"
       },
-      "image": null,
-      "imageStatus": "à créer",
+      "image": "assets/nutrition/atlas-L05-378.webp",
+      "imageStatus": "illustration générée",
       "recipeStatus": "à tester en cuisine",
       "source": "Formulation originale ATLAS Nutrition, lot 05",
-      "restMinutes": 45
+      "restMinutes": 45,
+      "imageAlt": "Pissaladière complète aux oignons, thon et olives — illustration culinaire générée"
     },
     {
       "id": "atlas-L05-379",
@@ -51515,10 +51543,11 @@
         "basis": "par portion",
         "status": "provisional_generic_estimate"
       },
-      "image": null,
-      "imageStatus": "à créer",
+      "image": "assets/nutrition/atlas-L05-379.webp",
+      "imageStatus": "illustration générée",
       "recipeStatus": "à tester en cuisine",
-      "source": "Formulation originale ATLAS Nutrition, lot 05"
+      "source": "Formulation originale ATLAS Nutrition, lot 05",
+      "imageAlt": "Ficelles picardes au sarrasin, jambon et champignons — illustration culinaire générée"
     },
     {
       "id": "atlas-L05-380",
@@ -51651,10 +51680,11 @@
         "basis": "par portion",
         "status": "provisional_generic_estimate"
       },
-      "image": null,
-      "imageStatus": "à créer",
+      "image": "assets/nutrition/atlas-L05-380.webp",
+      "imageStatus": "illustration générée",
       "recipeStatus": "à tester en cuisine",
-      "source": "Formulation originale ATLAS Nutrition, lot 05"
+      "source": "Formulation originale ATLAS Nutrition, lot 05",
+      "imageAlt": "Pâté de pommes de terre bourbonnais au cottage et bœuf — illustration culinaire générée"
     },
     {
       "id": "atlas-L05-381",
@@ -51771,10 +51801,11 @@
         "basis": "par portion",
         "status": "provisional_generic_estimate"
       },
-      "image": null,
-      "imageStatus": "à créer",
+      "image": "assets/nutrition/atlas-L05-381.webp",
+      "imageStatus": "illustration générée",
       "recipeStatus": "à tester en cuisine",
-      "source": "Formulation originale ATLAS Nutrition, lot 05"
+      "source": "Formulation originale ATLAS Nutrition, lot 05",
+      "imageAlt": "Bœuf façon kebbé au four, boulgour et oignons — illustration culinaire générée"
     },
     {
       "id": "atlas-L05-382",
@@ -51898,10 +51929,11 @@
         "basis": "par portion",
         "status": "provisional_generic_estimate"
       },
-      "image": null,
-      "imageStatus": "à créer",
+      "image": "assets/nutrition/atlas-L05-382.webp",
+      "imageStatus": "illustration générée",
       "recipeStatus": "à tester en cuisine",
-      "source": "Formulation originale ATLAS Nutrition, lot 05"
+      "source": "Formulation originale ATLAS Nutrition, lot 05",
+      "imageAlt": "Boulettes sauce chasseur et écrasé de flageolets — illustration culinaire générée"
     },
     {
       "id": "atlas-L05-383",
@@ -52027,10 +52059,11 @@
         "basis": "par portion",
         "status": "provisional_generic_estimate"
       },
-      "image": null,
-      "imageStatus": "à créer",
+      "image": "assets/nutrition/atlas-L05-383.webp",
+      "imageStatus": "illustration générée",
       "recipeStatus": "à tester en cuisine",
-      "source": "Formulation originale ATLAS Nutrition, lot 05"
+      "source": "Formulation originale ATLAS Nutrition, lot 05",
+      "imageAlt": "Escalopes de porc façon tonkatsu au four et chou vinaigré — illustration culinaire générée"
     },
     {
       "id": "atlas-L05-384",
@@ -52145,10 +52178,11 @@
         "basis": "par portion",
         "status": "provisional_generic_estimate"
       },
-      "image": null,
-      "imageStatus": "à créer",
+      "image": "assets/nutrition/atlas-L05-384.webp",
+      "imageStatus": "illustration générée",
       "recipeStatus": "à tester en cuisine",
-      "source": "Formulation originale ATLAS Nutrition, lot 05"
+      "source": "Formulation originale ATLAS Nutrition, lot 05",
+      "imageAlt": "Pâtes de pois chiches façon amatriciana au bacon maigre — illustration culinaire générée"
     },
     {
       "id": "atlas-L05-385",
@@ -52265,10 +52299,11 @@
         "basis": "par portion",
         "status": "provisional_generic_estimate"
       },
-      "image": null,
-      "imageStatus": "à créer",
+      "image": "assets/nutrition/atlas-L05-385.webp",
+      "imageStatus": "illustration générée",
       "recipeStatus": "à tester en cuisine",
-      "source": "Formulation originale ATLAS Nutrition, lot 05"
+      "source": "Formulation originale ATLAS Nutrition, lot 05",
+      "imageAlt": "Bœuf sauté façon mongole aux oignons et riz noir — illustration culinaire générée"
     },
     {
       "id": "atlas-L05-386",
@@ -52393,10 +52428,11 @@
         "basis": "par portion",
         "status": "provisional_generic_estimate"
       },
-      "image": null,
-      "imageStatus": "à créer",
+      "image": "assets/nutrition/atlas-L05-386.webp",
+      "imageStatus": "illustration générée",
       "recipeStatus": "à tester en cuisine",
-      "source": "Formulation originale ATLAS Nutrition, lot 05"
+      "source": "Formulation originale ATLAS Nutrition, lot 05",
+      "imageAlt": "Tarte façon flammekueche au seigle, cottage et bacon — illustration culinaire générée"
     },
     {
       "id": "atlas-L05-387",
@@ -52511,10 +52547,11 @@
         "basis": "par portion",
         "status": "provisional_generic_estimate"
       },
-      "image": null,
-      "imageStatus": "à créer",
+      "image": "assets/nutrition/atlas-L05-387.webp",
+      "imageStatus": "illustration générée",
       "recipeStatus": "à tester en cuisine",
-      "source": "Formulation originale ATLAS Nutrition, lot 05"
+      "source": "Formulation originale ATLAS Nutrition, lot 05",
+      "imageAlt": "Veau à la bretonne, artichauts et haricots coco — illustration culinaire générée"
     },
     {
       "id": "atlas-L05-388",
@@ -52638,10 +52675,11 @@
         "basis": "par portion",
         "status": "provisional_generic_estimate"
       },
-      "image": null,
-      "imageStatus": "à créer",
+      "image": "assets/nutrition/atlas-L05-388.webp",
+      "imageStatus": "illustration générée",
       "recipeStatus": "à tester en cuisine",
-      "source": "Formulation originale ATLAS Nutrition, lot 05"
+      "source": "Formulation originale ATLAS Nutrition, lot 05",
+      "imageAlt": "Bœuf braisé façon daube aux zestes d’orange et épeautre — illustration culinaire générée"
     },
     {
       "id": "atlas-L05-389",
@@ -52764,10 +52802,11 @@
         "basis": "par portion",
         "status": "provisional_generic_estimate"
       },
-      "image": null,
-      "imageStatus": "à créer",
+      "image": "assets/nutrition/atlas-L05-389.webp",
+      "imageStatus": "illustration générée",
       "recipeStatus": "à tester en cuisine",
-      "source": "Formulation originale ATLAS Nutrition, lot 05"
+      "source": "Formulation originale ATLAS Nutrition, lot 05",
+      "imageAlt": "Chakchouka revisitée au bœuf haché, œufs et fèves — illustration culinaire générée"
     },
     {
       "id": "atlas-L05-390",
@@ -52876,10 +52915,11 @@
         "basis": "par portion",
         "status": "provisional_generic_estimate"
       },
-      "image": null,
-      "imageStatus": "à créer",
+      "image": "assets/nutrition/atlas-L05-390.webp",
+      "imageStatus": "illustration générée",
       "recipeStatus": "à tester en cuisine",
-      "source": "Formulation originale ATLAS Nutrition, lot 05"
+      "source": "Formulation originale ATLAS Nutrition, lot 05",
+      "imageAlt": "Roulade de bœuf farcie aux épinards et fromage bleu — illustration culinaire générée"
     },
     {
       "id": "atlas-L05-391",
@@ -53003,10 +53043,11 @@
         "basis": "par portion",
         "status": "provisional_generic_estimate"
       },
-      "image": null,
-      "imageStatus": "à créer",
+      "image": "assets/nutrition/atlas-L05-391.webp",
+      "imageStatus": "illustration générée",
       "recipeStatus": "à tester en cuisine",
-      "source": "Formulation originale ATLAS Nutrition, lot 05"
+      "source": "Formulation originale ATLAS Nutrition, lot 05",
+      "imageAlt": "Empanadas complètes au veau, petits pois et cumin — illustration culinaire générée"
     },
     {
       "id": "atlas-L05-392",
@@ -53133,10 +53174,11 @@
         "basis": "par portion",
         "status": "provisional_generic_estimate"
       },
-      "image": null,
-      "imageStatus": "à créer",
+      "image": "assets/nutrition/atlas-L05-392.webp",
+      "imageStatus": "illustration générée",
       "recipeStatus": "à tester en cuisine",
-      "source": "Formulation originale ATLAS Nutrition, lot 05"
+      "source": "Formulation originale ATLAS Nutrition, lot 05",
+      "imageAlt": "Gratin façon quenelles aux épinards, merlu et lupin — illustration culinaire générée"
     },
     {
       "id": "atlas-L05-393",
@@ -53252,10 +53294,11 @@
         "basis": "par portion",
         "status": "provisional_generic_estimate"
       },
-      "image": null,
-      "imageStatus": "à créer",
+      "image": "assets/nutrition/atlas-L05-393.webp",
+      "imageStatus": "illustration générée",
       "recipeStatus": "à tester en cuisine",
-      "source": "Formulation originale ATLAS Nutrition, lot 05"
+      "source": "Formulation originale ATLAS Nutrition, lot 05",
+      "imageAlt": "Gratin de crozets de sarrasin façon savoyarde au jambon — illustration culinaire générée"
     },
     {
       "id": "atlas-L05-394",
@@ -53378,10 +53421,11 @@
         "basis": "par portion",
         "status": "provisional_generic_estimate"
       },
-      "image": null,
-      "imageStatus": "à créer",
+      "image": "assets/nutrition/atlas-L05-394.webp",
+      "imageStatus": "illustration générée",
       "recipeStatus": "à tester en cuisine",
-      "source": "Formulation originale ATLAS Nutrition, lot 05"
+      "source": "Formulation originale ATLAS Nutrition, lot 05",
+      "imageAlt": "Bœuf façon ropa vieja, haricots noirs et poivrons — illustration culinaire générée"
     },
     {
       "id": "atlas-L05-395",
@@ -53508,10 +53552,11 @@
         "basis": "par portion",
         "status": "provisional_generic_estimate"
       },
-      "image": null,
-      "imageStatus": "à créer",
+      "image": "assets/nutrition/atlas-L05-395.webp",
+      "imageStatus": "illustration générée",
       "recipeStatus": "à tester en cuisine",
-      "source": "Formulation originale ATLAS Nutrition, lot 05"
+      "source": "Formulation originale ATLAS Nutrition, lot 05",
+      "imageAlt": "Filet mignon façon satay à la cacahuète et chou — illustration culinaire générée"
     },
     {
       "id": "atlas-L05-396",
@@ -53616,10 +53661,11 @@
         "basis": "par portion",
         "status": "provisional_generic_estimate"
       },
-      "image": null,
-      "imageStatus": "à créer",
+      "image": "assets/nutrition/atlas-L05-396.webp",
+      "imageStatus": "illustration générée",
       "recipeStatus": "à tester en cuisine",
-      "source": "Formulation originale ATLAS Nutrition, lot 05"
+      "source": "Formulation originale ATLAS Nutrition, lot 05",
+      "imageAlt": "Poulet façon lemon pepper, lentilles et chou-fleur rôti — illustration culinaire générée"
     },
     {
       "id": "atlas-L05-397",
@@ -53728,10 +53774,11 @@
         "basis": "par portion",
         "status": "provisional_generic_estimate"
       },
-      "image": null,
-      "imageStatus": "à créer",
+      "image": "assets/nutrition/atlas-L05-397.webp",
+      "imageStatus": "illustration générée",
       "recipeStatus": "à tester en cuisine",
-      "source": "Formulation originale ATLAS Nutrition, lot 05"
+      "source": "Formulation originale ATLAS Nutrition, lot 05",
+      "imageAlt": "Dinde en sauce crémeuse de carottes au gingembre et orge — illustration culinaire générée"
     },
     {
       "id": "atlas-L05-398",
@@ -53847,10 +53894,11 @@
         "basis": "par portion",
         "status": "provisional_generic_estimate"
       },
-      "image": null,
-      "imageStatus": "à créer",
+      "image": "assets/nutrition/atlas-L05-398.webp",
+      "imageStatus": "illustration générée",
       "recipeStatus": "à tester en cuisine",
-      "source": "Formulation originale ATLAS Nutrition, lot 05"
+      "source": "Formulation originale ATLAS Nutrition, lot 05",
+      "imageAlt": "Poulet façon adobo sans sucre, riz noir et pak choï — illustration culinaire générée"
     },
     {
       "id": "atlas-L05-399",
@@ -53957,10 +54005,11 @@
         "basis": "par portion",
         "status": "provisional_generic_estimate"
       },
-      "image": null,
-      "imageStatus": "à créer",
+      "image": "assets/nutrition/atlas-L05-399.webp",
+      "imageStatus": "illustration générée",
       "recipeStatus": "à tester en cuisine",
-      "source": "Formulation originale ATLAS Nutrition, lot 05"
+      "source": "Formulation originale ATLAS Nutrition, lot 05",
+      "imageAlt": "Hauts de cuisse au romarin façon rôtisserie, flageolets et navets — illustration culinaire générée"
     },
     {
       "id": "atlas-L05-400",
@@ -54068,10 +54117,11 @@
         "basis": "par portion",
         "status": "provisional_generic_estimate"
       },
-      "image": null,
-      "imageStatus": "à créer",
+      "image": "assets/nutrition/atlas-L05-400.webp",
+      "imageStatus": "illustration générée",
       "recipeStatus": "à tester en cuisine",
-      "source": "Formulation originale ATLAS Nutrition, lot 05"
+      "source": "Formulation originale ATLAS Nutrition, lot 05",
+      "imageAlt": "Rouleaux de dinde aux carottes et sauce raifort — illustration culinaire générée"
     },
     {
       "id": "atlas-L05-401",
@@ -54198,10 +54248,11 @@
         "basis": "par portion",
         "status": "provisional_generic_estimate"
       },
-      "image": null,
-      "imageStatus": "à créer",
+      "image": "assets/nutrition/atlas-L05-401.webp",
+      "imageStatus": "illustration générée",
       "recipeStatus": "à tester en cuisine",
-      "source": "Formulation originale ATLAS Nutrition, lot 05"
+      "source": "Formulation originale ATLAS Nutrition, lot 05",
+      "imageAlt": "Poulet aux shiitakés façon sukiyaki, sarrasin et œuf — illustration culinaire générée"
     },
     {
       "id": "atlas-L05-402",
@@ -54324,10 +54375,11 @@
         "basis": "par portion",
         "status": "provisional_generic_estimate"
       },
-      "image": null,
-      "imageStatus": "à créer",
+      "image": "assets/nutrition/atlas-L05-402.webp",
+      "imageStatus": "illustration générée",
       "recipeStatus": "à tester en cuisine",
-      "source": "Formulation originale ATLAS Nutrition, lot 05"
+      "source": "Formulation originale ATLAS Nutrition, lot 05",
+      "imageAlt": "Pintade façon tajine aux poires et épices douces — illustration culinaire générée"
     },
     {
       "id": "atlas-L05-403",
@@ -54444,10 +54496,11 @@
         "basis": "par portion",
         "status": "provisional_generic_estimate"
       },
-      "image": null,
-      "imageStatus": "à créer",
+      "image": "assets/nutrition/atlas-L05-403.webp",
+      "imageStatus": "illustration générée",
       "recipeStatus": "à tester en cuisine",
-      "source": "Formulation originale ATLAS Nutrition, lot 05"
+      "source": "Formulation originale ATLAS Nutrition, lot 05",
+      "imageAlt": "Poulet façon parmigiana au lupin, sauce tomate et mozzarella — illustration culinaire générée"
     },
     {
       "id": "atlas-L05-404",
@@ -54560,10 +54613,11 @@
         "basis": "par portion",
         "status": "provisional_generic_estimate"
       },
-      "image": null,
-      "imageStatus": "à créer",
+      "image": "assets/nutrition/atlas-L05-404.webp",
+      "imageStatus": "illustration générée",
       "recipeStatus": "à tester en cuisine",
-      "source": "Formulation originale ATLAS Nutrition, lot 05"
+      "source": "Formulation originale ATLAS Nutrition, lot 05",
+      "imageAlt": "Brochettes de poulet citronné, ananas et quinoa — illustration culinaire générée"
     },
     {
       "id": "atlas-L05-405",
@@ -54679,10 +54733,11 @@
         "basis": "par portion",
         "status": "provisional_generic_estimate"
       },
-      "image": null,
-      "imageStatus": "à créer",
+      "image": "assets/nutrition/atlas-L05-405.webp",
+      "imageStatus": "illustration générée",
       "recipeStatus": "à tester en cuisine",
-      "source": "Formulation originale ATLAS Nutrition, lot 05"
+      "source": "Formulation originale ATLAS Nutrition, lot 05",
+      "imageAlt": "Dinde façon kofta, aubergines grillées et semoule — illustration culinaire générée"
     },
     {
       "id": "atlas-L05-406",
@@ -54790,10 +54845,11 @@
         "basis": "par portion",
         "status": "provisional_generic_estimate"
       },
-      "image": null,
-      "imageStatus": "à créer",
+      "image": "assets/nutrition/atlas-L05-406.webp",
+      "imageStatus": "illustration générée",
       "recipeStatus": "à tester en cuisine",
-      "source": "Formulation originale ATLAS Nutrition, lot 05"
+      "source": "Formulation originale ATLAS Nutrition, lot 05",
+      "imageAlt": "Poulet au cresson et sauce yaourt, pommes grenaille — illustration culinaire générée"
     },
     {
       "id": "atlas-L05-407",
@@ -54900,10 +54956,11 @@
         "basis": "par portion",
         "status": "provisional_generic_estimate"
       },
-      "image": null,
-      "imageStatus": "à créer",
+      "image": "assets/nutrition/atlas-L05-407.webp",
+      "imageStatus": "illustration générée",
       "recipeStatus": "à tester en cuisine",
-      "source": "Formulation originale ATLAS Nutrition, lot 05"
+      "source": "Formulation originale ATLAS Nutrition, lot 05",
+      "imageAlt": "Escalopes de dinde farcies aux poivrons rôtis, feta et lentilles — illustration culinaire générée"
     },
     {
       "id": "atlas-L05-408",
@@ -55035,10 +55092,11 @@
         "basis": "par portion",
         "status": "provisional_generic_estimate"
       },
-      "image": null,
-      "imageStatus": "à créer",
+      "image": "assets/nutrition/atlas-L05-408.webp",
+      "imageStatus": "illustration générée",
       "recipeStatus": "à tester en cuisine",
-      "source": "Formulation originale ATLAS Nutrition, lot 05"
+      "source": "Formulation originale ATLAS Nutrition, lot 05",
+      "imageAlt": "Poulet façon biryani complet au chou-fleur et épices — illustration culinaire générée"
     },
     {
       "id": "atlas-L05-409",
@@ -55154,10 +55212,11 @@
         "basis": "par portion",
         "status": "provisional_generic_estimate"
       },
-      "image": null,
-      "imageStatus": "à créer",
+      "image": "assets/nutrition/atlas-L05-409.webp",
+      "imageStatus": "illustration générée",
       "recipeStatus": "à tester en cuisine",
-      "source": "Formulation originale ATLAS Nutrition, lot 05"
+      "source": "Formulation originale ATLAS Nutrition, lot 05",
+      "imageAlt": "Pintade aux champignons shiitakés et crème de flageolets — illustration culinaire générée"
     },
     {
       "id": "atlas-L05-410",
@@ -55272,10 +55331,11 @@
         "basis": "par portion",
         "status": "provisional_generic_estimate"
       },
-      "image": null,
-      "imageStatus": "à créer",
+      "image": "assets/nutrition/atlas-L05-410.webp",
+      "imageStatus": "illustration générée",
       "recipeStatus": "à tester en cuisine",
-      "source": "Formulation originale ATLAS Nutrition, lot 05"
+      "source": "Formulation originale ATLAS Nutrition, lot 05",
+      "imageAlt": "Dinde sauce cacahuète, haricots blancs et épices cajun — illustration culinaire générée"
     },
     {
       "id": "atlas-L05-411",
@@ -55399,10 +55459,11 @@
         "basis": "par portion",
         "status": "provisional_generic_estimate"
       },
-      "image": null,
-      "imageStatus": "à créer",
+      "image": "assets/nutrition/atlas-L05-411.webp",
+      "imageStatus": "illustration générée",
       "recipeStatus": "à tester en cuisine",
-      "source": "Formulation originale ATLAS Nutrition, lot 05"
+      "source": "Formulation originale ATLAS Nutrition, lot 05",
+      "imageAlt": "Poulet façon poulet DG, banane rôtie et haricots verts — illustration culinaire générée"
     },
     {
       "id": "atlas-L05-412",
@@ -55527,10 +55588,11 @@
         "basis": "par portion",
         "status": "provisional_generic_estimate"
       },
-      "image": null,
-      "imageStatus": "à créer",
+      "image": "assets/nutrition/atlas-L05-412.webp",
+      "imageStatus": "illustration générée",
       "recipeStatus": "à tester en cuisine",
-      "source": "Formulation originale ATLAS Nutrition, lot 05"
+      "source": "Formulation originale ATLAS Nutrition, lot 05",
+      "imageAlt": "Brochettes de dinde au sésame et taboulé de lentilles — illustration culinaire générée"
     },
     {
       "id": "atlas-L05-413",
@@ -55646,10 +55708,11 @@
         "basis": "par portion",
         "status": "provisional_generic_estimate"
       },
-      "image": null,
-      "imageStatus": "à créer",
+      "image": "assets/nutrition/atlas-L05-413.webp",
+      "imageStatus": "illustration générée",
       "recipeStatus": "à tester en cuisine",
-      "source": "Formulation originale ATLAS Nutrition, lot 05"
+      "source": "Formulation originale ATLAS Nutrition, lot 05",
+      "imageAlt": "Poulet au vinaigre de cidre, pomme et purée de fèves — illustration culinaire générée"
     },
     {
       "id": "atlas-L05-414",
@@ -55758,10 +55821,11 @@
         "basis": "par portion",
         "status": "provisional_generic_estimate"
       },
-      "image": null,
-      "imageStatus": "à créer",
+      "image": "assets/nutrition/atlas-L05-414.webp",
+      "imageStatus": "illustration générée",
       "recipeStatus": "à tester en cuisine",
-      "source": "Formulation originale ATLAS Nutrition, lot 05"
+      "source": "Formulation originale ATLAS Nutrition, lot 05",
+      "imageAlt": "Églefin façon gratin normand aux pommes et poireaux — illustration culinaire générée"
     },
     {
       "id": "atlas-L05-415",
@@ -55892,10 +55956,11 @@
         "basis": "par portion",
         "status": "provisional_generic_estimate"
       },
-      "image": null,
-      "imageStatus": "à créer",
+      "image": "assets/nutrition/atlas-L05-415.webp",
+      "imageStatus": "illustration générée",
       "recipeStatus": "à tester en cuisine",
-      "source": "Formulation originale ATLAS Nutrition, lot 05"
+      "source": "Formulation originale ATLAS Nutrition, lot 05",
+      "imageAlt": "Cabillaud à la chermoula et couscous de chou-fleur — illustration culinaire générée"
     },
     {
       "id": "atlas-L05-416",
@@ -56021,10 +56086,11 @@
         "basis": "par portion",
         "status": "provisional_generic_estimate"
       },
-      "image": null,
-      "imageStatus": "à créer",
+      "image": "assets/nutrition/atlas-L05-416.webp",
+      "imageStatus": "illustration générée",
       "recipeStatus": "à tester en cuisine",
-      "source": "Formulation originale ATLAS Nutrition, lot 05"
+      "source": "Formulation originale ATLAS Nutrition, lot 05",
+      "imageAlt": "Crabe façon crab cakes au seigle et salade de fenouil — illustration culinaire générée"
     },
     {
       "id": "atlas-L05-417",
@@ -56131,10 +56197,11 @@
         "basis": "par portion",
         "status": "provisional_generic_estimate"
       },
-      "image": null,
-      "imageStatus": "à créer",
+      "image": "assets/nutrition/atlas-L05-417.webp",
+      "imageStatus": "illustration générée",
       "recipeStatus": "à tester en cuisine",
-      "source": "Formulation originale ATLAS Nutrition, lot 05"
+      "source": "Formulation originale ATLAS Nutrition, lot 05",
+      "imageAlt": "Dorade aux agrumes, riz noir et courgettes — illustration culinaire générée"
     },
     {
       "id": "atlas-L05-418",
@@ -56243,10 +56310,11 @@
         "basis": "par portion",
         "status": "provisional_generic_estimate"
       },
-      "image": null,
-      "imageStatus": "à créer",
+      "image": "assets/nutrition/atlas-L05-418.webp",
+      "imageStatus": "illustration générée",
       "recipeStatus": "à tester en cuisine",
-      "source": "Formulation originale ATLAS Nutrition, lot 05"
+      "source": "Formulation originale ATLAS Nutrition, lot 05",
+      "imageAlt": "Saint-Jacques, fondue d’endives et quinoa aux noix — illustration culinaire générée"
     },
     {
       "id": "atlas-L05-419",
@@ -56361,10 +56429,11 @@
         "basis": "par portion",
         "status": "provisional_generic_estimate"
       },
-      "image": null,
-      "imageStatus": "à créer",
+      "image": "assets/nutrition/atlas-L05-419.webp",
+      "imageStatus": "illustration générée",
       "recipeStatus": "à tester en cuisine",
-      "source": "Formulation originale ATLAS Nutrition, lot 05"
+      "source": "Formulation originale ATLAS Nutrition, lot 05",
+      "imageAlt": "Pâtes de pois chiches aux moules, ail et cresson — illustration culinaire générée"
     },
     {
       "id": "atlas-L05-420",
@@ -56472,10 +56541,11 @@
         "basis": "par portion",
         "status": "provisional_generic_estimate"
       },
-      "image": null,
-      "imageStatus": "à créer",
+      "image": "assets/nutrition/atlas-L05-420.webp",
+      "imageStatus": "illustration générée",
       "recipeStatus": "à tester en cuisine",
-      "source": "Formulation originale ATLAS Nutrition, lot 05"
+      "source": "Formulation originale ATLAS Nutrition, lot 05",
+      "imageAlt": "Merlu à l’oseille, écrasé de fèves et carottes — illustration culinaire générée"
     },
     {
       "id": "atlas-L05-421",
@@ -56601,10 +56671,11 @@
         "basis": "par portion",
         "status": "provisional_generic_estimate"
       },
-      "image": null,
-      "imageStatus": "à créer",
+      "image": "assets/nutrition/atlas-L05-421.webp",
+      "imageStatus": "illustration générée",
       "recipeStatus": "à tester en cuisine",
-      "source": "Formulation originale ATLAS Nutrition, lot 05"
+      "source": "Formulation originale ATLAS Nutrition, lot 05",
+      "imageAlt": "Poke de thon cuit au sésame, riz noir et edamame — illustration culinaire générée"
     },
     {
       "id": "atlas-L05-422",
@@ -56721,10 +56792,11 @@
         "basis": "par portion",
         "status": "provisional_generic_estimate"
       },
-      "image": null,
-      "imageStatus": "à créer",
+      "image": "assets/nutrition/atlas-L05-422.webp",
+      "imageStatus": "illustration générée",
       "recipeStatus": "à tester en cuisine",
-      "source": "Formulation originale ATLAS Nutrition, lot 05"
+      "source": "Formulation originale ATLAS Nutrition, lot 05",
+      "imageAlt": "Filets de sole façon paupiettes aux crevettes grises et poireaux — illustration culinaire générée"
     },
     {
       "id": "atlas-L05-423",
@@ -56841,10 +56913,11 @@
         "basis": "par portion",
         "status": "provisional_generic_estimate"
       },
-      "image": null,
-      "imageStatus": "à créer",
+      "image": "assets/nutrition/atlas-L05-423.webp",
+      "imageStatus": "illustration générée",
       "recipeStatus": "à tester en cuisine",
-      "source": "Formulation originale ATLAS Nutrition, lot 05"
+      "source": "Formulation originale ATLAS Nutrition, lot 05",
+      "imageAlt": "Calamars façon farcis au boulgour, épinards et pignons — illustration culinaire générée"
     },
     {
       "id": "atlas-L05-424",
@@ -56960,10 +57033,11 @@
         "basis": "par portion",
         "status": "provisional_generic_estimate"
       },
-      "image": null,
-      "imageStatus": "à créer",
+      "image": "assets/nutrition/atlas-L05-424.webp",
+      "imageStatus": "illustration générée",
       "recipeStatus": "à tester en cuisine",
-      "source": "Formulation originale ATLAS Nutrition, lot 05"
+      "source": "Formulation originale ATLAS Nutrition, lot 05",
+      "imageAlt": "Crevettes façon yassa, oignons citronnés et millet — illustration culinaire générée"
     },
     {
       "id": "atlas-L05-425",
@@ -57080,10 +57154,11 @@
         "basis": "par portion",
         "status": "provisional_generic_estimate"
       },
-      "image": null,
-      "imageStatus": "à créer",
+      "image": "assets/nutrition/atlas-L05-425.webp",
+      "imageStatus": "illustration générée",
       "recipeStatus": "à tester en cuisine",
-      "source": "Formulation originale ATLAS Nutrition, lot 05"
+      "source": "Formulation originale ATLAS Nutrition, lot 05",
+      "imageAlt": "Églefin façon croûte aux herbes, pois cassés et brocoli — illustration culinaire générée"
     },
     {
       "id": "atlas-L05-426",
@@ -57200,10 +57275,11 @@
         "basis": "par portion",
         "status": "provisional_generic_estimate"
       },
-      "image": null,
-      "imageStatus": "à créer",
+      "image": "assets/nutrition/atlas-L05-426.webp",
+      "imageStatus": "illustration générée",
       "recipeStatus": "à tester en cuisine",
-      "source": "Formulation originale ATLAS Nutrition, lot 05"
+      "source": "Formulation originale ATLAS Nutrition, lot 05",
+      "imageAlt": "Truite sauce amande et estragon, betteraves rôties et quinoa — illustration culinaire générée"
     },
     {
       "id": "atlas-L05-427",
@@ -57318,10 +57394,11 @@
         "basis": "par portion",
         "status": "provisional_generic_estimate"
       },
-      "image": null,
-      "imageStatus": "à créer",
+      "image": "assets/nutrition/atlas-L05-427.webp",
+      "imageStatus": "illustration générée",
       "recipeStatus": "à tester en cuisine",
-      "source": "Formulation originale ATLAS Nutrition, lot 05"
+      "source": "Formulation originale ATLAS Nutrition, lot 05",
+      "imageAlt": "Curry de crabe aux tomates, fèves et riz complet — illustration culinaire générée"
     },
     {
       "id": "atlas-L05-428",
@@ -57445,10 +57522,11 @@
         "basis": "par portion",
         "status": "provisional_generic_estimate"
       },
-      "image": null,
-      "imageStatus": "à créer",
+      "image": "assets/nutrition/atlas-L05-428.webp",
+      "imageStatus": "illustration générée",
       "recipeStatus": "à tester en cuisine",
-      "source": "Formulation originale ATLAS Nutrition, lot 05"
+      "source": "Formulation originale ATLAS Nutrition, lot 05",
+      "imageAlt": "Bar sauce romesco maison, pois chiches et courgettes — illustration culinaire générée"
     },
     {
       "id": "atlas-L05-429",
@@ -57574,10 +57652,11 @@
         "basis": "par portion",
         "status": "provisional_generic_estimate"
       },
-      "image": null,
-      "imageStatus": "à créer",
+      "image": "assets/nutrition/atlas-L05-429.webp",
+      "imageStatus": "illustration générée",
       "recipeStatus": "à tester en cuisine",
-      "source": "Formulation originale ATLAS Nutrition, lot 05"
+      "source": "Formulation originale ATLAS Nutrition, lot 05",
+      "imageAlt": "Colin façon boulettes citronnées aux épinards et nouilles de sarrasin — illustration culinaire générée"
     },
     {
       "id": "atlas-L05-430",
@@ -57694,10 +57773,11 @@
         "basis": "par portion",
         "status": "provisional_generic_estimate"
       },
-      "image": null,
-      "imageStatus": "à créer",
+      "image": "assets/nutrition/atlas-L05-430.webp",
+      "imageStatus": "illustration générée",
       "recipeStatus": "à tester en cuisine",
-      "source": "Formulation originale ATLAS Nutrition, lot 05"
+      "source": "Formulation originale ATLAS Nutrition, lot 05",
+      "imageAlt": "Moules façon gratin de boulgour, fenouil et parmesan — illustration culinaire générée"
     },
     {
       "id": "atlas-L05-431",
@@ -57805,10 +57885,11 @@
         "basis": "par portion",
         "status": "provisional_generic_estimate"
       },
-      "image": null,
-      "imageStatus": "à créer",
+      "image": "assets/nutrition/atlas-L05-431.webp",
+      "imageStatus": "illustration générée",
       "recipeStatus": "à tester en cuisine",
-      "source": "Formulation originale ATLAS Nutrition, lot 05"
+      "source": "Formulation originale ATLAS Nutrition, lot 05",
+      "imageAlt": "Velouté de cresson, pommes de terre et cottage — illustration culinaire générée"
     },
     {
       "id": "atlas-L05-432",
@@ -57934,10 +58015,11 @@
         "basis": "par portion",
         "status": "provisional_generic_estimate"
       },
-      "image": null,
-      "imageStatus": "à créer",
+      "image": "assets/nutrition/atlas-L05-432.webp",
+      "imageStatus": "illustration générée",
       "recipeStatus": "à tester en cuisine",
-      "source": "Formulation originale ATLAS Nutrition, lot 05"
+      "source": "Formulation originale ATLAS Nutrition, lot 05",
+      "imageAlt": "Soupe d’épeautre aux boulettes de dinde et épinards — illustration culinaire générée"
     },
     {
       "id": "atlas-L05-433",
@@ -58055,10 +58137,11 @@
         "basis": "par portion",
         "status": "provisional_generic_estimate"
       },
-      "image": null,
-      "imageStatus": "à créer",
+      "image": "assets/nutrition/atlas-L05-433.webp",
+      "imageStatus": "illustration générée",
       "recipeStatus": "à tester en cuisine",
-      "source": "Formulation originale ATLAS Nutrition, lot 05"
+      "source": "Formulation originale ATLAS Nutrition, lot 05",
+      "imageAlt": "Crème de céleri-rave, haricots blancs et noix — illustration culinaire générée"
     },
     {
       "id": "atlas-L05-434",
@@ -58174,10 +58257,11 @@
         "basis": "par portion",
         "status": "provisional_generic_estimate"
       },
-      "image": null,
-      "imageStatus": "à créer",
+      "image": "assets/nutrition/atlas-L05-434.webp",
+      "imageStatus": "illustration générée",
       "recipeStatus": "à tester en cuisine",
-      "source": "Formulation originale ATLAS Nutrition, lot 05"
+      "source": "Formulation originale ATLAS Nutrition, lot 05",
+      "imageAlt": "Soupe de pois verts façon London particular au jambon — illustration culinaire générée"
     },
     {
       "id": "atlas-L05-435",
@@ -58294,10 +58378,11 @@
         "basis": "par portion",
         "status": "provisional_generic_estimate"
       },
-      "image": null,
-      "imageStatus": "à créer",
+      "image": "assets/nutrition/atlas-L05-435.webp",
+      "imageStatus": "illustration générée",
       "recipeStatus": "à tester en cuisine",
-      "source": "Formulation originale ATLAS Nutrition, lot 05"
+      "source": "Formulation originale ATLAS Nutrition, lot 05",
+      "imageAlt": "Velouté d’aubergines fumées, lentilles corail et tahini — illustration culinaire générée"
     },
     {
       "id": "atlas-L05-436",
@@ -58422,10 +58507,11 @@
         "basis": "par portion",
         "status": "provisional_generic_estimate"
       },
-      "image": null,
-      "imageStatus": "à créer",
+      "image": "assets/nutrition/atlas-L05-436.webp",
+      "imageStatus": "illustration générée",
       "recipeStatus": "à tester en cuisine",
-      "source": "Formulation originale ATLAS Nutrition, lot 05"
+      "source": "Formulation originale ATLAS Nutrition, lot 05",
+      "imageAlt": "Bouillon façon wonton simplifié aux ravioles de dinde complètes — illustration culinaire générée"
     },
     {
       "id": "atlas-L05-437",
@@ -58533,10 +58619,11 @@
         "basis": "par portion",
         "status": "provisional_generic_estimate"
       },
-      "image": null,
-      "imageStatus": "à créer",
+      "image": "assets/nutrition/atlas-L05-437.webp",
+      "imageStatus": "illustration générée",
       "recipeStatus": "à tester en cuisine",
-      "source": "Formulation originale ATLAS Nutrition, lot 05"
+      "source": "Formulation originale ATLAS Nutrition, lot 05",
+      "imageAlt": "Potage de chou-fleur rôti, cumin et tofu soyeux — illustration culinaire générée"
     },
     {
       "id": "atlas-L05-438",
@@ -58660,10 +58747,11 @@
         "basis": "par portion",
         "status": "provisional_generic_estimate"
       },
-      "image": null,
-      "imageStatus": "à créer",
+      "image": "assets/nutrition/atlas-L05-438.webp",
+      "imageStatus": "illustration générée",
       "recipeStatus": "à tester en cuisine",
-      "source": "Formulation originale ATLAS Nutrition, lot 05"
+      "source": "Formulation originale ATLAS Nutrition, lot 05",
+      "imageAlt": "Soupe de poissons façon cotriade aux haricots verts — illustration culinaire générée"
     },
     {
       "id": "atlas-L05-439",
@@ -58771,10 +58859,11 @@
         "basis": "par portion",
         "status": "provisional_generic_estimate"
       },
-      "image": null,
-      "imageStatus": "à créer",
+      "image": "assets/nutrition/atlas-L05-439.webp",
+      "imageStatus": "illustration générée",
       "recipeStatus": "à tester en cuisine",
-      "source": "Formulation originale ATLAS Nutrition, lot 05"
+      "source": "Formulation originale ATLAS Nutrition, lot 05",
+      "imageAlt": "Velouté de courgette, fèves et chèvre frais — illustration culinaire générée"
     },
     {
       "id": "atlas-L05-440",
@@ -58898,10 +58987,11 @@
         "basis": "par portion",
         "status": "provisional_generic_estimate"
       },
-      "image": null,
-      "imageStatus": "à créer",
+      "image": "assets/nutrition/atlas-L05-440.webp",
+      "imageStatus": "illustration générée",
       "recipeStatus": "à tester en cuisine",
-      "source": "Formulation originale ATLAS Nutrition, lot 05"
+      "source": "Formulation originale ATLAS Nutrition, lot 05",
+      "imageAlt": "Soupe de nouilles de pois chiches, tomates et boulettes de veau — illustration culinaire générée"
     },
     {
       "id": "atlas-L05-441",
@@ -59018,10 +59108,11 @@
         "basis": "par portion",
         "status": "provisional_generic_estimate"
       },
-      "image": null,
-      "imageStatus": "à créer",
+      "image": "assets/nutrition/atlas-L05-441.webp",
+      "imageStatus": "illustration générée",
       "recipeStatus": "à tester en cuisine",
-      "source": "Formulation originale ATLAS Nutrition, lot 05"
+      "source": "Formulation originale ATLAS Nutrition, lot 05",
+      "imageAlt": "Crème de carotte rôtie au miso, edamame et sésame — illustration culinaire générée"
     },
     {
       "id": "atlas-L05-442",
@@ -59136,10 +59227,11 @@
         "basis": "par portion",
         "status": "provisional_generic_estimate"
       },
-      "image": null,
-      "imageStatus": "à créer",
+      "image": "assets/nutrition/atlas-L05-442.webp",
+      "imageStatus": "illustration générée",
       "recipeStatus": "à tester en cuisine",
-      "source": "Formulation originale ATLAS Nutrition, lot 05"
+      "source": "Formulation originale ATLAS Nutrition, lot 05",
+      "imageAlt": "Soupe de choux de Bruxelles et lentilles beluga au bacon — illustration culinaire générée"
     },
     {
       "id": "atlas-L05-443",
@@ -59247,11 +59339,12 @@
         "basis": "par portion",
         "status": "provisional_generic_estimate"
       },
-      "image": null,
-      "imageStatus": "à créer",
+      "image": "assets/nutrition/atlas-L05-443.webp",
+      "imageStatus": "illustration générée",
       "recipeStatus": "à tester en cuisine",
       "source": "Formulation originale ATLAS Nutrition, lot 05",
-      "restMinutes": 30
+      "restMinutes": 30,
+      "imageAlt": "Soupe fraîche de concombre et edamame au lait ribot — illustration culinaire générée"
     },
     {
       "id": "atlas-L05-444",
@@ -59376,10 +59469,11 @@
         "basis": "par portion",
         "status": "provisional_generic_estimate"
       },
-      "image": null,
-      "imageStatus": "à créer",
+      "image": "assets/nutrition/atlas-L05-444.webp",
+      "imageStatus": "illustration générée",
       "recipeStatus": "à tester en cuisine",
-      "source": "Formulation originale ATLAS Nutrition, lot 05"
+      "source": "Formulation originale ATLAS Nutrition, lot 05",
+      "imageAlt": "Bouillon thaï doux au crabe, citron et nouilles complètes — illustration culinaire générée"
     },
     {
       "id": "atlas-L05-445",
@@ -59487,10 +59581,11 @@
         "basis": "par portion",
         "status": "provisional_generic_estimate"
       },
-      "image": null,
-      "imageStatus": "à créer",
+      "image": "assets/nutrition/atlas-L05-445.webp",
+      "imageStatus": "illustration générée",
       "recipeStatus": "à tester en cuisine",
-      "source": "Formulation originale ATLAS Nutrition, lot 05"
+      "source": "Formulation originale ATLAS Nutrition, lot 05",
+      "imageAlt": "Velouté de betteraves et petits pois au yaourt et raifort — illustration culinaire générée"
     },
     {
       "id": "atlas-L05-446",
@@ -59615,10 +59710,11 @@
         "basis": "par portion",
         "status": "provisional_generic_estimate"
       },
-      "image": null,
-      "imageStatus": "à créer",
+      "image": "assets/nutrition/atlas-L05-446.webp",
+      "imageStatus": "illustration générée",
       "recipeStatus": "à tester en cuisine",
-      "source": "Formulation originale ATLAS Nutrition, lot 05"
+      "source": "Formulation originale ATLAS Nutrition, lot 05",
+      "imageAlt": "Seitan façon bourguignon aux champignons et carottes — illustration culinaire générée"
     },
     {
       "id": "atlas-L05-447",
@@ -59726,10 +59822,11 @@
         "basis": "par portion",
         "status": "provisional_generic_estimate"
       },
-      "image": null,
-      "imageStatus": "à créer",
+      "image": "assets/nutrition/atlas-L05-447.webp",
+      "imageStatus": "illustration générée",
       "recipeStatus": "à tester en cuisine",
-      "source": "Formulation originale ATLAS Nutrition, lot 05"
+      "source": "Formulation originale ATLAS Nutrition, lot 05",
+      "imageAlt": "Courgettes façon cannellonis roulés au tofu et ricotta — illustration culinaire générée"
     },
     {
       "id": "atlas-L05-448",
@@ -59854,10 +59951,11 @@
         "basis": "par portion",
         "status": "provisional_generic_estimate"
       },
-      "image": null,
-      "imageStatus": "à créer",
+      "image": "assets/nutrition/atlas-L05-448.webp",
+      "imageStatus": "illustration générée",
       "recipeStatus": "à tester en cuisine",
-      "source": "Formulation originale ATLAS Nutrition, lot 05"
+      "source": "Formulation originale ATLAS Nutrition, lot 05",
+      "imageAlt": "Galettes de pois verts, carottes et sauce amande citron — illustration culinaire générée"
     },
     {
       "id": "atlas-L05-449",
@@ -59974,10 +60072,11 @@
         "basis": "par portion",
         "status": "provisional_generic_estimate"
       },
-      "image": null,
-      "imageStatus": "à créer",
+      "image": "assets/nutrition/atlas-L05-449.webp",
+      "imageStatus": "illustration générée",
       "recipeStatus": "à tester en cuisine",
-      "source": "Formulation originale ATLAS Nutrition, lot 05"
+      "source": "Formulation originale ATLAS Nutrition, lot 05",
+      "imageAlt": "Haricots blancs façon baked beans maison, œufs et pain de seigle — illustration culinaire générée"
     },
     {
       "id": "atlas-L05-450",
@@ -60102,10 +60201,11 @@
         "basis": "par portion",
         "status": "provisional_generic_estimate"
       },
-      "image": null,
-      "imageStatus": "à créer",
+      "image": "assets/nutrition/atlas-L05-450.webp",
+      "imageStatus": "illustration générée",
       "recipeStatus": "à tester en cuisine",
-      "source": "Formulation originale ATLAS Nutrition, lot 05"
+      "source": "Formulation originale ATLAS Nutrition, lot 05",
+      "imageAlt": "Tofu croustillant façon karaage au sarrasin et crudités — illustration culinaire générée"
     },
     {
       "id": "atlas-L05-451",
@@ -60213,10 +60313,11 @@
         "basis": "par portion",
         "status": "provisional_generic_estimate"
       },
-      "image": null,
-      "imageStatus": "à créer",
+      "image": "assets/nutrition/atlas-L05-451.webp",
+      "imageStatus": "illustration générée",
       "recipeStatus": "à tester en cuisine",
-      "source": "Formulation originale ATLAS Nutrition, lot 05"
+      "source": "Formulation originale ATLAS Nutrition, lot 05",
+      "imageAlt": "Tortilla gratinée aux lentilles beluga, tomates et comté — illustration culinaire générée"
     },
     {
       "id": "atlas-L05-452",
@@ -60341,10 +60442,11 @@
         "basis": "par portion",
         "status": "provisional_generic_estimate"
       },
-      "image": null,
-      "imageStatus": "à créer",
+      "image": "assets/nutrition/atlas-L05-452.webp",
+      "imageStatus": "illustration générée",
       "recipeStatus": "à tester en cuisine",
-      "source": "Formulation originale ATLAS Nutrition, lot 05"
+      "source": "Formulation originale ATLAS Nutrition, lot 05",
+      "imageAlt": "Boulettes de seitan aux herbes, sauce au yaourt et fèves — illustration culinaire générée"
     },
     {
       "id": "atlas-L05-453",
@@ -60460,10 +60562,11 @@
         "basis": "par portion",
         "status": "provisional_generic_estimate"
       },
-      "image": null,
-      "imageStatus": "à créer",
+      "image": "assets/nutrition/atlas-L05-453.webp",
+      "imageStatus": "illustration générée",
       "recipeStatus": "à tester en cuisine",
-      "source": "Formulation originale ATLAS Nutrition, lot 05"
+      "source": "Formulation originale ATLAS Nutrition, lot 05",
+      "imageAlt": "Pâtes de lentilles façon pesto rosso aux amandes et tofu — illustration culinaire générée"
     },
     {
       "id": "atlas-L05-454",
@@ -60578,10 +60681,11 @@
         "basis": "par portion",
         "status": "provisional_generic_estimate"
       },
-      "image": null,
-      "imageStatus": "à créer",
+      "image": "assets/nutrition/atlas-L05-454.webp",
+      "imageStatus": "illustration générée",
       "recipeStatus": "à tester en cuisine",
-      "source": "Formulation originale ATLAS Nutrition, lot 05"
+      "source": "Formulation originale ATLAS Nutrition, lot 05",
+      "imageAlt": "Aubergines farcies façon imam bayildi aux lentilles et feta — illustration culinaire générée"
     },
     {
       "id": "atlas-L05-455",
@@ -60689,10 +60793,11 @@
         "basis": "par portion",
         "status": "provisional_generic_estimate"
       },
-      "image": null,
-      "imageStatus": "à créer",
+      "image": "assets/nutrition/atlas-L05-455.webp",
+      "imageStatus": "illustration générée",
       "recipeStatus": "à tester en cuisine",
-      "source": "Formulation originale ATLAS Nutrition, lot 05"
+      "source": "Formulation originale ATLAS Nutrition, lot 05",
+      "imageAlt": "Risotto de sarrasin aux champignons et crème de pois cassés — illustration culinaire générée"
     },
     {
       "id": "atlas-L05-456",
@@ -60808,10 +60913,11 @@
         "basis": "par portion",
         "status": "provisional_generic_estimate"
       },
-      "image": null,
-      "imageStatus": "à créer",
+      "image": "assets/nutrition/atlas-L05-456.webp",
+      "imageStatus": "illustration générée",
       "recipeStatus": "à tester en cuisine",
-      "source": "Formulation originale ATLAS Nutrition, lot 05"
+      "source": "Formulation originale ATLAS Nutrition, lot 05",
+      "imageAlt": "Enchiladas végétariennes aux fèves, maïs et cottage — illustration culinaire générée"
     },
     {
       "id": "atlas-L05-457",
@@ -60920,10 +61026,11 @@
         "basis": "par portion",
         "status": "provisional_generic_estimate"
       },
-      "image": null,
-      "imageStatus": "à créer",
+      "image": "assets/nutrition/atlas-L05-457.webp",
+      "imageStatus": "illustration générée",
       "recipeStatus": "à tester en cuisine",
-      "source": "Formulation originale ATLAS Nutrition, lot 05"
+      "source": "Formulation originale ATLAS Nutrition, lot 05",
+      "imageAlt": "Butternut façon gratin de millet, tempeh et chèvre — illustration culinaire générée"
     },
     {
       "id": "atlas-L05-458",
@@ -61040,10 +61147,11 @@
         "basis": "par portion",
         "status": "provisional_generic_estimate"
       },
-      "image": null,
-      "imageStatus": "à créer",
+      "image": "assets/nutrition/atlas-L05-458.webp",
+      "imageStatus": "illustration générée",
       "recipeStatus": "à tester en cuisine",
-      "source": "Formulation originale ATLAS Nutrition, lot 05"
+      "source": "Formulation originale ATLAS Nutrition, lot 05",
+      "imageAlt": "Poivrons façon huevos rancheros, haricots noirs et polenta — illustration culinaire générée"
     },
     {
       "id": "atlas-L05-459",
@@ -61160,10 +61268,11 @@
         "basis": "par portion",
         "status": "provisional_generic_estimate"
       },
-      "image": null,
-      "imageStatus": "à créer",
+      "image": "assets/nutrition/atlas-L05-459.webp",
+      "imageStatus": "illustration générée",
       "recipeStatus": "à tester en cuisine",
-      "source": "Formulation originale ATLAS Nutrition, lot 05"
+      "source": "Formulation originale ATLAS Nutrition, lot 05",
+      "imageAlt": "Chaussons de sarrasin au cresson, ricotta et fèves — illustration culinaire générée"
     },
     {
       "id": "atlas-L05-460",
@@ -61287,10 +61396,11 @@
         "basis": "par portion",
         "status": "provisional_generic_estimate"
       },
-      "image": null,
-      "imageStatus": "à créer",
+      "image": "assets/nutrition/atlas-L05-460.webp",
+      "imageStatus": "illustration générée",
       "recipeStatus": "à tester en cuisine",
-      "source": "Formulation originale ATLAS Nutrition, lot 05"
+      "source": "Formulation originale ATLAS Nutrition, lot 05",
+      "imageAlt": "Curry japonais végétarien de seitan, carottes et riz complet — illustration culinaire générée"
     },
     {
       "id": "atlas-L05-461",
@@ -61406,10 +61516,11 @@
         "basis": "par portion",
         "status": "provisional_generic_estimate"
       },
-      "image": null,
-      "imageStatus": "à créer",
+      "image": "assets/nutrition/atlas-L05-461.webp",
+      "imageStatus": "illustration générée",
       "recipeStatus": "à tester en cuisine",
-      "source": "Formulation originale ATLAS Nutrition, lot 05"
+      "source": "Formulation originale ATLAS Nutrition, lot 05",
+      "imageAlt": "Clafoutis salé d’asperges, pois chiches et parmesan — illustration culinaire générée"
     },
     {
       "id": "atlas-L05-462",
@@ -61536,10 +61647,11 @@
         "basis": "par portion",
         "status": "provisional_generic_estimate"
       },
-      "image": null,
-      "imageStatus": "à créer",
+      "image": "assets/nutrition/atlas-L05-462.webp",
+      "imageStatus": "illustration générée",
       "recipeStatus": "à tester en cuisine",
-      "source": "Formulation originale ATLAS Nutrition, lot 05"
+      "source": "Formulation originale ATLAS Nutrition, lot 05",
+      "imageAlt": "Gnocchis de pomme de terre et lupin, sauce aux tomates et edamame — illustration culinaire générée"
     },
     {
       "id": "atlas-L05-463",
@@ -61662,10 +61774,11 @@
         "basis": "par portion",
         "status": "provisional_generic_estimate"
       },
-      "image": null,
-      "imageStatus": "à créer",
+      "image": "assets/nutrition/atlas-L05-463.webp",
+      "imageStatus": "illustration générée",
       "recipeStatus": "à tester en cuisine",
-      "source": "Formulation originale ATLAS Nutrition, lot 05"
+      "source": "Formulation originale ATLAS Nutrition, lot 05",
+      "imageAlt": "Gratin d’artichauts et haricots noirs façon tex-mex — illustration culinaire générée"
     },
     {
       "id": "atlas-L05-464",
@@ -61772,10 +61885,11 @@
         "basis": "par portion",
         "status": "provisional_generic_estimate"
       },
-      "image": null,
-      "imageStatus": "à créer",
+      "image": "assets/nutrition/atlas-L05-464.webp",
+      "imageStatus": "illustration générée",
       "recipeStatus": "à tester en cuisine",
-      "source": "Formulation originale ATLAS Nutrition, lot 05"
+      "source": "Formulation originale ATLAS Nutrition, lot 05",
+      "imageAlt": "Salade de seitan grillé, lentilles et poivrons marinés — illustration culinaire générée"
     },
     {
       "id": "atlas-L05-465",
@@ -61896,10 +62010,11 @@
         "basis": "par portion",
         "status": "provisional_generic_estimate"
       },
-      "image": null,
-      "imageStatus": "à créer",
+      "image": "assets/nutrition/atlas-L05-465.webp",
+      "imageStatus": "illustration générée",
       "recipeStatus": "à tester en cuisine",
-      "source": "Formulation originale ATLAS Nutrition, lot 05"
+      "source": "Formulation originale ATLAS Nutrition, lot 05",
+      "imageAlt": "Salade de crevettes grises, pommes et céleri-rave rémoulade — illustration culinaire générée"
     },
     {
       "id": "atlas-L05-466",
@@ -62006,10 +62121,11 @@
         "basis": "par portion",
         "status": "provisional_generic_estimate"
       },
-      "image": null,
-      "imageStatus": "à créer",
+      "image": "assets/nutrition/atlas-L05-466.webp",
+      "imageStatus": "illustration générée",
       "recipeStatus": "à tester en cuisine",
-      "source": "Formulation originale ATLAS Nutrition, lot 05"
+      "source": "Formulation originale ATLAS Nutrition, lot 05",
+      "imageAlt": "Salade de riz noir, œufs, asperges et tomates séchées — illustration culinaire générée"
     },
     {
       "id": "atlas-L05-467",
@@ -62124,10 +62240,11 @@
         "basis": "par portion",
         "status": "provisional_generic_estimate"
       },
-      "image": null,
-      "imageStatus": "à créer",
+      "image": "assets/nutrition/atlas-L05-467.webp",
+      "imageStatus": "illustration générée",
       "recipeStatus": "à tester en cuisine",
-      "source": "Formulation originale ATLAS Nutrition, lot 05"
+      "source": "Formulation originale ATLAS Nutrition, lot 05",
+      "imageAlt": "Salade de veau rôti, fèves, fenouil et grenade — illustration culinaire générée"
     },
     {
       "id": "atlas-L05-468",
@@ -62240,10 +62357,11 @@
         "basis": "par portion",
         "status": "provisional_generic_estimate"
       },
-      "image": null,
-      "imageStatus": "à créer",
+      "image": "assets/nutrition/atlas-L05-468.webp",
+      "imageStatus": "illustration générée",
       "recipeStatus": "à tester en cuisine",
-      "source": "Formulation originale ATLAS Nutrition, lot 05"
+      "source": "Formulation originale ATLAS Nutrition, lot 05",
+      "imageAlt": "Salade façon antipasti au poulet, pois chiches et artichauts — illustration culinaire générée"
     },
     {
       "id": "atlas-L05-469",
@@ -62359,10 +62477,11 @@
         "basis": "par portion",
         "status": "provisional_generic_estimate"
       },
-      "image": null,
-      "imageStatus": "à créer",
+      "image": "assets/nutrition/atlas-L05-469.webp",
+      "imageStatus": "illustration générée",
       "recipeStatus": "à tester en cuisine",
-      "source": "Formulation originale ATLAS Nutrition, lot 05"
+      "source": "Formulation originale ATLAS Nutrition, lot 05",
+      "imageAlt": "Salade de quinoa et tofu au pamplemousse, concombre — illustration culinaire générée"
     },
     {
       "id": "atlas-L05-470",
@@ -62478,10 +62597,11 @@
         "basis": "par portion",
         "status": "provisional_generic_estimate"
       },
-      "image": null,
-      "imageStatus": "à créer",
+      "image": "assets/nutrition/atlas-L05-470.webp",
+      "imageStatus": "illustration générée",
       "recipeStatus": "à tester en cuisine",
-      "source": "Formulation originale ATLAS Nutrition, lot 05"
+      "source": "Formulation originale ATLAS Nutrition, lot 05",
+      "imageAlt": "Salade de canard maigre, lentilles beluga et endives — illustration culinaire générée"
     },
     {
       "id": "atlas-L05-471",
@@ -62596,10 +62716,11 @@
         "basis": "par portion",
         "status": "provisional_generic_estimate"
       },
-      "image": null,
-      "imageStatus": "à créer",
+      "image": "assets/nutrition/atlas-L05-471.webp",
+      "imageStatus": "illustration générée",
       "recipeStatus": "à tester en cuisine",
-      "source": "Formulation originale ATLAS Nutrition, lot 05"
+      "source": "Formulation originale ATLAS Nutrition, lot 05",
+      "imageAlt": "Salade de crabe, avocat et haricots blancs au citron — illustration culinaire générée"
     },
     {
       "id": "atlas-L05-472",
@@ -62723,10 +62844,11 @@
         "basis": "par portion",
         "status": "provisional_generic_estimate"
       },
-      "image": null,
-      "imageStatus": "à créer",
+      "image": "assets/nutrition/atlas-L05-472.webp",
+      "imageStatus": "illustration générée",
       "recipeStatus": "à tester en cuisine",
-      "source": "Formulation originale ATLAS Nutrition, lot 05"
+      "source": "Formulation originale ATLAS Nutrition, lot 05",
+      "imageAlt": "Salade de boulgour, dinde et abricots façon orientale — illustration culinaire générée"
     },
     {
       "id": "atlas-L05-473",
@@ -62842,10 +62964,11 @@
         "basis": "par portion",
         "status": "provisional_generic_estimate"
       },
-      "image": null,
-      "imageStatus": "à créer",
+      "image": "assets/nutrition/atlas-L05-473.webp",
+      "imageStatus": "illustration générée",
       "recipeStatus": "à tester en cuisine",
-      "source": "Formulation originale ATLAS Nutrition, lot 05"
+      "source": "Formulation originale ATLAS Nutrition, lot 05",
+      "imageAlt": "Salade de pois chiches, œufs et cresson façon bistrot — illustration culinaire générée"
     },
     {
       "id": "atlas-L05-474",
@@ -62971,10 +63094,11 @@
         "basis": "par portion",
         "status": "provisional_generic_estimate"
       },
-      "image": null,
-      "imageStatus": "à créer",
+      "image": "assets/nutrition/atlas-L05-474.webp",
+      "imageStatus": "illustration générée",
       "recipeStatus": "à tester en cuisine",
-      "source": "Formulation originale ATLAS Nutrition, lot 05"
+      "source": "Formulation originale ATLAS Nutrition, lot 05",
+      "imageAlt": "Salade façon sushi bowl au lieu noir cuit, riz et concombre — illustration culinaire générée"
     },
     {
       "id": "atlas-L05-475",
@@ -63090,10 +63214,11 @@
         "basis": "par portion",
         "status": "provisional_generic_estimate"
       },
-      "image": null,
-      "imageStatus": "à créer",
+      "image": "assets/nutrition/atlas-L05-475.webp",
+      "imageStatus": "illustration générée",
       "recipeStatus": "à tester en cuisine",
-      "source": "Formulation originale ATLAS Nutrition, lot 05"
+      "source": "Formulation originale ATLAS Nutrition, lot 05",
+      "imageAlt": "Salade de millet, tempeh laqué et chou rouge — illustration culinaire générée"
     },
     {
       "id": "atlas-L05-476",
@@ -63209,10 +63334,11 @@
         "basis": "par portion",
         "status": "provisional_generic_estimate"
       },
-      "image": null,
-      "imageStatus": "à créer",
+      "image": "assets/nutrition/atlas-L05-476.webp",
+      "imageStatus": "illustration générée",
       "recipeStatus": "à tester en cuisine",
-      "source": "Formulation originale ATLAS Nutrition, lot 05"
+      "source": "Formulation originale ATLAS Nutrition, lot 05",
+      "imageAlt": "Salade tiède de merlu, pommes de terre et artichauts — illustration culinaire générée"
     },
     {
       "id": "atlas-L05-477",
@@ -63319,10 +63445,11 @@
         "basis": "par portion",
         "status": "provisional_generic_estimate"
       },
-      "image": null,
-      "imageStatus": "à créer",
+      "image": "assets/nutrition/atlas-L05-477.webp",
+      "imageStatus": "illustration générée",
       "recipeStatus": "à tester en cuisine",
-      "source": "Formulation originale ATLAS Nutrition, lot 05"
+      "source": "Formulation originale ATLAS Nutrition, lot 05",
+      "imageAlt": "Salade de pâtes de pois chiches, cottage, aubergine et basilic — illustration culinaire générée"
     },
     {
       "id": "atlas-L05-478",
@@ -63448,10 +63575,11 @@
         "basis": "par portion",
         "status": "provisional_generic_estimate"
       },
-      "image": null,
-      "imageStatus": "à créer",
+      "image": "assets/nutrition/atlas-L05-478.webp",
+      "imageStatus": "illustration générée",
       "recipeStatus": "à tester en cuisine",
-      "source": "Formulation originale ATLAS Nutrition, lot 05"
+      "source": "Formulation originale ATLAS Nutrition, lot 05",
+      "imageAlt": "Gâteau marbré cacao-vanille, lupin et skyr — illustration culinaire générée"
     },
     {
       "id": "atlas-L05-479",
@@ -63568,10 +63696,11 @@
         "basis": "par portion",
         "status": "provisional_generic_estimate"
       },
-      "image": null,
-      "imageStatus": "à créer",
+      "image": "assets/nutrition/atlas-L05-479.webp",
+      "imageStatus": "illustration générée",
       "recipeStatus": "à tester en cuisine",
-      "source": "Formulation originale ATLAS Nutrition, lot 05"
+      "source": "Formulation originale ATLAS Nutrition, lot 05",
+      "imageAlt": "Clafoutis aux cassis et lait ribot, farine d’avoine — illustration culinaire générée"
     },
     {
       "id": "atlas-L05-480",
@@ -63705,11 +63834,12 @@
         "basis": "par portion",
         "status": "provisional_generic_estimate"
       },
-      "image": null,
-      "imageStatus": "à créer",
+      "image": "assets/nutrition/atlas-L05-480.webp",
+      "imageStatus": "illustration générée",
       "recipeStatus": "à tester en cuisine",
       "source": "Formulation originale ATLAS Nutrition, lot 05",
-      "restMinutes": 60
+      "restMinutes": 60,
+      "imageAlt": "Tartelette façon chocolat-café à la farine de pois chiches — illustration culinaire générée"
     },
     {
       "id": "atlas-L05-481",
@@ -63809,11 +63939,12 @@
         "basis": "par portion",
         "status": "provisional_generic_estimate"
       },
-      "image": null,
-      "imageStatus": "à créer",
+      "image": "assets/nutrition/atlas-L05-481.webp",
+      "imageStatus": "illustration générée",
       "recipeStatus": "à tester en cuisine",
       "source": "Formulation originale ATLAS Nutrition, lot 05",
-      "restMinutes": 45
+      "restMinutes": 45,
+      "imageAlt": "Mousse de papaye au skyr et citron, éclats de pistache — illustration culinaire générée"
     },
     {
       "id": "atlas-L05-482",
@@ -63939,10 +64070,11 @@
         "basis": "par portion",
         "status": "provisional_generic_estimate"
       },
-      "image": null,
-      "imageStatus": "à créer",
+      "image": "assets/nutrition/atlas-L05-482.webp",
+      "imageStatus": "illustration générée",
       "recipeStatus": "à tester en cuisine",
-      "source": "Formulation originale ATLAS Nutrition, lot 05"
+      "source": "Formulation originale ATLAS Nutrition, lot 05",
+      "imageAlt": "Gâteau façon basboussa de semoule complète et orange — illustration culinaire générée"
     },
     {
       "id": "atlas-L05-483",
@@ -64042,11 +64174,12 @@
         "basis": "par portion",
         "status": "provisional_generic_estimate"
       },
-      "image": null,
-      "imageStatus": "à créer",
+      "image": "assets/nutrition/atlas-L05-483.webp",
+      "imageStatus": "illustration générée",
       "recipeStatus": "à tester en cuisine",
       "source": "Formulation originale ATLAS Nutrition, lot 05",
-      "restMinutes": 30
+      "restMinutes": 30,
+      "imageAlt": "Verrines de compotée de canneberges et crème vanillée au cottage — illustration culinaire générée"
     },
     {
       "id": "atlas-L05-484",
@@ -64164,10 +64297,11 @@
         "basis": "par portion",
         "status": "provisional_generic_estimate"
       },
-      "image": null,
-      "imageStatus": "à créer",
+      "image": "assets/nutrition/atlas-L05-484.webp",
+      "imageStatus": "illustration générée",
       "recipeStatus": "à tester en cuisine",
-      "source": "Formulation originale ATLAS Nutrition, lot 05"
+      "source": "Formulation originale ATLAS Nutrition, lot 05",
+      "imageAlt": "Gâteau façon financier amandes, poires et lupin — illustration culinaire générée"
     },
     {
       "id": "atlas-L05-485",
@@ -64275,11 +64409,12 @@
         "basis": "par portion",
         "status": "provisional_generic_estimate"
       },
-      "image": null,
-      "imageStatus": "à créer",
+      "image": "assets/nutrition/atlas-L05-485.webp",
+      "imageStatus": "illustration générée",
       "recipeStatus": "à tester en cuisine",
       "source": "Formulation originale ATLAS Nutrition, lot 05",
-      "restMinutes": 120
+      "restMinutes": 120,
+      "imageAlt": "Panna cotta au kéfir, grenade et fleur d’oranger — illustration culinaire générée"
     },
     {
       "id": "atlas-L05-486",
@@ -64397,11 +64532,12 @@
         "basis": "par portion",
         "status": "provisional_generic_estimate"
       },
-      "image": null,
-      "imageStatus": "à créer",
+      "image": "assets/nutrition/atlas-L05-486.webp",
+      "imageStatus": "illustration générée",
       "recipeStatus": "à tester en cuisine",
       "source": "Formulation originale ATLAS Nutrition, lot 05",
-      "restMinutes": 60
+      "restMinutes": 60,
+      "imageAlt": "Biscuit roulé complet au skyr, framboises et cacao — illustration culinaire générée"
     },
     {
       "id": "atlas-L05-487",
@@ -64511,10 +64647,11 @@
         "basis": "par portion",
         "status": "provisional_generic_estimate"
       },
-      "image": null,
-      "imageStatus": "à créer",
+      "image": "assets/nutrition/atlas-L05-487.webp",
+      "imageStatus": "illustration générée",
       "recipeStatus": "à tester en cuisine",
-      "source": "Formulation originale ATLAS Nutrition, lot 05"
+      "source": "Formulation originale ATLAS Nutrition, lot 05",
+      "imageAlt": "Soufflé express au fromage blanc, cacao et noisettes — illustration culinaire générée"
     },
     {
       "id": "atlas-L05-488",
@@ -64613,10 +64750,11 @@
         "basis": "par portion",
         "status": "provisional_generic_estimate"
       },
-      "image": null,
-      "imageStatus": "à créer",
+      "image": "assets/nutrition/atlas-L05-488.webp",
+      "imageStatus": "illustration générée",
       "recipeStatus": "à tester en cuisine",
-      "source": "Formulation originale ATLAS Nutrition, lot 05"
+      "source": "Formulation originale ATLAS Nutrition, lot 05",
+      "imageAlt": "Crème de riz noir et mangue au fromage blanc — illustration culinaire générée"
     },
     {
       "id": "atlas-L05-489",
@@ -64742,10 +64880,11 @@
         "basis": "par portion",
         "status": "provisional_generic_estimate"
       },
-      "image": null,
-      "imageStatus": "à créer",
+      "image": "assets/nutrition/atlas-L05-489.webp",
+      "imageStatus": "illustration générée",
       "recipeStatus": "à tester en cuisine",
-      "source": "Formulation originale ATLAS Nutrition, lot 05"
+      "source": "Formulation originale ATLAS Nutrition, lot 05",
+      "imageAlt": "Tarte rustique aux abricots et ricotta sur pâte de sarrasin — illustration culinaire générée"
     },
     {
       "id": "atlas-L05-490",
@@ -64845,10 +64984,11 @@
         "basis": "par portion",
         "status": "provisional_generic_estimate"
       },
-      "image": null,
-      "imageStatus": "à créer",
+      "image": "assets/nutrition/atlas-L05-490.webp",
+      "imageStatus": "illustration générée",
       "recipeStatus": "à tester en cuisine",
-      "source": "Formulation originale ATLAS Nutrition, lot 05"
+      "source": "Formulation originale ATLAS Nutrition, lot 05",
+      "imageAlt": "Verrine façon mont-blanc aux châtaignes et skyr — illustration culinaire générée"
     },
     {
       "id": "atlas-L05-491",
@@ -64966,10 +65106,11 @@
         "basis": "par portion",
         "status": "provisional_generic_estimate"
       },
-      "image": null,
-      "imageStatus": "à créer",
+      "image": "assets/nutrition/atlas-L05-491.webp",
+      "imageStatus": "illustration générée",
       "recipeStatus": "à tester en cuisine",
-      "source": "Formulation originale ATLAS Nutrition, lot 05"
+      "source": "Formulation originale ATLAS Nutrition, lot 05",
+      "imageAlt": "Crêpes façon Suzette à la farine de lupin, orange et cottage — illustration culinaire générée"
     },
     {
       "id": "atlas-L05-492",
@@ -65087,10 +65228,11 @@
         "basis": "par portion",
         "status": "provisional_generic_estimate"
       },
-      "image": null,
-      "imageStatus": "à créer",
+      "image": "assets/nutrition/atlas-L05-492.webp",
+      "imageStatus": "illustration générée",
       "recipeStatus": "à tester en cuisine",
-      "source": "Formulation originale ATLAS Nutrition, lot 05"
+      "source": "Formulation originale ATLAS Nutrition, lot 05",
+      "imageAlt": "Moelleux façon cookie géant à l’avoine et chocolat noir — illustration culinaire générée"
     },
     {
       "id": "atlas-L05-493",
@@ -65198,10 +65340,11 @@
         "basis": "par portion",
         "status": "provisional_generic_estimate"
       },
-      "image": null,
-      "imageStatus": "à créer",
+      "image": "assets/nutrition/atlas-L05-493.webp",
+      "imageStatus": "illustration générée",
       "recipeStatus": "à tester en cuisine",
-      "source": "Formulation originale ATLAS Nutrition, lot 05"
+      "source": "Formulation originale ATLAS Nutrition, lot 05",
+      "imageAlt": "Bouchées salées de fèves, cottage et graines de courge — illustration culinaire générée"
     },
     {
       "id": "atlas-L05-494",
@@ -65311,10 +65454,11 @@
         "basis": "par portion",
         "status": "provisional_generic_estimate"
       },
-      "image": null,
-      "imageStatus": "à créer",
+      "image": "assets/nutrition/atlas-L05-494.webp",
+      "imageStatus": "illustration générée",
       "recipeStatus": "à tester en cuisine",
-      "source": "Formulation originale ATLAS Nutrition, lot 05"
+      "source": "Formulation originale ATLAS Nutrition, lot 05",
+      "imageAlt": "Tartinade de thon au poivron rôti et crackers de seigle — illustration culinaire générée"
     },
     {
       "id": "atlas-L05-495",
@@ -65431,10 +65575,11 @@
         "basis": "par portion",
         "status": "provisional_generic_estimate"
       },
-      "image": null,
-      "imageStatus": "à créer",
+      "image": "assets/nutrition/atlas-L05-495.webp",
+      "imageStatus": "illustration générée",
       "recipeStatus": "à tester en cuisine",
-      "source": "Formulation originale ATLAS Nutrition, lot 05"
+      "source": "Formulation originale ATLAS Nutrition, lot 05",
+      "imageAlt": "Petits cakes de sarrasin, épinards et parmesan — illustration culinaire générée"
     },
     {
       "id": "atlas-L05-496",
@@ -65534,10 +65679,11 @@
         "basis": "par portion",
         "status": "provisional_generic_estimate"
       },
-      "image": null,
-      "imageStatus": "à créer",
+      "image": "assets/nutrition/atlas-L05-496.webp",
+      "imageStatus": "illustration générée",
       "recipeStatus": "à tester en cuisine",
-      "source": "Formulation originale ATLAS Nutrition, lot 05"
+      "source": "Formulation originale ATLAS Nutrition, lot 05",
+      "imageAlt": "Smoothie bowl au cassis, kéfir et avoine — illustration culinaire générée"
     },
     {
       "id": "atlas-L05-497",
@@ -65636,11 +65782,12 @@
         "basis": "par portion",
         "status": "provisional_generic_estimate"
       },
-      "image": null,
-      "imageStatus": "à créer",
+      "image": "assets/nutrition/atlas-L05-497.webp",
+      "imageStatus": "illustration générée",
       "recipeStatus": "à tester en cuisine",
       "source": "Formulation originale ATLAS Nutrition, lot 05",
-      "restMinutes": 45
+      "restMinutes": 45,
+      "imageAlt": "Bouchées façon truffes cacao-orange, pois chiches et amandes — illustration culinaire générée"
     },
     {
       "id": "atlas-L05-498",
@@ -65749,10 +65896,11 @@
         "basis": "par portion",
         "status": "provisional_generic_estimate"
       },
-      "image": null,
-      "imageStatus": "à créer",
+      "image": "assets/nutrition/atlas-L05-498.webp",
+      "imageStatus": "illustration générée",
       "recipeStatus": "à tester en cuisine",
-      "source": "Formulation originale ATLAS Nutrition, lot 05"
+      "source": "Formulation originale ATLAS Nutrition, lot 05",
+      "imageAlt": "Wraps apéritifs au seitan grillé et crudités au yaourt — illustration culinaire générée"
     },
     {
       "id": "atlas-L05-499",
@@ -65877,10 +66025,11 @@
         "basis": "par portion",
         "status": "provisional_generic_estimate"
       },
-      "image": null,
-      "imageStatus": "à créer",
+      "image": "assets/nutrition/atlas-L05-499.webp",
+      "imageStatus": "illustration générée",
       "recipeStatus": "à tester en cuisine",
-      "source": "Formulation originale ATLAS Nutrition, lot 05"
+      "source": "Formulation originale ATLAS Nutrition, lot 05",
+      "imageAlt": "Crackers maison au lupin, lin et cumin, crème de chèvre — illustration culinaire générée"
     },
     {
       "id": "atlas-L05-500",
@@ -65989,17 +66138,18 @@
         "basis": "par portion",
         "status": "provisional_generic_estimate"
       },
-      "image": null,
-      "imageStatus": "à créer",
+      "image": "assets/nutrition/atlas-L05-500.webp",
+      "imageStatus": "illustration générée",
       "recipeStatus": "à tester en cuisine",
-      "source": "Formulation originale ATLAS Nutrition, lot 05"
+      "source": "Formulation originale ATLAS Nutrition, lot 05",
+      "imageAlt": "Mini-flans vanille pomme, avoine et ricotta — illustration culinaire générée"
     }
   ],
   "imageProgress": {
-    "created": 350,
+    "created": 500,
     "total": 500,
     "format": "WebP",
-    "visualStatus": "350 illustrations validées ; 150 à créer"
+    "visualStatus": "350 illustrations validées ; 150 ajoutées à valider ; catalogue entièrement illustré"
   },
   "batches": [
     {
@@ -66392,7 +66542,157 @@
         "atlas-L04-347": "assets/nutrition/atlas-L04-347.webp",
         "atlas-L04-348": "assets/nutrition/atlas-L04-348.webp",
         "atlas-L04-349": "assets/nutrition/atlas-L04-349.webp",
-        "atlas-L04-350": "assets/nutrition/atlas-L04-350.webp"
+        "atlas-L04-350": "assets/nutrition/atlas-L04-350.webp",
+        "atlas-L05-351": "assets/nutrition/atlas-L05-351.webp",
+        "atlas-L05-352": "assets/nutrition/atlas-L05-352.webp",
+        "atlas-L05-353": "assets/nutrition/atlas-L05-353.webp",
+        "atlas-L05-354": "assets/nutrition/atlas-L05-354.webp",
+        "atlas-L05-355": "assets/nutrition/atlas-L05-355.webp",
+        "atlas-L05-356": "assets/nutrition/atlas-L05-356.webp",
+        "atlas-L05-357": "assets/nutrition/atlas-L05-357.webp",
+        "atlas-L05-358": "assets/nutrition/atlas-L05-358.webp",
+        "atlas-L05-359": "assets/nutrition/atlas-L05-359.webp",
+        "atlas-L05-360": "assets/nutrition/atlas-L05-360.webp",
+        "atlas-L05-361": "assets/nutrition/atlas-L05-361.webp",
+        "atlas-L05-362": "assets/nutrition/atlas-L05-362.webp",
+        "atlas-L05-363": "assets/nutrition/atlas-L05-363.webp",
+        "atlas-L05-364": "assets/nutrition/atlas-L05-364.webp",
+        "atlas-L05-365": "assets/nutrition/atlas-L05-365.webp",
+        "atlas-L05-366": "assets/nutrition/atlas-L05-366.webp",
+        "atlas-L05-367": "assets/nutrition/atlas-L05-367.webp",
+        "atlas-L05-368": "assets/nutrition/atlas-L05-368.webp",
+        "atlas-L05-369": "assets/nutrition/atlas-L05-369.webp",
+        "atlas-L05-370": "assets/nutrition/atlas-L05-370.webp",
+        "atlas-L05-371": "assets/nutrition/atlas-L05-371.webp",
+        "atlas-L05-372": "assets/nutrition/atlas-L05-372.webp",
+        "atlas-L05-373": "assets/nutrition/atlas-L05-373.webp",
+        "atlas-L05-374": "assets/nutrition/atlas-L05-374.webp",
+        "atlas-L05-375": "assets/nutrition/atlas-L05-375.webp",
+        "atlas-L05-376": "assets/nutrition/atlas-L05-376.webp",
+        "atlas-L05-377": "assets/nutrition/atlas-L05-377.webp",
+        "atlas-L05-378": "assets/nutrition/atlas-L05-378.webp",
+        "atlas-L05-379": "assets/nutrition/atlas-L05-379.webp",
+        "atlas-L05-380": "assets/nutrition/atlas-L05-380.webp",
+        "atlas-L05-381": "assets/nutrition/atlas-L05-381.webp",
+        "atlas-L05-382": "assets/nutrition/atlas-L05-382.webp",
+        "atlas-L05-383": "assets/nutrition/atlas-L05-383.webp",
+        "atlas-L05-384": "assets/nutrition/atlas-L05-384.webp",
+        "atlas-L05-385": "assets/nutrition/atlas-L05-385.webp",
+        "atlas-L05-386": "assets/nutrition/atlas-L05-386.webp",
+        "atlas-L05-387": "assets/nutrition/atlas-L05-387.webp",
+        "atlas-L05-388": "assets/nutrition/atlas-L05-388.webp",
+        "atlas-L05-389": "assets/nutrition/atlas-L05-389.webp",
+        "atlas-L05-390": "assets/nutrition/atlas-L05-390.webp",
+        "atlas-L05-391": "assets/nutrition/atlas-L05-391.webp",
+        "atlas-L05-392": "assets/nutrition/atlas-L05-392.webp",
+        "atlas-L05-393": "assets/nutrition/atlas-L05-393.webp",
+        "atlas-L05-394": "assets/nutrition/atlas-L05-394.webp",
+        "atlas-L05-395": "assets/nutrition/atlas-L05-395.webp",
+        "atlas-L05-396": "assets/nutrition/atlas-L05-396.webp",
+        "atlas-L05-397": "assets/nutrition/atlas-L05-397.webp",
+        "atlas-L05-398": "assets/nutrition/atlas-L05-398.webp",
+        "atlas-L05-399": "assets/nutrition/atlas-L05-399.webp",
+        "atlas-L05-400": "assets/nutrition/atlas-L05-400.webp",
+        "atlas-L05-401": "assets/nutrition/atlas-L05-401.webp",
+        "atlas-L05-402": "assets/nutrition/atlas-L05-402.webp",
+        "atlas-L05-403": "assets/nutrition/atlas-L05-403.webp",
+        "atlas-L05-404": "assets/nutrition/atlas-L05-404.webp",
+        "atlas-L05-405": "assets/nutrition/atlas-L05-405.webp",
+        "atlas-L05-406": "assets/nutrition/atlas-L05-406.webp",
+        "atlas-L05-407": "assets/nutrition/atlas-L05-407.webp",
+        "atlas-L05-408": "assets/nutrition/atlas-L05-408.webp",
+        "atlas-L05-409": "assets/nutrition/atlas-L05-409.webp",
+        "atlas-L05-410": "assets/nutrition/atlas-L05-410.webp",
+        "atlas-L05-411": "assets/nutrition/atlas-L05-411.webp",
+        "atlas-L05-412": "assets/nutrition/atlas-L05-412.webp",
+        "atlas-L05-413": "assets/nutrition/atlas-L05-413.webp",
+        "atlas-L05-414": "assets/nutrition/atlas-L05-414.webp",
+        "atlas-L05-415": "assets/nutrition/atlas-L05-415.webp",
+        "atlas-L05-416": "assets/nutrition/atlas-L05-416.webp",
+        "atlas-L05-417": "assets/nutrition/atlas-L05-417.webp",
+        "atlas-L05-418": "assets/nutrition/atlas-L05-418.webp",
+        "atlas-L05-419": "assets/nutrition/atlas-L05-419.webp",
+        "atlas-L05-420": "assets/nutrition/atlas-L05-420.webp",
+        "atlas-L05-421": "assets/nutrition/atlas-L05-421.webp",
+        "atlas-L05-422": "assets/nutrition/atlas-L05-422.webp",
+        "atlas-L05-423": "assets/nutrition/atlas-L05-423.webp",
+        "atlas-L05-424": "assets/nutrition/atlas-L05-424.webp",
+        "atlas-L05-425": "assets/nutrition/atlas-L05-425.webp",
+        "atlas-L05-426": "assets/nutrition/atlas-L05-426.webp",
+        "atlas-L05-427": "assets/nutrition/atlas-L05-427.webp",
+        "atlas-L05-428": "assets/nutrition/atlas-L05-428.webp",
+        "atlas-L05-429": "assets/nutrition/atlas-L05-429.webp",
+        "atlas-L05-430": "assets/nutrition/atlas-L05-430.webp",
+        "atlas-L05-431": "assets/nutrition/atlas-L05-431.webp",
+        "atlas-L05-432": "assets/nutrition/atlas-L05-432.webp",
+        "atlas-L05-433": "assets/nutrition/atlas-L05-433.webp",
+        "atlas-L05-434": "assets/nutrition/atlas-L05-434.webp",
+        "atlas-L05-435": "assets/nutrition/atlas-L05-435.webp",
+        "atlas-L05-436": "assets/nutrition/atlas-L05-436.webp",
+        "atlas-L05-437": "assets/nutrition/atlas-L05-437.webp",
+        "atlas-L05-438": "assets/nutrition/atlas-L05-438.webp",
+        "atlas-L05-439": "assets/nutrition/atlas-L05-439.webp",
+        "atlas-L05-440": "assets/nutrition/atlas-L05-440.webp",
+        "atlas-L05-441": "assets/nutrition/atlas-L05-441.webp",
+        "atlas-L05-442": "assets/nutrition/atlas-L05-442.webp",
+        "atlas-L05-443": "assets/nutrition/atlas-L05-443.webp",
+        "atlas-L05-444": "assets/nutrition/atlas-L05-444.webp",
+        "atlas-L05-445": "assets/nutrition/atlas-L05-445.webp",
+        "atlas-L05-446": "assets/nutrition/atlas-L05-446.webp",
+        "atlas-L05-447": "assets/nutrition/atlas-L05-447.webp",
+        "atlas-L05-448": "assets/nutrition/atlas-L05-448.webp",
+        "atlas-L05-449": "assets/nutrition/atlas-L05-449.webp",
+        "atlas-L05-450": "assets/nutrition/atlas-L05-450.webp",
+        "atlas-L05-451": "assets/nutrition/atlas-L05-451.webp",
+        "atlas-L05-452": "assets/nutrition/atlas-L05-452.webp",
+        "atlas-L05-453": "assets/nutrition/atlas-L05-453.webp",
+        "atlas-L05-454": "assets/nutrition/atlas-L05-454.webp",
+        "atlas-L05-455": "assets/nutrition/atlas-L05-455.webp",
+        "atlas-L05-456": "assets/nutrition/atlas-L05-456.webp",
+        "atlas-L05-457": "assets/nutrition/atlas-L05-457.webp",
+        "atlas-L05-458": "assets/nutrition/atlas-L05-458.webp",
+        "atlas-L05-459": "assets/nutrition/atlas-L05-459.webp",
+        "atlas-L05-460": "assets/nutrition/atlas-L05-460.webp",
+        "atlas-L05-461": "assets/nutrition/atlas-L05-461.webp",
+        "atlas-L05-462": "assets/nutrition/atlas-L05-462.webp",
+        "atlas-L05-463": "assets/nutrition/atlas-L05-463.webp",
+        "atlas-L05-464": "assets/nutrition/atlas-L05-464.webp",
+        "atlas-L05-465": "assets/nutrition/atlas-L05-465.webp",
+        "atlas-L05-466": "assets/nutrition/atlas-L05-466.webp",
+        "atlas-L05-467": "assets/nutrition/atlas-L05-467.webp",
+        "atlas-L05-468": "assets/nutrition/atlas-L05-468.webp",
+        "atlas-L05-469": "assets/nutrition/atlas-L05-469.webp",
+        "atlas-L05-470": "assets/nutrition/atlas-L05-470.webp",
+        "atlas-L05-471": "assets/nutrition/atlas-L05-471.webp",
+        "atlas-L05-472": "assets/nutrition/atlas-L05-472.webp",
+        "atlas-L05-473": "assets/nutrition/atlas-L05-473.webp",
+        "atlas-L05-474": "assets/nutrition/atlas-L05-474.webp",
+        "atlas-L05-475": "assets/nutrition/atlas-L05-475.webp",
+        "atlas-L05-476": "assets/nutrition/atlas-L05-476.webp",
+        "atlas-L05-477": "assets/nutrition/atlas-L05-477.webp",
+        "atlas-L05-478": "assets/nutrition/atlas-L05-478.webp",
+        "atlas-L05-479": "assets/nutrition/atlas-L05-479.webp",
+        "atlas-L05-480": "assets/nutrition/atlas-L05-480.webp",
+        "atlas-L05-481": "assets/nutrition/atlas-L05-481.webp",
+        "atlas-L05-482": "assets/nutrition/atlas-L05-482.webp",
+        "atlas-L05-483": "assets/nutrition/atlas-L05-483.webp",
+        "atlas-L05-484": "assets/nutrition/atlas-L05-484.webp",
+        "atlas-L05-485": "assets/nutrition/atlas-L05-485.webp",
+        "atlas-L05-486": "assets/nutrition/atlas-L05-486.webp",
+        "atlas-L05-487": "assets/nutrition/atlas-L05-487.webp",
+        "atlas-L05-488": "assets/nutrition/atlas-L05-488.webp",
+        "atlas-L05-489": "assets/nutrition/atlas-L05-489.webp",
+        "atlas-L05-490": "assets/nutrition/atlas-L05-490.webp",
+        "atlas-L05-491": "assets/nutrition/atlas-L05-491.webp",
+        "atlas-L05-492": "assets/nutrition/atlas-L05-492.webp",
+        "atlas-L05-493": "assets/nutrition/atlas-L05-493.webp",
+        "atlas-L05-494": "assets/nutrition/atlas-L05-494.webp",
+        "atlas-L05-495": "assets/nutrition/atlas-L05-495.webp",
+        "atlas-L05-496": "assets/nutrition/atlas-L05-496.webp",
+        "atlas-L05-497": "assets/nutrition/atlas-L05-497.webp",
+        "atlas-L05-498": "assets/nutrition/atlas-L05-498.webp",
+        "atlas-L05-499": "assets/nutrition/atlas-L05-499.webp",
+        "atlas-L05-500": "assets/nutrition/atlas-L05-500.webp"
       }
     },
     "thumbnails": {
@@ -66752,7 +67052,157 @@
         "atlas-L04-347": "assets/nutrition/thumb/atlas-L04-347.webp",
         "atlas-L04-348": "assets/nutrition/thumb/atlas-L04-348.webp",
         "atlas-L04-349": "assets/nutrition/thumb/atlas-L04-349.webp",
-        "atlas-L04-350": "assets/nutrition/thumb/atlas-L04-350.webp"
+        "atlas-L04-350": "assets/nutrition/thumb/atlas-L04-350.webp",
+        "atlas-L05-351": "assets/nutrition/thumb/atlas-L05-351.webp",
+        "atlas-L05-352": "assets/nutrition/thumb/atlas-L05-352.webp",
+        "atlas-L05-353": "assets/nutrition/thumb/atlas-L05-353.webp",
+        "atlas-L05-354": "assets/nutrition/thumb/atlas-L05-354.webp",
+        "atlas-L05-355": "assets/nutrition/thumb/atlas-L05-355.webp",
+        "atlas-L05-356": "assets/nutrition/thumb/atlas-L05-356.webp",
+        "atlas-L05-357": "assets/nutrition/thumb/atlas-L05-357.webp",
+        "atlas-L05-358": "assets/nutrition/thumb/atlas-L05-358.webp",
+        "atlas-L05-359": "assets/nutrition/thumb/atlas-L05-359.webp",
+        "atlas-L05-360": "assets/nutrition/thumb/atlas-L05-360.webp",
+        "atlas-L05-361": "assets/nutrition/thumb/atlas-L05-361.webp",
+        "atlas-L05-362": "assets/nutrition/thumb/atlas-L05-362.webp",
+        "atlas-L05-363": "assets/nutrition/thumb/atlas-L05-363.webp",
+        "atlas-L05-364": "assets/nutrition/thumb/atlas-L05-364.webp",
+        "atlas-L05-365": "assets/nutrition/thumb/atlas-L05-365.webp",
+        "atlas-L05-366": "assets/nutrition/thumb/atlas-L05-366.webp",
+        "atlas-L05-367": "assets/nutrition/thumb/atlas-L05-367.webp",
+        "atlas-L05-368": "assets/nutrition/thumb/atlas-L05-368.webp",
+        "atlas-L05-369": "assets/nutrition/thumb/atlas-L05-369.webp",
+        "atlas-L05-370": "assets/nutrition/thumb/atlas-L05-370.webp",
+        "atlas-L05-371": "assets/nutrition/thumb/atlas-L05-371.webp",
+        "atlas-L05-372": "assets/nutrition/thumb/atlas-L05-372.webp",
+        "atlas-L05-373": "assets/nutrition/thumb/atlas-L05-373.webp",
+        "atlas-L05-374": "assets/nutrition/thumb/atlas-L05-374.webp",
+        "atlas-L05-375": "assets/nutrition/thumb/atlas-L05-375.webp",
+        "atlas-L05-376": "assets/nutrition/thumb/atlas-L05-376.webp",
+        "atlas-L05-377": "assets/nutrition/thumb/atlas-L05-377.webp",
+        "atlas-L05-378": "assets/nutrition/thumb/atlas-L05-378.webp",
+        "atlas-L05-379": "assets/nutrition/thumb/atlas-L05-379.webp",
+        "atlas-L05-380": "assets/nutrition/thumb/atlas-L05-380.webp",
+        "atlas-L05-381": "assets/nutrition/thumb/atlas-L05-381.webp",
+        "atlas-L05-382": "assets/nutrition/thumb/atlas-L05-382.webp",
+        "atlas-L05-383": "assets/nutrition/thumb/atlas-L05-383.webp",
+        "atlas-L05-384": "assets/nutrition/thumb/atlas-L05-384.webp",
+        "atlas-L05-385": "assets/nutrition/thumb/atlas-L05-385.webp",
+        "atlas-L05-386": "assets/nutrition/thumb/atlas-L05-386.webp",
+        "atlas-L05-387": "assets/nutrition/thumb/atlas-L05-387.webp",
+        "atlas-L05-388": "assets/nutrition/thumb/atlas-L05-388.webp",
+        "atlas-L05-389": "assets/nutrition/thumb/atlas-L05-389.webp",
+        "atlas-L05-390": "assets/nutrition/thumb/atlas-L05-390.webp",
+        "atlas-L05-391": "assets/nutrition/thumb/atlas-L05-391.webp",
+        "atlas-L05-392": "assets/nutrition/thumb/atlas-L05-392.webp",
+        "atlas-L05-393": "assets/nutrition/thumb/atlas-L05-393.webp",
+        "atlas-L05-394": "assets/nutrition/thumb/atlas-L05-394.webp",
+        "atlas-L05-395": "assets/nutrition/thumb/atlas-L05-395.webp",
+        "atlas-L05-396": "assets/nutrition/thumb/atlas-L05-396.webp",
+        "atlas-L05-397": "assets/nutrition/thumb/atlas-L05-397.webp",
+        "atlas-L05-398": "assets/nutrition/thumb/atlas-L05-398.webp",
+        "atlas-L05-399": "assets/nutrition/thumb/atlas-L05-399.webp",
+        "atlas-L05-400": "assets/nutrition/thumb/atlas-L05-400.webp",
+        "atlas-L05-401": "assets/nutrition/thumb/atlas-L05-401.webp",
+        "atlas-L05-402": "assets/nutrition/thumb/atlas-L05-402.webp",
+        "atlas-L05-403": "assets/nutrition/thumb/atlas-L05-403.webp",
+        "atlas-L05-404": "assets/nutrition/thumb/atlas-L05-404.webp",
+        "atlas-L05-405": "assets/nutrition/thumb/atlas-L05-405.webp",
+        "atlas-L05-406": "assets/nutrition/thumb/atlas-L05-406.webp",
+        "atlas-L05-407": "assets/nutrition/thumb/atlas-L05-407.webp",
+        "atlas-L05-408": "assets/nutrition/thumb/atlas-L05-408.webp",
+        "atlas-L05-409": "assets/nutrition/thumb/atlas-L05-409.webp",
+        "atlas-L05-410": "assets/nutrition/thumb/atlas-L05-410.webp",
+        "atlas-L05-411": "assets/nutrition/thumb/atlas-L05-411.webp",
+        "atlas-L05-412": "assets/nutrition/thumb/atlas-L05-412.webp",
+        "atlas-L05-413": "assets/nutrition/thumb/atlas-L05-413.webp",
+        "atlas-L05-414": "assets/nutrition/thumb/atlas-L05-414.webp",
+        "atlas-L05-415": "assets/nutrition/thumb/atlas-L05-415.webp",
+        "atlas-L05-416": "assets/nutrition/thumb/atlas-L05-416.webp",
+        "atlas-L05-417": "assets/nutrition/thumb/atlas-L05-417.webp",
+        "atlas-L05-418": "assets/nutrition/thumb/atlas-L05-418.webp",
+        "atlas-L05-419": "assets/nutrition/thumb/atlas-L05-419.webp",
+        "atlas-L05-420": "assets/nutrition/thumb/atlas-L05-420.webp",
+        "atlas-L05-421": "assets/nutrition/thumb/atlas-L05-421.webp",
+        "atlas-L05-422": "assets/nutrition/thumb/atlas-L05-422.webp",
+        "atlas-L05-423": "assets/nutrition/thumb/atlas-L05-423.webp",
+        "atlas-L05-424": "assets/nutrition/thumb/atlas-L05-424.webp",
+        "atlas-L05-425": "assets/nutrition/thumb/atlas-L05-425.webp",
+        "atlas-L05-426": "assets/nutrition/thumb/atlas-L05-426.webp",
+        "atlas-L05-427": "assets/nutrition/thumb/atlas-L05-427.webp",
+        "atlas-L05-428": "assets/nutrition/thumb/atlas-L05-428.webp",
+        "atlas-L05-429": "assets/nutrition/thumb/atlas-L05-429.webp",
+        "atlas-L05-430": "assets/nutrition/thumb/atlas-L05-430.webp",
+        "atlas-L05-431": "assets/nutrition/thumb/atlas-L05-431.webp",
+        "atlas-L05-432": "assets/nutrition/thumb/atlas-L05-432.webp",
+        "atlas-L05-433": "assets/nutrition/thumb/atlas-L05-433.webp",
+        "atlas-L05-434": "assets/nutrition/thumb/atlas-L05-434.webp",
+        "atlas-L05-435": "assets/nutrition/thumb/atlas-L05-435.webp",
+        "atlas-L05-436": "assets/nutrition/thumb/atlas-L05-436.webp",
+        "atlas-L05-437": "assets/nutrition/thumb/atlas-L05-437.webp",
+        "atlas-L05-438": "assets/nutrition/thumb/atlas-L05-438.webp",
+        "atlas-L05-439": "assets/nutrition/thumb/atlas-L05-439.webp",
+        "atlas-L05-440": "assets/nutrition/thumb/atlas-L05-440.webp",
+        "atlas-L05-441": "assets/nutrition/thumb/atlas-L05-441.webp",
+        "atlas-L05-442": "assets/nutrition/thumb/atlas-L05-442.webp",
+        "atlas-L05-443": "assets/nutrition/thumb/atlas-L05-443.webp",
+        "atlas-L05-444": "assets/nutrition/thumb/atlas-L05-444.webp",
+        "atlas-L05-445": "assets/nutrition/thumb/atlas-L05-445.webp",
+        "atlas-L05-446": "assets/nutrition/thumb/atlas-L05-446.webp",
+        "atlas-L05-447": "assets/nutrition/thumb/atlas-L05-447.webp",
+        "atlas-L05-448": "assets/nutrition/thumb/atlas-L05-448.webp",
+        "atlas-L05-449": "assets/nutrition/thumb/atlas-L05-449.webp",
+        "atlas-L05-450": "assets/nutrition/thumb/atlas-L05-450.webp",
+        "atlas-L05-451": "assets/nutrition/thumb/atlas-L05-451.webp",
+        "atlas-L05-452": "assets/nutrition/thumb/atlas-L05-452.webp",
+        "atlas-L05-453": "assets/nutrition/thumb/atlas-L05-453.webp",
+        "atlas-L05-454": "assets/nutrition/thumb/atlas-L05-454.webp",
+        "atlas-L05-455": "assets/nutrition/thumb/atlas-L05-455.webp",
+        "atlas-L05-456": "assets/nutrition/thumb/atlas-L05-456.webp",
+        "atlas-L05-457": "assets/nutrition/thumb/atlas-L05-457.webp",
+        "atlas-L05-458": "assets/nutrition/thumb/atlas-L05-458.webp",
+        "atlas-L05-459": "assets/nutrition/thumb/atlas-L05-459.webp",
+        "atlas-L05-460": "assets/nutrition/thumb/atlas-L05-460.webp",
+        "atlas-L05-461": "assets/nutrition/thumb/atlas-L05-461.webp",
+        "atlas-L05-462": "assets/nutrition/thumb/atlas-L05-462.webp",
+        "atlas-L05-463": "assets/nutrition/thumb/atlas-L05-463.webp",
+        "atlas-L05-464": "assets/nutrition/thumb/atlas-L05-464.webp",
+        "atlas-L05-465": "assets/nutrition/thumb/atlas-L05-465.webp",
+        "atlas-L05-466": "assets/nutrition/thumb/atlas-L05-466.webp",
+        "atlas-L05-467": "assets/nutrition/thumb/atlas-L05-467.webp",
+        "atlas-L05-468": "assets/nutrition/thumb/atlas-L05-468.webp",
+        "atlas-L05-469": "assets/nutrition/thumb/atlas-L05-469.webp",
+        "atlas-L05-470": "assets/nutrition/thumb/atlas-L05-470.webp",
+        "atlas-L05-471": "assets/nutrition/thumb/atlas-L05-471.webp",
+        "atlas-L05-472": "assets/nutrition/thumb/atlas-L05-472.webp",
+        "atlas-L05-473": "assets/nutrition/thumb/atlas-L05-473.webp",
+        "atlas-L05-474": "assets/nutrition/thumb/atlas-L05-474.webp",
+        "atlas-L05-475": "assets/nutrition/thumb/atlas-L05-475.webp",
+        "atlas-L05-476": "assets/nutrition/thumb/atlas-L05-476.webp",
+        "atlas-L05-477": "assets/nutrition/thumb/atlas-L05-477.webp",
+        "atlas-L05-478": "assets/nutrition/thumb/atlas-L05-478.webp",
+        "atlas-L05-479": "assets/nutrition/thumb/atlas-L05-479.webp",
+        "atlas-L05-480": "assets/nutrition/thumb/atlas-L05-480.webp",
+        "atlas-L05-481": "assets/nutrition/thumb/atlas-L05-481.webp",
+        "atlas-L05-482": "assets/nutrition/thumb/atlas-L05-482.webp",
+        "atlas-L05-483": "assets/nutrition/thumb/atlas-L05-483.webp",
+        "atlas-L05-484": "assets/nutrition/thumb/atlas-L05-484.webp",
+        "atlas-L05-485": "assets/nutrition/thumb/atlas-L05-485.webp",
+        "atlas-L05-486": "assets/nutrition/thumb/atlas-L05-486.webp",
+        "atlas-L05-487": "assets/nutrition/thumb/atlas-L05-487.webp",
+        "atlas-L05-488": "assets/nutrition/thumb/atlas-L05-488.webp",
+        "atlas-L05-489": "assets/nutrition/thumb/atlas-L05-489.webp",
+        "atlas-L05-490": "assets/nutrition/thumb/atlas-L05-490.webp",
+        "atlas-L05-491": "assets/nutrition/thumb/atlas-L05-491.webp",
+        "atlas-L05-492": "assets/nutrition/thumb/atlas-L05-492.webp",
+        "atlas-L05-493": "assets/nutrition/thumb/atlas-L05-493.webp",
+        "atlas-L05-494": "assets/nutrition/thumb/atlas-L05-494.webp",
+        "atlas-L05-495": "assets/nutrition/thumb/atlas-L05-495.webp",
+        "atlas-L05-496": "assets/nutrition/thumb/atlas-L05-496.webp",
+        "atlas-L05-497": "assets/nutrition/thumb/atlas-L05-497.webp",
+        "atlas-L05-498": "assets/nutrition/thumb/atlas-L05-498.webp",
+        "atlas-L05-499": "assets/nutrition/thumb/atlas-L05-499.webp",
+        "atlas-L05-500": "assets/nutrition/thumb/atlas-L05-500.webp"
       }
     },
     "initialCatalogPageSize": 24,

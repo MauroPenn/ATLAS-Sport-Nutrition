@@ -1,14 +1,14 @@
-ATLAS NUTRITION — V16 — 500 RECETTES (LOT 05)
-500 recettes · 350 photos optimisées · 150 fiches à illustrer
+ATLAS NUTRITION — V17 — 500 RECETTES (LOT 05 ILLUSTRÉ)
+500 recettes · 500 photos optimisées · catalogue entièrement illustré
 
 UTILISER
 - Décompresser l'archive dans un dossier et ouvrir index.html (hors ligne possible).
 - Pour GitHub Pages : déposer index.html, le JSON, LISEZ-MOI.txt et le dossier assets en conservant leurs chemins relatifs. Remplacer les anciens fichiers du même nom. Ouvrir le site par son lien habituel : pas besoin de télécharger le ZIP pour chaque consultation.
-- L'archive GitHub contient 350 photos de détail 960 × 720 et 350 miniatures 480 × 360, ainsi que le portrait du coach optimisé. Les vignettes se chargent avec le chargement natif différé du navigateur. Les photos de détail ne se chargent qu'à l'ouverture d'une fiche.
+- L'archive GitHub contient 500 photos de détail 960 × 720 et 500 miniatures 480 × 360, ainsi que le portrait du coach optimisé. Les vignettes se chargent avec le chargement natif différé du navigateur. Les photos de détail ne se chargent qu'à l'ouverture d'une fiche.
 - Les fiches sont ajoutées par groupes de 24 (défilement progressif ou bouton Afficher la suite). La recherche, les catégories et les favoris portent toujours sur les 500 recettes, pas uniquement les cartes déjà affichées.
 - Les fichiers peuvent bénéficier du cache HTTP normal du navigateur et de l'hébergeur. Aucun service worker n'est installé par le module Nutrition afin de ne pas entrer en conflit avec le futur service worker ATLAS Sport & Nutrition. Le premier accès nécessite une connexion si le site est hébergé ; un usage entièrement hors connexion reste possible avec le dossier décompressé ou le fichier HTML autonome.
 - Dans le HTML autonome, chaque photo n'est incluse qu'une fois à 960 × 720 (pour limiter le poids), sans requête réseau. Il faut néanmoins télécharger le fichier entier pour l'ouvrir.
-- Les originaux et les V10/V11 sont conservés sans changement dans leurs versions précédentes. Les 350 illustrations validées sont conservées sans modification ; les 150 fiches du lot 05 (351 à 500) sont à illustrer. Les recettes, leurs identifiants, les données nutritionnelles et la clé de stockage des favoris et listes sont conservés. Les favoris d'un fichier local ne sont pas forcément partagés entre deux chemins ou entre deux sites.
+- Les originaux et les V10/V11 sont conservés sans changement dans leurs versions précédentes. Les 350 illustrations validées sont conservées sans modification. 150 nouvelles illustrations originales du lot 05 sont ajoutées, à valider visuellement. Le catalogue est entièrement illustré. Les recettes, leurs identifiants, les données nutritionnelles et la clé de stockage des favoris et listes sont conservés. Les favoris d'un fichier local ne sont pas forcément partagés entre deux chemins ou entre deux sites.
 - Les recettes restent à tester en cuisine ; estimations nutritionnelles génériques non validées avec CIQUAL ; IG des plats non mesurés. Vérifier les allergènes.
 
 Lot 03 : 100 nouvelles formulations et estimations génériques, avec la même méthode que les lots précédents. Les 33 nouveaux ingrédients ont des valeurs indicatives non validées avec CIQUAL.
@@ -16,4 +16,4 @@ Lot 03 : 100 nouvelles formulations et estimations génériques, avec la même m
 Lot 04 : 100 nouvelles formulations et estimations génériques, avec la même méthode que les lots précédents. Les 25 nouveaux ingrédients ont des valeurs indicatives non validées avec CIQUAL.
 
 Lot 05 : 150 nouvelles formulations originales et estimations génériques, avec la même méthode que les lots précédents. 22 nouveaux ingrédients utilisés : valeurs indicatives non validées avec CIQUAL.
-MISE À JOUR DEPUIS V15 : extraire la petite archive de mise à jour dans le dossier nutrition du dépôt ATLAS. Accepter le remplacement de index.html et LISEZ-MOI.txt ; conserver entièrement le dossier assets. Le fichier ATLAS_Nutrition_500_recettes.json contient toutes les 500 recettes ; l’ancien JSON peut rester dans le dépôt. Ne jamais remplacer le fichier index.html situé à la racine du dépôt Sport.
+MISE À JOUR DEPUIS V16 : extraire la petite archive de mise à jour dans le dossier nutrition du dépôt ATLAS. Accepter le remplacement de index.html, ATLAS_Nutrition_500_recettes.json et LISEZ-MOI.txt ; conserver le dossier assets, qui reçoit 300 nouveaux fichiers WebP. Ne jamais remplacer le fichier index.html situé à la racine du dépôt Sport.
