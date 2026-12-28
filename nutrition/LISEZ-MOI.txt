@@ -1,17 +1,16 @@
-ATLAS SPORT & NUTRITION — V19
-725 recettes · 625 illustrations conservées · 100 nouvelles fiches à illustrer
+ATLAS SPORT & NUTRITION — V20
+725 recettes · 725 illustrations optimisées · 17 catégories
 Lot 07 : 60 recettes de pâtes et sauces, 25 pizzas, 15 focaccias.
-Trois filtres thématiques : Pâtes et sauces, Pizzas maison, Focaccias.
-Les filtres pâtes et pizzas incluent certaines anciennes fiches sans modifier leurs catégories d'origine.
-Les 625 anciennes fiches, leurs identifiants et leurs images sont strictement conservés.
-Les valeurs nutritionnelles restent des estimations génériques, à valider avec CIQUAL et les étiquettes ; IG des plats non mesuré. Les nouvelles recettes restent à tester en cuisine.
+100 nouvelles illustrations originales générées et intégrées aux fiches ; 625 anciennes illustrations conservées.
+Images WebP : détail 960 × 720, miniature 480 × 360.
+Les ingrédients, recettes, identifiants, favoris, estimations nutritionnelles et fonctionnalités de la V19 sont inchangés.
+Les valeurs nutritionnelles restent des estimations génériques, à valider avec CIQUAL et les étiquettes ; IG des plats non mesuré.
 
-MISE À JOUR DEPUIS V18 (GitHub Desktop)
+MISE À JOUR DEPUIS V19 (GitHub Desktop)
 1. Extraire cette archive dans le dossier nutrition de votre dépôt ATLAS-Sport-Nutrition.
-2. Accepter le remplacement de index.html et LISEZ-MOI.txt.
+2. Accepter le remplacement de index.html, ATLAS_Nutrition_725_recettes.json et LISEZ-MOI.txt.
 3. Conserver intégralement le dossier assets existant et ses images WebP.
-4. Dans GitHub Desktop, vérifier les 3 fichiers ajoutés/modifiés ; saisir :
-   ATLAS Nutrition V19 - 725 recettes
+4. Dans GitHub Desktop, vérifier les 203 fichiers ajoutés/modifiés ; saisir :
+   ATLAS Nutrition V20 - 725 recettes illustrees
 5. Commit to main, puis Push origin. Attendre le déploiement GitHub Pages et actualiser la page Nutrition.
 Cette archive est une mise à jour différentielle, pas une application complète autonome.
-Les 100 photos seront ajoutées dans un lot distinct, aux formats WebP optimisés habituels.
