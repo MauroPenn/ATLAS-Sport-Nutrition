@@ -103,6 +103,71 @@ button.review-badge:hover{border-color:var(--accent)}
  .review-comment{min-height:92px}
 }
 
+/* V22 — Chef ATLAS, recherche conversationnelle locale */
+.chef-entry{display:inline-flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:18px}
+.chef-entry .btn{min-height:44px}
+.chef-entry small{color:#d8d6d2;font-size:12px}
+#chefDialog{width:min(900px,calc(100% - 24px));height:min(820px,calc(100dvh - 26px));max-height:calc(100dvh - 26px);overflow:hidden}
+#chefDialog[open]{display:flex;flex-direction:column}
+.chef-chat-head{padding:14px 20px;gap:10px;flex-shrink:0}
+.chef-chat-identity{display:flex;gap:12px;align-items:center;min-width:0}
+.chef-avatar{width:53px;height:53px;object-fit:cover;object-position:70% 30%;border-radius:11px;border:1px solid #6b5340;flex:none}
+.chef-chat-head h2{font-size:21px;line-height:1.2}
+.chef-chat-mode{display:block;color:var(--muted);font-size:11px;margin-top:4px}
+.chef-chat-head-actions{display:flex;gap:7px;align-items:center;flex:none}
+.chef-chat-head-actions .btn{font-size:12px;padding:8px 10px}
+.chef-chat-body{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:22px;display:block}
+.chef-message{display:flex;align-items:flex-start;gap:9px;margin-bottom:18px}
+.chef-message.user{justify-content:flex-end}
+.chef-message .chef-bubble{max-width:95%;min-width:0;border:1px solid var(--border);border-radius:13px 13px 13px 4px;background:var(--panel2);padding:13px 15px}
+.chef-message.user .chef-bubble{max-width:83%;background:#3a281f;border-color:#80573f;border-radius:13px 13px 4px 13px}
+.chef-message .chef-bubble-text{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55;font-size:14px}
+.chef-bubble .chef-criteria{font-size:12px;color:var(--accent2);margin-top:8px;white-space:pre-wrap;overflow-wrap:anywhere}
+.chef-bubble .chef-note{font-size:12px;color:var(--muted);margin-top:8px;line-height:1.45}
+.chef-results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:12px 0}
+.chef-result{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:#191e20;border:1px solid #434c50;border-radius:11px;padding:7px;min-height:82px;min-width:0}
+.chef-result:hover{border-color:var(--accent)}
+.chef-result img{height:65px;width:86px;object-fit:cover;border-radius:7px;flex:none}
+.chef-result-text{min-width:0;display:grid;gap:4px}
+.chef-result-title{font-size:13px;line-height:1.3;overflow-wrap:anywhere;font-weight:700}
+.chef-result-detail{font-size:11px;color:var(--muted);line-height:1.35}
+.chef-all-results{min-height:41px;width:100%;font-size:13px;margin-top:3px}
+.chef-composer{border-top:1px solid var(--border);padding:13px 20px 16px;flex-shrink:0}
+.chef-suggestions{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.chef-suggestion{border:1px solid #4d5558;border-radius:10px;background:#272c30;color:#f1d0b4;font-size:12px;padding:7px 10px;min-height:37px;line-height:1.2;text-align:left}
+.chef-suggestion:hover{border-color:var(--accent)}
+.chef-form{display:flex;align-items:flex-end;gap:8px}
+.chef-input{flex:1;min-width:0;background:#131719;color:var(--text);border:1px solid #50595c;border-radius:11px;padding:11px 12px;min-height:47px;max-height:104px;resize:vertical;font-size:14px;line-height:1.4}
+.chef-input::placeholder{color:#a0a6a8}
+.chef-form .btn{min-height:47px;flex:none}
+.chef-local-note{font-size:11px;color:var(--muted);margin-top:8px}
+.chef-result-filter{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin:0 0 15px;padding:12px 14px;border:1px solid #775436;border-radius:11px;background:#32271f}
+.chef-result-filter strong{font-size:13px;color:var(--accent2)}
+.chef-result-filter p{font-size:12px;color:#ddd0c2;overflow-wrap:anywhere}
+.chef-result-filter-actions{display:flex;gap:7px;flex-wrap:wrap}
+.chef-result-filter .btn{font-size:12px;min-height:40px;padding:8px 12px}
+@media(max-width:680px){
+ .chef-entry{margin-top:13px;gap:6px}
+ .chef-entry small{font-size:11px}
+ .chef-entry .btn{font-size:12px;padding:9px 10px}
+ #chefDialog{height:calc(100dvh - 16px);max-height:calc(100dvh - 16px);width:calc(100% - 12px);border-radius:15px}
+ .chef-chat-head{padding:10px 12px}
+ .chef-avatar{width:43px;height:43px}
+ .chef-chat-identity{gap:8px}
+ .chef-chat-head h2{font-size:18px}
+ .chef-chat-head-actions .btn{font-size:11px;padding:7px;min-height:40px}
+ .chef-chat-head-actions .x{width:38px;min-height:40px}
+ .chef-chat-body{padding:12px}
+ .chef-message .chef-bubble{max-width:100%;padding:11px 12px}
+ .chef-message.user .chef-bubble{max-width:90%}
+ .chef-results{grid-template-columns:1fr}
+ .chef-composer{padding:10px 12px calc(11px + env(safe-area-inset-bottom))}
+ .chef-suggestions{max-height:86px;overflow:auto;flex-wrap:nowrap}
+ .chef-suggestion{flex:none;white-space:nowrap;min-height:39px}
+ .chef-form .btn{padding:10px 11px;font-size:13px}
+ .chef-input{font-size:14px;padding:9px}
+}
+
 </style>
 </head>
 <body>
@@ -111,7 +176,7 @@ button.review-badge:hover{border-color:var(--accent)}
  <div class="head-actions" id="recipeActions" hidden><button type="button" class="btn secondary favorite" id="favorite" aria-pressed="false" aria-label="Ajouter aux favoris"><span class="symbol" id="favIcon" aria-hidden="true">♡</span><span class="favorite-label" id="favText">Favoris</span></button><button type="button" class="btn secondary" id="viewShopping" aria-label="Voir ma liste de courses"><span class="symbol" aria-hidden="true">▤</span><span class="shopping-label">Mes courses</span><span id="shopCount">0</span></button></div>
 </header>
 <main class="wrap catalog" id="catalog">
-<section class="catalog-hero"><div class="catalog-hero-copy"><h1>Les recettes ATLAS</h1><p>725 recettes maison, dont 100 nouvelles recettes de pâtes, pizzas et focaccias.</p><div class="catalog-stats"><strong>725</strong><span>recettes</span><strong>18</strong><span>catégories</span><strong>725</strong><span>illustrées</span></div></div><div class="catalog-visual"><img id="catalogChef" alt="Chef ATLAS Sport et Nutrition"></div></section>
+<section class="catalog-hero"><div class="catalog-hero-copy"><h1>Les recettes ATLAS</h1><p>725 recettes maison, dont 100 nouvelles recettes de pâtes, pizzas et focaccias.</p><div class="catalog-stats"><strong>725</strong><span>recettes</span><strong>18</strong><span>catégories</span><strong>725</strong><span>illustrées</span></div><div class="chef-entry"><button type="button" class="btn primary" id="chefOpen">Parler au Chef ATLAS</button><small>Que puis-je cuisiner pour toi ?</small></div></div><div class="catalog-visual"><img id="catalogChef" alt="Chef ATLAS Sport et Nutrition"></div></section>
 <div class="catalog-tools"><label class="sr-only" for="recipeSearch">Rechercher une recette</label><input id="recipeSearch" type="search" placeholder="Rechercher une recette, un ingrédient…" autocomplete="off"><button type="button" class="btn secondary" id="favoriteFilter" aria-pressed="false">♡ Favoris</button></div>
  <div class="review-toolbar">
    <div class="review-filter-wrap"><label for="reviewFilter">Validation culinaire</label><select class="review-select" id="reviewFilter"><option value="all">Tous les statuts</option><option value="tested">Recettes testées</option><option value="untested">À tester</option><option value="improve">À améliorer</option><option value="approved">Approuvées</option></select></div>
@@ -119,6 +184,7 @@ button.review-badge:hover{border-color:var(--accent)}
  </div>
 
 <div class="categories" id="categoryFilters" role="group" aria-label="Catégories"></div>
+<div class="chef-result-filter" id="chefResultFilter" hidden><div><strong>Sélection du Chef ATLAS</strong><p id="chefSelectionLabel"></p></div><div class="chef-result-filter-actions"><button type="button" class="btn secondary" id="chefReturn">Revenir au chef</button><button type="button" class="btn" id="chefClearSelection">Effacer la sélection</button></div></div>
 <div class="catalog-summary"><h2 id="catalogHeading">Toutes les recettes</h2><span id="resultsCount" aria-live="polite"></span></div>
 <div class="recipe-cards" id="recipeCards"></div>
 <button type="button" class="btn catalog-more" id="catalogMore" hidden>Afficher la suite</button>
@@ -230,6 +296,24 @@ button.review-badge:hover{border-color:var(--accent)}
   <p class="review-backup-info" id="reviewBackupInfo" role="status" aria-live="polite"></p>
  </div>
  <div class="dialog-foot"><button type="button" class="btn primary" id="reviewBackupDone">Terminé</button></div>
+</dialog>
+
+<dialog id="chefDialog" aria-labelledby="chefChatTitle">
+ <div class="dialog-head chef-chat-head">
+  <div class="chef-chat-identity"><img class="chef-avatar" src="assets/ui/atlas-chef.webp" alt=""><div><h2 id="chefChatTitle">Chef ATLAS</h2><span class="chef-chat-mode">Assistant culinaire · Recherche locale</span></div></div>
+  <div class="chef-chat-head-actions"><button type="button" class="btn secondary" id="chefNewChat">Nouveau</button><button type="button" class="x" id="chefClose" aria-label="Fermer le Chef ATLAS">×</button></div>
+ </div>
+ <div class="chef-chat-body" id="chefMessages" role="log" aria-live="polite" aria-label="Conversation avec le chef"></div>
+ <div class="chef-composer">
+  <div class="chef-suggestions" id="chefSuggestions" aria-label="Exemples de questions">
+   <button type="button" class="chef-suggestion" id="chefSuggestPasta">Recettes avec des pâtes</button>
+   <button type="button" class="chef-suggestion" id="chefSuggestChickpeas">Recettes aux pois chiches</button>
+   <button type="button" class="chef-suggestion" id="chefSuggestQuick">Poulet en moins de 30 min</button>
+   <button type="button" class="chef-suggestion" id="chefSuggestReviews">Mes recettes approuvées</button>
+  </div>
+  <form class="chef-form" id="chefForm"><label for="chefQuestion" class="sr-only">Ta question au Chef ATLAS</label><textarea class="chef-input" id="chefQuestion" rows="1" maxlength="400" placeholder="Que puis-je cuisiner pour toi ?" required></textarea><button type="submit" class="btn primary" id="chefSend">Envoyer</button></form>
+  <p class="chef-local-note">Recherche par mots et critères dans le catalogue. Pas d'IA générative connectée.</p>
+ </div>
 </dialog>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -476,14 +560,14 @@ function appendCatalogPage(){
  $('catalogMore').textContent='Afficher la suite · '+(matchingRecipes.length-renderedCount)+' restantes';
 }
 function renderCatalog(){
- stopCatalogObserver();renderReviewFilter();
+ stopCatalogObserver();renderReviewFilter();renderChefSelection();
  const catRoot=$('categoryFilters');catRoot.replaceChildren();
  for(const cat of categories){
    const b=document.createElement('button');b.type='button';b.className='cat';b.setAttribute('aria-pressed',String(cat===currentCategory));b.textContent=(cat==='Toutes'?'Toutes':cat)+' · '+categoryCounts[cat];
    b.addEventListener('click',()=>{currentCategory=cat;renderCatalog()});catRoot.append(b);
  }
  const query=norm($('recipeSearch').value.trim()),terms=query.split(/\s+/).filter(Boolean);
- matchingRecipes=recipes.filter(r=>inCategory(r,currentCategory)&&matchReview(r.id,reviewFilter)&&(!favoritesOnly||getFor(r.id,'favorite',false))&&terms.every(t=>searchIndex.get(r.id).includes(t)));
+ matchingRecipes=recipes.filter(r=>inCategory(r,currentCategory)&&(chefSelection===null||chefSelection.has(r.id))&&matchReview(r.id,reviewFilter)&&(!favoritesOnly||getFor(r.id,'favorite',false))&&terms.every(t=>searchIndex.get(r.id).includes(t)));
  renderedCount=0;
  $('catalogHeading').textContent=currentCategory==='Toutes'?'Toutes les recettes':currentCategory;
  $('resultsCount').textContent=matchingRecipes.length+' recette'+(matchingRecipes.length===1?'':'s');$('favoriteFilter').setAttribute('aria-pressed',String(favoritesOnly));
@@ -519,6 +603,275 @@ function openRecipe(r){
 }
 function openCatalog(){cancelVoice();$('recipePhoto').removeAttribute('src');$('recipePage').hidden=true;$('recipeActions').hidden=true;$('catalog').hidden=false;renderCatalog();window.scrollTo(0,0);syncMobileCook()}
 $('recipeSearch').addEventListener('input',renderCatalog);$('favoriteFilter').addEventListener('click',()=>{favoritesOnly=!favoritesOnly;renderCatalog()});$('backCatalog').addEventListener('click',openCatalog);
+/* Chef ATLAS V22 : recherche déterministe. Aucun serveur, aucun appel réseau. */
+const chefNormalize=s=>String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/œ/g,'oe').replace(/æ/g,'ae').replace(/[^a-z0-9]+/g,' ').trim();
+const chefFixedWords=new Set(['sans','mais','plus','moins','pois','noix','tous','pas','fois','nous','vous','dans','des','les','aux']);
+const chefSingular=w=>!chefFixedWords.has(w)&&w.length>3&&/[sx]$/.test(w)?w.slice(0,-1):w;
+const chefTokens=s=>chefNormalize(s).split(/\s+/).filter(Boolean).map(chefSingular);
+const chefKey=s=>chefTokens(s).join(' ');
+const chefStop=new Set(('a au aux de d du des le la les l un une en et ou avec sans ni pour par sur sous dans au from nature frais fraiche cuit cuite cuits cuites sec seche egoutte prepare complet complete integral integrale moulu doux fin entier entiere ajoute sucre non environ g ml mg kg bol grand petit frais moulin bien choix necessaire option facultatif ou type version morceau tranche dose').split(' ').map(chefSingular));
+const chefFill=new Set(('je j tu toi moi me m mon ma mes tes nos on nous vous il elle y quel quels quelle quelles ce ces cet cette ca c que quoi qui qu est sont soit etre avoir ai as peux peut pourrais pourrais-tu peux-tu pourrais tu veux voudrais aimerais cherche recherch rechercher montre montre-moi propose propose-moi ressort ressors sort donne donne-moi affiche trouve trouver selectionne selectionner liste lister recette recettes plat plats repas idee idees manger cuisiner cuisine cuisinerais faire prepare preparer cuisiner base contenant contient contiennent contenant avec dans dedans comme a au aux de d du des le la les l un une en et ou sans ni pour par sur sous parmi celle celles ceux ceux-ci celui toutes tous tout seulement uniquement plutot donc alors mais aussi encore stp s il te plait merci bonjour salut chef atlas aujourd hui ce soir midi demain rapide rapides facilement facile faciles simple simples gourmand gourmande gourmandes gourmandes bon bonne bonnes bien meilleur meilleures possible disponibles bibliotheque catalogue filtre filtrer recherche desormais finalement juste et etant tres plus moins petit grand petite part portion personnes personne temps maximum minimum max min minutes heure heures g gramme grammes kcal calorie calories proteine proteines riche riches note notes etoile etoiles au moins au plus environ').split(' ').map(chefSingular));
+const chefIngredientIndex=new Map(),chefTitleIndex=new Map(),chefIngredientLabels=new Map();
+function chefAddIndex(map,k,id){if(!k)return;let ids=map.get(k);if(!ids){ids=new Set();map.set(k,ids)}ids.add(id)}
+for(const r of recipes){
+ chefTitleIndex.set(r.id,' '+chefKey(r.title)+' ');
+ for(const ingredient of r.ingredients){
+  const words=chefTokens(ingredient.name);
+  // Search exact ingredient words and phrases, never recipe description or substitution suggestions.
+  for(let a=0;a<words.length;a++){
+   if(chefStop.has(words[a])||/^\d+$/.test(words[a]))continue;
+   for(let b=a;b<Math.min(words.length,a+6);b++){
+    if(chefStop.has(words[b])||/^\d+$/.test(words[b]))continue;
+    const k=words.slice(a,b+1).join(' ');
+    chefAddIndex(chefIngredientIndex,k,r.id);
+    if(!chefIngredientLabels.has(k))chefIngredientLabels.set(k,ingredient.name);
+   }
+  }
+ }
+}
+const chefKnownById=new Map(recipes.map(r=>[r.id,r]));
+const chefIngredientBase=r=>r.ingredients.map(i=>chefNormalize(i.name));
+const chefPastaPattern=/\b(?:pates|nouilles?|cannellonis?|lasagnes?|gnocchis?|orzo)\b/;
+const chefPasta=r=>r.ingredients.some(i=>chefPastaPattern.test(chefNormalize(i.name))&&!/pate de curry|pate a tartiner/.test(chefNormalize(i.name)));
+function chefGroup(names,predicate){
+ const ids=new Set(recipes.filter(predicate).map(r=>r.id));
+ for(const name of names)chefIngredientIndex.set(chefKey(name),ids);
+}
+function chefNamedGroup(names,rx){
+ chefGroup(names,r=>chefIngredientBase(r).some(x=>rx.test(x)));
+}
+chefGroup(['pâtes','pasta'],chefPasta);
+chefGroup(['penne','fusilli','rigatoni','spaghetti','farfalle','macaronis','tagliatelles','linguine'],r=>false); // replace individual shape sets
+for(const shape of ['penne','fusilli','rigatoni','spaghetti','farfalle','macaronis','tagliatelles','linguine']){
+ const k=chefKey(shape);chefGroup([shape],r=>chefPasta(r)&&(chefTitleIndex.get(r.id).includes(' '+k+' ')||r.ingredients.some(i=>(' '+chefKey(i.name)+' '+chefKey(i.detail)+' ').includes(' '+k+' '))));
+}
+chefNamedGroup(['lentilles','lentille'],/\blentilles?\b/);
+chefNamedGroup(['pois chiches','pois chiche'],/\bpois chiches?\b/);
+chefNamedGroup(['poisson','poissons'],/\b(?:poisson|cabillaud|colin|merlu|lieu noir|lieu jaune|sole|dorade|bar|truite|saumon|thon|aiglefin|eglefin|tilapia|morue|sardine|maquereau|lotte|espadon|hareng)\b/);
+chefNamedGroup(['fruits de mer','fruit de mer'],/\b(?:crevette|crevettes|moule|moules|calamar|calamars|encornet|encornets|palourde|palourdes|saint jacques|crabe|poulpe|seiche|langoustine|homard|fruit de mer|fruits de mer)\b/);
+chefNamedGroup(['crustacés','crustacé'],/\b(?:crevette|crevettes|gambas|crabe|langoustine|homard|ecrevisse)\b/);
+chefNamedGroup(['mollusques','mollusque'],/\b(?:moule|moules|calamar|calamars|encornet|encornets|palourde|palourdes|saint jacques|poulpe|seiche|huitre|huitres)\b/);
+chefNamedGroup(['petits pois','petit pois'],/\bpetits? pois\b/);
+chefNamedGroup(['crevette','crevettes','gambas'],/\b(?:crevettes?|gambas)\b/);
+chefNamedGroup(['volaille','volailles'],/\b(?:poulet|dinde|canard|pintade|caille|volaille)\b/);
+chefNamedGroup(['viande','viandes'],/\b(?:poulet|dinde|canard|pintade|caille|volaille|boeuf|veau|porc|agneau|mouton|jambon|bacon|lard|saucisse|chorizo|viande)\b/);
+chefNamedGroup(['fromage','fromages'],/\b(?:fromage|parmesan|mozzarella|ricotta|cottage|emmental|feta|chevre|comte|gruyere|burrata|bleu|roquefort|camembert|reblochon|gorgonzola|mascarpone)\b/);
+chefNamedGroup(['oeufs','œuf','oeuf'],/\boeufs?\b/);
+chefNamedGroup(['légumes','legume'],/\b(?:carotte|carottes|courgette|courgettes|tomate|tomates|poivron|poivrons|brocoli|brocolis|chou|choux|epinard|epinards|poireau|poireaux|aubergine|aubergines|navet|navets|fenouil|bettrave|betterave|asperge|asperges|concombre|haricots verts|potimarron|butternut|courge|champignon|champignons)\b/);
+chefNamedGroup(['légumineuses','legumineuse'],/\b(?:lentilles?|pois chiches?|haricots? (?:blancs?|rouges?|noirs?)|feves?|lupin|pois casses?)\b/);
+chefNamedGroup(['yaourt','yogourt'],/\b(?:yaourt|yaourts|yogourt|yogourts)\b/);
+chefNamedGroup(['poulet'],/\bpoulet\b/);
+chefNamedGroup(['boeuf','bœuf'],/\bboeuf\b/);
+const chefCategoryAliases=new Map();
+const chefCategory=(cat,aliases)=>{for(const a of aliases)chefCategoryAliases.set(chefKey(a),{cat,label:cat})};
+chefCategory('Pizzas maison',['pizza','pizzas','pizzas maison']);
+chefCategory('Focaccias',['focaccia','focaccias']);
+chefCategory('Bruschettas',['bruschetta','bruschettas']);
+chefCategory('Pains maison',['pains maison','pain maison','pains']);
+chefCategory('Pâtes et sauces',['plats de pâtes','pâtes et sauces']);
+chefCategory('Pâtes à tartiner',['pâte à tartiner','pâtes à tartiner']);
+chefCategory('Petits-déjeuners',['petit déjeuner','petit dejeuner','petits déjeuners','petit dej','petit déj']);
+chefCategory('Plats traditionnels revisités',['plats traditionnels','plats traditionnels revisités','plats classiques']);
+chefCategory('Plats végétariens',['plat végétarien','plats végétariens','végétarien','végétarienne','végétariennes']);
+chefCategory('Volailles',['plats de volaille','recettes de volaille','volailles']);
+chefCategory('Poissons et fruits de mer',['poissons et fruits de mer','plats de poisson','recettes de poisson']);
+chefCategory('Soupes et veloutés',['soupe','soupes','velouté','veloutés','soupes et veloutés']);
+chefCategory('Salades composées',['salade','salades','salade composée','salades composées']);
+chefCategory('Quiches & tartes',['quiche','quiches','tarte salée','tartes salées','quiches et tartes']);
+chefCategory('Cakes salés & terrines',['cake salé','cakes salés','terrine','terrines','cakes salés et terrines']);
+chefCategory('Mijoteuse',['mijoteuse','plats mijotés','mijoté']);
+chefCategory('Desserts',['dessert','desserts','gâteau','gâteaux','cake sucré']);
+chefCategory('Collations',['collation','collations','goûter','goûters','snack','snacks']);
+const chefDisplayLabels={'pate':'pâtes alimentaires','pasta':'pâtes alimentaires','lentille':'lentilles','pois chiche':'pois chiches','oeuf':'œufs','legume':'légumes','legumineuse':'légumineuses','fruit de mer':'fruits de mer','petit pois':'petits pois','farine de pois chiche':'farine de pois chiches','boeuf':'bœuf','crevette':'crevettes','epinard':'épinards'};
+function chefTermAt(tokens,i,mode){
+ const max=Math.min(6,tokens.length-i);
+ for(let n=max;n>=1;n--){
+  const key=tokens.slice(i,i+n).join(' ');
+  // Never consume a Boolean connector inside an ingredient phrase except an exact category phrase.
+  const cat=chefCategoryAliases.get(key);
+  if(cat&&(mode==='category'||!chefIngredientIndex.has(key)||n>1)&&!['sans','ni'].some(a=>key.split(' ').includes(a)))return {n,term:{type:'category',key:cat.cat,label:cat.label}};
+  if(chefIngredientIndex.has(key)&&!key.split(' ').some(x=>['et','ou','sans','ni','avec'].includes(x)))return {n,term:{type:'ingredient',key,label:chefDisplayLabels[key]||key}};
+ }
+ return null;
+}
+function chefEmptyCriteria(){return {groups:[],exclude:[],titleTerms:[],maxMinutes:null,timeStrict:false,minProtein:null,proteinStrict:false,maxKcal:null,kcalStrict:false,review:'all',favorite:false,sort:null,igNote:false}}
+function chefCloneCriteria(c){return JSON.parse(JSON.stringify(c||chefEmptyCriteria()))}
+const chefComparable=r=>['par portion','par personne','par part'].includes(r.nutrition.basis||'par portion');
+const chefTime=r=>Number(r.totalMinutes||0)+Number(r.restMinutes||0);
+function chefCriterionMatch(r,t){return t.type==='category'?inCategory(r,t.key):t.type==='title'?chefTitleIndex.get(r.id).includes(' '+t.key+' '):(chefIngredientIndex.get(t.key)?.has(r.id)??false)}
+function chefResults(c){
+ let rows=recipes.filter(r=>
+  c.groups.every(g=>g.some(t=>chefCriterionMatch(r,t)))&&!c.exclude.some(t=>chefCriterionMatch(r,t))&&
+  c.titleTerms.every(t=>chefTitleIndex.get(r.id).includes(' '+t+' '))&&
+  (c.maxMinutes==null||(c.timeStrict?chefTime(r)<c.maxMinutes:chefTime(r)<=c.maxMinutes))&&
+  (c.minProtein==null||(chefComparable(r)&&Number.isFinite(r.nutrition.protein)&&(c.proteinStrict?r.nutrition.protein>c.minProtein:r.nutrition.protein>=c.minProtein)))&&
+  (c.maxKcal==null||(chefComparable(r)&&Number.isFinite(r.nutrition.kcal)&&(c.kcalStrict?r.nutrition.kcal<c.maxKcal:r.nutrition.kcal<=c.maxKcal)))&&
+  (c.review==='all'||matchReview(r.id,c.review))&&(!c.favorite||getFor(r.id,'favorite',false)));
+ if(c.sort==='protein')rows.sort((a,b)=>(chefComparable(b)?b.nutrition.protein??-1:-1)-(chefComparable(a)?a.nutrition.protein??-1:-1));
+ if(c.sort==='time')rows.sort((a,b)=>chefTime(a)-chefTime(b));
+ if(c.sort==='rating')rows.sort((a,b)=>getReview(b.id).rating-getReview(a.id).rating);
+ return rows;
+}
+function chefDescribe(c){
+ const items=c.groups.map(g=>g.map(t=>t.label).join(' ou '));
+ if(c.exclude.length)items.push('sans '+c.exclude.map(t=>t.label).join(', '));
+ if(c.titleTerms.length)items.push('titre : '+c.titleTerms.join(' '));
+ if(c.maxMinutes!=null)items.push((c.timeStrict?'moins de ':'jusqu’à ')+c.maxMinutes+' min (repos inclus)');
+ if(c.minProtein!=null)items.push((c.proteinStrict?'plus de ':'au moins ')+c.minProtein+' g de protéines');
+ if(c.maxKcal!=null)items.push((c.kcalStrict?'moins de ':'jusqu’à ')+c.maxKcal+' kcal');
+ if(c.review!=='all')items.push({tested:'testées',approved:'approuvées',improve:'à améliorer',untested:'à tester'}[c.review]);
+ if(c.favorite)items.push('mes favoris');
+ if(c.sort)items.push({time:'les plus rapides d’abord',protein:'les plus protéinées d’abord',rating:'les mieux notées d’abord'}[c.sort]);
+ return items.join(' · ')||'tout le catalogue';
+}
+function chefParse(question,previous=null){
+ const normalized=chefNormalize(question);
+ if(!normalized)return {kind:'help'};
+ if(/\b(remplac\w*|substitu\w*|modifi\w*|adapt\w*|cree\w*|invent\w*|gener\w*)\b|\b(nouvelle recette|creer une fiche|ajout\w* une recette)\b/.test(normalized))
+  return {kind:'future',text:'Pour le moment, je peux rechercher des recettes existantes. L’adaptation des ingrédients et la création de nouvelles fiches arriveront dans les prochaines versions. Dis-moi quel ingrédient tu veux retrouver ou éviter.'};
+ if(/\b(allerg\w*|intoler\w*|diabet\w*|maladie|traitement|grossesse|enceinte)\b|\bsans (?:gluten|lactose)\b/.test(normalized))
+  return {kind:'limit',text:'Je peux filtrer les ingrédients inscrits dans les fiches, mais je ne peux pas garantir l’absence d’allergène, ni établir un régime médical. Les traces, les produits préparés et les variantes doivent être vérifiés. Essaie une recherche par ingrédients précis.'};
+ if(/^(?:bonjour|salut|merci|coucou|hello|aide|que peux tu faire|comment ca marche)(?: chef| atlas| beaucoup)?$/.test(normalized))return {kind:'help'};
+ const follow=!!previous&&/^(?:et\b|mais\b|sans\b|avec\b|uniquement\b|plutot\b|parmi\b|les plus\b|moins de\b|au moins\b|en moins de\b|pas de\b|seulement\b)/.test(normalized);
+ let c=chefCloneCriteria(follow?previous:null),s=normalized.replace(/\b(?:je n aime pas|je ne veux pas de|je n en veux pas|pas de)\b/g,'sans'),matched=0;
+ const remove=(rx,fn)=>{s=s.replace(rx,(...args)=>{fn(...args);matched++;return ' '})};
+ remove(/\b(?:ig bas|indice glycemique bas|faible indice glycemique|faible ig)\b/g,()=>c.igNote=true);
+ remove(/\b(?:mes |les )?(?:favoris|favorites?)\b/g,()=>c.favorite=true);
+ remove(/\b(?:testees? et approuvees?|approuvees?|validees?)\b/g,()=>c.review='approved');
+ remove(/\b(?:a ameliorer)\b/g,()=>c.review='improve');
+ remove(/\b(?:a tester|non testees?)\b/g,()=>c.review='untested');
+ remove(/\b(?:testees?)\b/g,()=>c.review='tested');
+ remove(/\b(?:les )?(?:mieux|meilleures?) notees?\b/g,()=>{c.sort='rating';if(c.review==='all')c.review='tested'});
+ remove(/\b(?:les )?plus proteinees?\b/g,()=>c.sort='protein');
+ remove(/\b(?:les )?plus rapides?\b/g,()=>c.sort='time');
+ remove(/\b(?:au moins|minimum|plus de|a partir de|avec)?\s*(\d{1,3})(?:\s+g(?:rammes?)?)?\s*(?:de\s+)?proteines?\b/g,(all,n)=>{c.minProtein=Number(n);c.proteinStrict=all.includes('plus de')});
+ remove(/\b(?:riche[ s]* en proteines?|proteinees?|riches? en proteines?)\b/g,()=>{if(c.minProtein==null){c.minProtein=25;c.proteinStrict=false}});
+ remove(/\b(?:moins de|au plus|maximum|max|jusqu a|sous|en dessous de)\s+(\d{2,4})\s*(?:kcal|calories?)\b/g,(all,n)=>{c.maxKcal=Number(n);c.kcalStrict=/moins de|sous|dessous/.test(all)});
+ // Hours and minutes and plain numeric durations; total time includes rest.
+ remove(/\b(?:(?:en )?moins d une|en une|au plus une|maximum une|une) heure\b/g,(all)=>{c.maxMinutes=60;c.timeStrict=all.includes('moins')});
+ remove(/\b(?:(?:en )?moins de|au plus|maximum|max|jusqu a|en|de)?\s*(\d{1,2})\s*(?:h|heures?)(?:\s*(\d{1,2})\s*(?:min(?:utes?)?)?)?\b/g,(all,h,m)=>{c.maxMinutes=60*Number(h)+Number(m||0);c.timeStrict=all.includes('moins de')});
+ remove(/\b(?:(?:en )?moins de|au plus|maximum|max|jusqu a|en|de)?\s*(\d{1,3})\s*(?:min(?:utes?)?)\b/g,(all,n)=>{c.maxMinutes=Number(n);c.timeStrict=all.includes('moins de')});
+ remove(/\b(?:rapides?)\b/g,()=>{if(c.maxMinutes==null&&c.sort!=='time'){c.maxMinutes=30;c.timeStrict=false}});
+ const tokens=chefTokens(s),unknown=[],positive=[],negative=[];
+ let mode='category',neg=false,orNext=false,lastPositive=null;
+ for(let i=0;i<tokens.length;){
+  const t=tokens[i],next=tokens[i+1];
+  if(t==='sans'||t==='ni'||t==='sauf'||(t==='pas'&&next==='de')||(t==='eviter')){neg=true;mode='ingredient';orNext=false;i+=(t==='pas'?2:1);continue}
+  if(t==='avec'||t==='contenant'||t==='contient'||t==='contiennent'){neg=false;mode='ingredient';orNext=false;i++;continue}
+  if(t==='mais'){neg=false;mode='category';orNext=false;i++;continue}
+  if(t==='ou'){orNext=!neg;i++;continue}
+  if(t==='et'){orNext=false;i++;continue}
+  // Ignore function words before matching dynamic ingredient tokens.
+  const found=chefTermAt(tokens,i,mode);
+  if((chefFill.has(t)||/^\d+$/.test(t))&&(!found||found.n===1)){i++;continue}
+  if(found){
+   const term=found.term;matched++;
+   if(neg)negative.push(term);
+   else if(orNext&&lastPositive){lastPositive.push(term);orNext=false}
+   else{lastPositive=[term];positive.push(lastPositive);orNext=false}
+   i+=found.n;continue;
+  }
+  unknown.push(t);i++;
+ }
+ const same=(a,b)=>a.type===b.type&&a.key===b.key;
+ for(const g of positive){const uniq=g.filter((t,i)=>!g.slice(0,i).some(x=>same(x,t)));if(!c.groups.some(g0=>g0.length===uniq.length&&g0.every(t=>uniq.some(x=>same(x,t)))))c.groups.push(uniq)}
+ for(const t of negative)if(!c.exclude.some(x=>same(x,t)))c.exclude.push(t);
+ // The search does not silently drop unfamiliar food terms.
+ const unknownTerms=[...new Set(unknown.filter(t=>!chefFill.has(t)))];
+ if(unknownTerms.length){
+  const foundTitle=recipes.some(r=>unknownTerms.every(t=>chefTitleIndex.get(r.id).includes(' '+t+' ')));
+  if(foundTitle&&!neg){c.titleTerms=[...new Set([...c.titleTerms,...unknownTerms])];matched++}
+  else return {kind:'unknown',text:'Je n’ai pas identifié avec certitude : « '+unknownTerms.join(' ')+' ». Essaie un nom d’ingrédient, une catégorie ou un titre plus simple.'};
+ }
+ if(!matched&&!follow&&/^\s*(?:toutes?|tous|tout le catalogue)\b/.test(normalized))matched++;
+ if(!matched)return {kind:'help'};
+ const rows=chefResults(c);
+ const note=[];
+ if(c.minProtein!=null||c.maxKcal!=null||c.sort==='protein')note.push('Valeurs nutritionnelles estimées par portion/personne/part ; les fiches sans repère comparable ne sont pas retenues pour les seuils.');
+ if(c.exclude.length)note.push('Exclusion basée sur les ingrédients listés, pas une garantie d’absence d’allergène ou de traces.');
+ if(c.igNote)note.push('Les IG des plats ne sont pas mesurés ; aucun classement IG chiffré n’est appliqué.');
+ if(c.groups.some(g=>g.some(t=>t.type==='ingredient'&&['lentille','pois chiche','pate'].includes(t.key))))note.push('Les ingrédients dérivés (farines, pâtes de légumineuses) et alternatives listées sont inclus lorsqu’ils correspondent à la recherche.');
+ return {kind:'results',criteria:c,rows,description:chefDescribe(c),note:note.join(' ')};
+}
+
+/* V22 — chat et liens réels vers les fiches du catalogue */
+let chefPrevious=null,chefSelection=null,chefSelectionText='',chefMessageCount=0;
+function chefNode(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e}
+function chefResultButton(r){
+ const b=chefNode('button','chef-result');b.type='button';
+ const img=chefNode('img');img.src=thumbAssets[r.id]||photoAssets[r.id];img.alt='';img.loading='lazy';img.decoding='async';img.width=86;img.height=65;
+ const body=chefNode('span','chef-result-text');body.append(chefNode('span','chef-result-title',r.title));
+ const review=getReview(r.id),parts=[chefTime(r)+' min'+(r.restMinutes?' repos inclus':'')];
+ if(r.nutrition.protein!=null)parts.push('≈ '+fmt(r.nutrition.protein)+' g prot. '+(r.nutrition.basis||'par portion'));
+ if(review.status==='approved')parts.push('✓ Approuvée');if(review.rating)parts.push('★ '+review.rating+'/5');
+ body.append(chefNode('span','chef-result-detail',parts.join(' · ')));b.append(img,body);
+ b.addEventListener('click',()=>{$('chefDialog').close();openRecipe(r)});
+ return b;
+}
+function chefAppend(role,message,result=null){
+ const root=$('chefMessages'),row=chefNode('div','chef-message '+role),bubble=chefNode('div','chef-bubble');
+ bubble.append(chefNode('p','chef-bubble-text',message));
+ if(result&&result.kind==='results'){
+  if(result.description)bubble.append(chefNode('p','chef-criteria',result.description));
+  if(result.note)bubble.append(chefNode('p','chef-note',result.note));
+  if(result.rows.length){
+   const grid=chefNode('div','chef-results');
+   for(const r of result.rows.slice(0,6))grid.append(chefResultButton(r));
+   bubble.append(grid);
+   const button=chefNode('button','btn secondary chef-all-results','Afficher les '+result.rows.length+' recettes dans le catalogue');button.type='button';
+   if(result.rows.length===1)button.textContent='Afficher la recette dans le catalogue';
+   button.addEventListener('click',()=>chefShowResults(result));bubble.append(button);
+  }
+ }
+ row.append(bubble);root.append(row);chefMessageCount++;
+ while(root.children.length>32&&root.firstElementChild)root.firstElementChild.remove();
+ root.scrollTop=0;root.scrollTop=root.scrollHeight;
+}
+function chefWelcome(){
+ $('chefMessages').replaceChildren();chefMessageCount=0;chefPrevious=null;
+ chefAppend('assistant','Bonjour ! Que puis-je cuisiner pour toi ?\nIndique-moi un ou plusieurs ingrédients, un type de plat ou un temps de préparation. Tu peux aussi me demander tes favoris et tes recettes approuvées.\nExemple : « Des recettes avec des pois chiches, sans fromage ».');
+}
+function chefOpen(){
+ if(!chefMessageCount)chefWelcome();
+ $('chefDialog').showModal();$('chefMessages').scrollTop=$('chefMessages').scrollHeight;
+}
+function chefAsk(input){
+ const q=String(input??'').trim().slice(0,400);if(!q)return;
+ $('chefQuestion').value='';chefAppend('user',q);
+ const answer=chefParse(q,chefPrevious);
+ if(answer.kind==='results'){
+  chefPrevious=answer.criteria;
+  const n=answer.rows.length;
+  const message=answer.criteria.igNote&&answer.description==='tout le catalogue'?'Le catalogue ATLAS privilégie les adaptations destinées à limiter l’impact glycémique, mais je ne dispose pas d’un IG mesuré pour chaque plat. Je peux te présenter le catalogue sans filtre IG.':n===0?'Je ne trouve aucune fiche qui réunit ces critères. Tu peux élargir ta recherche ou me demander une autre sélection.':n===1?'J’ai trouvé une recette qui correspond à ta demande. La voici !':'J’ai trouvé '+n+' recettes dans la bibliothèque qui correspondent à tes critères. Voici '+(n>6?'les premières':'la sélection')+'.';
+  chefAppend('assistant',message,answer);
+ }else{
+  chefAppend('assistant',answer.text||'Je peux retrouver les recettes par ingrédient, type de plat, durée, protéines estimées ou avis. Dis-moi par exemple : « Pâtes et poulet, sans fromage », « Pizza en moins d’une heure » ou « Mes recettes approuvées ». Les créations et adaptations seront ajoutées ensuite.');
+ }
+}
+function chefShowResults(result){
+ // The result button is explicit: reset other filters so the entire selection is shown.
+ chefSelection=new Set(result.rows.map(r=>r.id));chefSelectionText=result.description;
+ currentCategory='Toutes';favoritesOnly=false;reviewFilter='all';$('recipeSearch').value='';
+ $('chefDialog').close();openCatalog();
+}
+function renderChefSelection(){
+ const active=chefSelection!==null;$('chefResultFilter').hidden=!active;
+ if(active)$('chefSelectionLabel').textContent=chefSelection.size+' recette'+(chefSelection.size===1?'':'s')+' · '+chefSelectionText;
+}
+$('chefOpen').addEventListener('click',chefOpen);
+$('chefReturn').addEventListener('click',chefOpen);
+$('chefClearSelection').addEventListener('click',()=>{chefSelection=null;chefSelectionText='';renderCatalog()});
+$('chefClose').addEventListener('click',()=>$('chefDialog').close());
+$('chefNewChat').addEventListener('click',()=>{chefWelcome();$('chefQuestion').value=''});
+$('chefForm').addEventListener('submit',e=>{e.preventDefault();chefAsk($('chefQuestion').value)});
+$('chefQuestion').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();chefAsk($('chefQuestion').value)}});
+for(const [id,q] of [
+ ['chefSuggestPasta','Montre-moi les recettes contenant des pâtes'],
+ ['chefSuggestChickpeas','Montre-moi les recettes avec des pois chiches'],
+ ['chefSuggestQuick','Des recettes avec du poulet en moins de 30 min'],
+ ['chefSuggestReviews','Mes recettes approuvées']
+])$(id).addEventListener('click',()=>chefAsk(q));
+
 $('catalogChef').src=document.querySelector('.chef-photo img').src;
 renderCatalog();
 </script>

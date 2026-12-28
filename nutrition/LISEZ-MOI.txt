@@ -1,17 +1,19 @@
-ATLAS SPORT & NUTRITION — V21
+ATLAS SPORT & NUTRITION — V22
 725 recettes illustrées · 18 catégories
-NOUVEAUTÉ : VALIDATION CULINAIRE PERSONNELLE
-- Dans une fiche, ouvrir Mon avis. Choisir À tester / Testée, à améliorer / Testée & approuvée.
-- Note facultative sur 5, remarques personnelles et date de dernière mise à jour.
-- Enregistrer : le statut et la note s'affichent sur la fiche et dans le catalogue.
-- Filtre Validation culinaire : tous les statuts, recettes testées, à tester, à améliorer, approuvées.
-- Sauvegarde des avis : export JSON et import depuis un autre appareil, fusion par dernière mise à jour.
-- Les avis sont locaux au navigateur/appareil (pas de synchronisation automatique). Exporter une copie avant d'effacer les données du navigateur.
-Aucune recette prévalidée : les statuts sont uniquement tes retours. Les favoris, listes de courses et identifiants sont conservés sans changement. Les valeurs nutritionnelles demeurent indicatives.
+CHEF ATLAS — ASSISTANT CULINAIRE LOCAL
+- Cliquer sur Parler au Chef ATLAS sur l'accueil Nutrition.
+- Demander des ingrédients, une catégorie, des exclusions, un temps total, des protéines estimées, des favoris ou des statuts d'avis.
+- Exemples : « Recettes contenant des pâtes », « Avec du poulet et des lentilles », « Pizzas sans fromage », « Poulet en moins de 30 min », « Mes recettes approuvées ».
+- Affiner : « et sans fromage », « en moins de 25 min ». Nouveau démarre une autre conversation.
+- Les cartes ouvrent directement les recettes existantes. Afficher les résultats dans le catalogue permet de parcourir la sélection complète.
+- Recherche locale déterministe, sans IA générative connectée et sans coût d'API ; les demandes inhabituelles peuvent ne pas être comprises. Aucun envoi de données.
+- Les exclusions sont fondées sur la liste des ingrédients, pas une garantie d'absence d'allergènes. Les IG ne sont pas mesurés. Valeurs nutritionnelles estimées.
+- Les créations et substitutions automatiques ne sont pas encore disponibles.
+Le catalogue, les photos, les favoris, les avis culinaires V21 et les courses restent inchangés.
 
-MISE À JOUR DEPUIS V20.1 (GitHub Desktop)
+MISE À JOUR DEPUIS V21 (GitHub Desktop)
 1. Extraire cette archive dans le dossier nutrition de votre dépôt ATLAS-Sport-Nutrition.
-2. Accepter le remplacement de index.html et LISEZ-MOI.txt ; ne rien supprimer du dossier assets ni du catalogue JSON.
-3. Dans GitHub Desktop, saisir : ATLAS Nutrition V21 - Validation culinaire
+2. Accepter le remplacement de index.html et LISEZ-MOI.txt. Conserver le dossier assets et le catalogue JSON.
+3. Dans GitHub Desktop, saisir : ATLAS Nutrition V22 - Chef ATLAS Recherche
 4. Commit to main, puis Push origin. Attendre le déploiement GitHub Pages et actualiser la page Nutrition.
 Cette archive est une mise à jour différentielle, pas une application complète autonome.
