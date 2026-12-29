@@ -1,30 +1,31 @@
-ATLAS SPORT & NUTRITION — V22.5.3
-725 recettes illustrées — sélection personnalisée des menus
+ATLAS SPORT & NUTRITION — V22.5.4
+725 recettes illustrées — catalogue de menus à sélection multiple
 
-MISE À JOUR DEPUIS V22.5.2
+MISE À JOUR DEPUIS V22.5.3
 1. Extraire cette archive dans le dossier nutrition de ton dépôt ATLAS-Sport-Nutrition.
    C:\Users\Admin\Documents\GitHub\ATLAS-Sport-Nutrition\nutrition
 2. Remplacer index.html et LISEZ-MOI.txt. Conserver assets et tous les catalogues JSON.
-3. Dans GitHub Desktop, saisir : ATLAS Nutrition V22.5.3 - Selection personnalisee des menus
+3. Dans GitHub Desktop, saisir : ATLAS Nutrition V22.5.4 - Catalogue de menus et selection multiple
 4. Commit to main, puis Push origin. Attendre le déploiement GitHub Pages et actualiser la page (Ctrl+F5).
-Les 725 recettes, photos, favoris, avis, courses et menus enregistrés sont conservés.
+Les 725 recettes, photos, favoris, avis, courses et menus enregistrés restent inchangés.
 
 NOUVEAUTÉS
-- Après la répartition des repas, chaque fiche propose Garder, Voir la recette, Changer et Je choisis.
-- Garder protège une recette contre un remplacement groupé. Remplacer les recettes non gardées ne change que les autres, sans modifier les repas, personnes, portions ou créneaux réservés.
-- Changer renouvelle uniquement la fiche concernée. L'assistant recherche une alternative correspondant aux envies et exclusions d'origine. S'il n'en trouve pas, il conserve la fiche et propose de choisir manuellement.
-- Je choisis permet de chercher directement dans le catalogue par ingrédient, titre et catégorie, avec photos et consultation des fiches. Le choix remplace la fiche et la marque gardée.
-- À la question des envies, Je choisis mes recettes permet de composer entièrement la sélection manuellement.
-- Les soupes et veloutés ne sont plus proposés automatiquement pour le déjeuner, sauf demande explicite ; ils restent disponibles manuellement et pour le dîner.
-- Valider ces recettes confirme toutes les fiches actuellement affichées. Le parcours des dîners et compléments se poursuit ensuite normalement.
+- Après avoir indiqué le moment, le nombre de repas, de personnes et de recettes différentes, le catalogue de sélection s'affiche automatiquement.
+- Sélectionner les recettes souhaitées directement sur les cartes avec photos. Un compteur indique le nombre choisi et le nombre attendu ; les cartes sélectionnées sont marquées en vert.
+- Chercher un ingrédient ou un titre, changer de catégorie, afficher les favoris, parcourir les recettes adaptées au repas ou tout le catalogue (725 recettes).
+- Consulter une fiche puis revenir à la sélection avec le bouton prévu. Les choix sont conservés à travers les recherches, filtres et pages.
+- Cliquer une nouvelle fois sur une recette sélectionnée ou sur sa pastille en bas pour la retirer.
+- Valider ma sélection lorsque le nombre de recettes demandé a été atteint. Répartir les repas automatiquement ou manuellement, comme avant.
+- Demander à l'assistant reste disponible en haut du catalogue. Le dialogue des envies distingue maintenant les ingrédients énumérés avec des virgules ou « et », notamment « pâtes, poulet et bœuf ».
+- Les remplacements individuels de la V22.5.3, les deux modes de planning et la liste de courses sont conservés.
 
 TEST CONSEILLÉ
-Préparer 6 déjeuners pour 2 personnes avec 3 recettes différentes.
-Après la répartition, garder les 2 fiches qui conviennent puis cliquer sur Remplacer 1 recette non gardée.
-Vérifier que les 2 premières fiches et les 4 portions par recette sont conservées.
-Essayer Je choisis sur la troisième, chercher « couscous », ouvrir la fiche et revenir au menu.
-Choisir une fiche puis valider. Vérifier la liste de courses.
-Sur un nouveau menu, essayer Je choisis mes recettes directement à la question des envies.
+Préparer 6 déjeuners pour 2 personnes avec 2 recettes différentes.
+Le catalogue s'affiche. Rechercher une recette de pâtes, la sélectionner, puis rechercher du poulet ou du bœuf et sélectionner la deuxième.
+Vérifier le compteur 2 / 2. Consulter une fiche puis revenir à la sélection.
+Cliquer Valider ma sélection, puis Répartition proposée : 3 déjeuners par recette, soit 6 portions de chacune.
+Valider les recettes puis générer les courses.
+Si tu préfères des suggestions, cliquer Demander à l'assistant et écrire « pâtes, poulet et bœuf ». Choisir Répartir les envies pour ne pas imposer les trois ingrédients dans chaque plat.
 
 Les tests automatisés valident les nouvelles interactions et les anciennes fonctions.
-Le rendu dans Chrome sur PC/téléphone et la dictée réelle restent à vérifier.
+Le rendu réel dans Chrome sur PC et tablette ainsi que la dictée vocale restent à vérifier.
