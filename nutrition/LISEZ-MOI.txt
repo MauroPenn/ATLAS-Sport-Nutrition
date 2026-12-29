@@ -1,30 +1,30 @@
-ATLAS SPORT & NUTRITION — V22.5.2
-725 recettes illustrées — Assistant conversationnel guidé
+ATLAS SPORT & NUTRITION — V22.5.3
+725 recettes illustrées — sélection personnalisée des menus
 
-MISE À JOUR DEPUIS V22.5.1
+MISE À JOUR DEPUIS V22.5.2
 1. Extraire cette archive dans le dossier nutrition de ton dépôt ATLAS-Sport-Nutrition.
    C:\Users\Admin\Documents\GitHub\ATLAS-Sport-Nutrition\nutrition
-2. Remplacer index.html et LISEZ-MOI.txt. Conserver le dossier assets et tous les catalogues JSON.
-3. Dans GitHub Desktop, saisir : ATLAS Nutrition V22.5.2 - Assistant conversationnel guide
-4. Commit to main, puis Push origin. Attendre le déploiement GitHub Pages et actualiser la page (Ctrl+F5 sur PC).
-Les recettes et illustrations d'origine sont inchangées. Les favoris, avis et listes de courses sont conservés par la mise à jour.
+2. Remplacer index.html et LISEZ-MOI.txt. Conserver assets et tous les catalogues JSON.
+3. Dans GitHub Desktop, saisir : ATLAS Nutrition V22.5.3 - Selection personnalisee des menus
+4. Commit to main, puis Push origin. Attendre le déploiement GitHub Pages et actualiser la page (Ctrl+F5).
+Les 725 recettes, photos, favoris, avis, courses et menus enregistrés sont conservés.
 
 NOUVEAUTÉS
-- L'assistant mène les questions, une par une : déjeuners, dîners ou les deux ; leur nombre ; nombre de personnes ; nombre de recettes différentes ; envies ; répartition des repas.
-- Le midi est traité avant le soir lorsque les deux sont sélectionnés. Les boutons permettent de répondre sans clavier ; la dictée reste disponible.
-- Les petits-déjeuners, collations, gâteaux et desserts sont des compléments facultatifs et indépendants.
-- La sélection se fait dans les 725 recettes existantes. On peut consulter les fiches, demander d'autres recettes, remplacer une proposition ou revoir les choix.
-- Validation par groupe de préparations ; quantités calculées selon les répétitions et le nombre de personnes ; modes flexible et calendrier conservés.
-- Toutes les préparations validées peuvent alimenter une liste de courses commune. Les éléments déjà disponibles peuvent être décochés.
+- Après la répartition des repas, chaque fiche propose Garder, Voir la recette, Changer et Je choisis.
+- Garder protège une recette contre un remplacement groupé. Remplacer les recettes non gardées ne change que les autres, sans modifier les repas, personnes, portions ou créneaux réservés.
+- Changer renouvelle uniquement la fiche concernée. L'assistant recherche une alternative correspondant aux envies et exclusions d'origine. S'il n'en trouve pas, il conserve la fiche et propose de choisir manuellement.
+- Je choisis permet de chercher directement dans le catalogue par ingrédient, titre et catégorie, avec photos et consultation des fiches. Le choix remplace la fiche et la marque gardée.
+- À la question des envies, Je choisis mes recettes permet de composer entièrement la sélection manuellement.
+- Les soupes et veloutés ne sont plus proposés automatiquement pour le déjeuner, sauf demande explicite ; ils restent disponibles manuellement et pour le dîner.
+- Valider ces recettes confirme toutes les fiches actuellement affichées. Le parcours des dîners et compléments se poursuit ensuite normalement.
 
-TEST CONSEILLÉ SUR PC
-Mes menus > Assistant. Si une ancienne planification de test est incorrecte, utiliser Repartir de zéro (réinitialise le menu, pas la liste de courses existante).
-Choisir Déjeuners, 6, 2 personnes, 3 recettes différentes.
-Indiquer : pâtes, poulet, légumes.
-Choisir « Répartir les envies », puis la répartition proposée.
-Vérifier : 6 déjeuners, 3 recettes pour 2 déjeuners chacune = 4 portions par recette.
-Valider, ajouter si souhaité un complément, puis consulter Mes menus et générer les courses.
-En mode « Les deux », vérifier que la discussion sur les dîners commence après validation des déjeuners.
+TEST CONSEILLÉ
+Préparer 6 déjeuners pour 2 personnes avec 3 recettes différentes.
+Après la répartition, garder les 2 fiches qui conviennent puis cliquer sur Remplacer 1 recette non gardée.
+Vérifier que les 2 premières fiches et les 4 portions par recette sont conservées.
+Essayer Je choisis sur la troisième, chercher « couscous », ouvrir la fiche et revenir au menu.
+Choisir une fiche puis valider. Vérifier la liste de courses.
+Sur un nouveau menu, essayer Je choisis mes recettes directement à la question des envies.
 
-L'assistant fonctionne avec des règles locales et ne constitue pas une IA générative générale.
-Les tests automatisés valident la logique et les données. La dictée réelle et le rendu sur tes appareils restent à vérifier.
+Les tests automatisés valident les nouvelles interactions et les anciennes fonctions.
+Le rendu dans Chrome sur PC/téléphone et la dictée réelle restent à vérifier.
