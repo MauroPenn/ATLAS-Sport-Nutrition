@@ -443,6 +443,42 @@ button.review-badge:hover{border-color:var(--accent)}
  .guide-catalog-card-body{padding:7px}.guide-catalog-card-body strong{font-size:12px}.guide-catalog-card-actions .btn{min-height:44px;font-size:11px}
  .guide-catalog-footer{padding:10px}.guide-catalog-counter{font-size:12px}.guide-catalog-footer .btn{padding:9px 10px;font-size:12px}.guide-catalog-selected{max-height:64px}
 }
+/* V22.5.5 — moins de questions, une liste de courses lisible */
+.guide-meal-choices{display:grid;gap:8px;margin-bottom:12px}
+.guide-meal-choice{display:flex;align-items:center;gap:12px;background:#22282c;border:1px solid #495154;border-radius:10px;padding:12px 14px;cursor:pointer;font-weight:650}
+.guide-meal-choice input{width:24px;height:24px;flex:none;accent-color:var(--accent)}
+#shoppingDialog{width:min(760px,calc(100% - 24px));height:min(820px,calc(100dvh - 24px));max-height:calc(100dvh - 24px);overflow:hidden}
+#shoppingDialog[open]{display:flex;flex-direction:column}
+#shoppingDialog .dialog-head,#shoppingDialog .dialog-foot{flex-shrink:0}
+#shoppingDialog .shop-dialog-body{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain}
+#shoppingDialog #shoppingList{max-height:none;height:auto;overflow:visible;margin:12px 0;padding:0;list-style:none}
+#shoppingDialog #shoppingList .shop-row{display:block;width:100%;margin:0;padding:0;border-bottom:1px solid var(--border);min-width:0}
+.shop-row-main{display:grid;grid-template-columns:minmax(0,1fr) minmax(74px,auto);align-items:center;gap:10px;padding:9px 3px;min-width:0}
+#shoppingDialog .shop-check{display:flex;align-items:center;gap:10px;min-width:0;cursor:pointer}
+#shoppingDialog .shop-item-text{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;min-width:0}
+#shoppingDialog .shop-item-text strong{font-size:14px;overflow-wrap:anywhere}
+.shop-item-status{font-size:11px;color:var(--muted);line-height:1.3}
+#shoppingDialog .shop-row.done .shop-item-text{opacity:1;text-decoration:none}
+#shoppingDialog .shop-row.done .shop-item-text strong{text-decoration:line-through;color:var(--muted)}
+.shop-quantity{display:flex;justify-content:center;align-items:center;text-align:center;min-height:42px;max-width:180px;padding:8px 11px;background:#242a2d;border:1px solid #4e5559;border-radius:9px;color:var(--accent2);font-weight:700;font-size:13px;overflow-wrap:anywhere}
+.shop-quantity::after{content:' ›';color:var(--muted);font-size:16px;margin-left:6px;flex:none}
+.shop-row.done .shop-quantity{color:var(--muted)}
+.shop-row-detail{padding:10px;margin:0 0 8px;background:#202529;border:1px solid var(--border);border-radius:8px}
+#shoppingDialog .shop-stock-form{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:8px;width:100%;padding:0}
+#shoppingDialog .shop-stock-form label{min-width:0;display:grid;gap:5px}
+#shoppingDialog .shop-stock-form input{min-width:0;width:100%;height:43px}
+#shoppingDialog .shop-stock-form .btn{min-width:90px;min-height:43px;font-size:12px;padding:8px 12px;white-space:nowrap}
+.shop-remove-link{background:none;border:0;color:var(--muted);padding:10px 0 0;font-size:12px;text-align:left;text-decoration:underline}
+.shop-add-detail,.shop-share{border:1px solid var(--border);border-radius:10px;padding:10px 12px;margin:12px 0;background:var(--panel2)}
+.shop-add-detail summary,.shop-share summary,.shop-other-actions summary{font-weight:650;cursor:pointer;font-size:13px}
+.shop-add-detail .shop-manual{padding:10px 0 0;border:none;background:none;margin:0}
+.shop-share-grid{margin-top:12px}
+#shoppingDialog .shop-footer{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#shoppingDialog .shop-footer>.btn{min-height:44px;flex:1;padding:9px 12px}
+.shop-other-actions{flex:1 1 100%;text-align:right;color:var(--muted)}
+.shop-other-actions>div{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px;justify-content:flex-end}
+.shop-other-actions .btn{font-size:12px;padding:9px 10px}
+@media(max-width:480px){#shoppingDialog{width:calc(100% - 10px);height:calc(100dvh - 10px);max-height:calc(100dvh - 10px)}.shop-row-main{grid-template-columns:minmax(0,1fr) minmax(64px,auto);gap:6px}.shop-quantity{max-width:112px;font-size:12px;padding:7px}.shop-stock-form .btn{min-width:0!important}}
 
 </style>
 </head>
@@ -544,12 +580,12 @@ button.review-badge:hover{border-color:var(--accent)}
  <div class="dialog-head"><div><h2 id="shoppingTitle">Ma liste de courses</h2><p id="shoppingSummary" class="shop-summary"></p></div><button type="button" class="x" id="closeShopping" aria-label="Fermer la liste de courses">×</button></div>
  <div class="dialog-body shop-dialog-body">
  <p class="dialog-note" id="shoppingInfo">Liste générale conservée sur cet appareil.</p>
- <details id="shoppingSourceBox" class="shop-sources" hidden><summary>Recettes ajoutées · gérer les contributions</summary><ul id="shoppingSources"></ul></details>
+ <details id="shoppingSourceBox" class="shop-sources" hidden><summary>Recettes de ma liste</summary><ul id="shoppingSources"></ul></details>
  <ul class="shopping-list" id="shoppingList"></ul>
- <form id="shoppingManualForm" class="shop-manual"><h3>Ajouter un produit</h3><div class="shop-manual-fields"><label class="sr-only" for="shopManualName">Produit</label><input id="shopManualName" placeholder="Nom du produit" required maxlength="200"><label class="sr-only" for="shopManualQty">Quantité</label><input id="shopManualQty" type="number" step="any" min="0.01" placeholder="Qté"><label class="sr-only" for="shopManualUnit">Unité</label><select id="shopManualUnit"><option value="pièce">pièce(s)</option><option value="g">g</option><option value="kg">kg</option><option value="ml">ml</option><option value="l">l</option><option value="boîte">boîte</option><option value="sachet">sachet</option><option value="pot">pot</option><option value="c. à soupe">c. à soupe</option><option value="c. à café">c. à café</option></select><button class="btn secondary" type="submit">Ajouter</button></div><small>Quantité facultative : le produit sera noté « Au besoin ».</small></form>
- <div class="shop-share"><h3>Partager les articles restant à acheter</h3><div class="shop-share-grid"><button type="button" class="btn primary" id="whatsAppShopping">WhatsApp</button><button type="button" class="btn secondary" id="mailShopping">E-mail</button><button type="button" class="btn secondary" id="shareShopping">Partager via l’appareil</button><button type="button" class="btn secondary" id="copyShopping">Copier</button><button type="button" class="btn secondary" id="downloadShopping">Télécharger (.txt)</button><button type="button" class="btn secondary" id="printShopping">Imprimer / PDF</button></div><p class="shop-share-help">Sur WhatsApp, choisis ton nom ou un contact puis confirme l’envoi. Le partage système (SMS, etc.) dépend de l’appareil.</p></div>
+ <details class="shop-add-detail"><summary>+ Ajouter un produit</summary><form id="shoppingManualForm" class="shop-manual"><div class="shop-manual-fields"><label class="sr-only" for="shopManualName">Produit</label><input id="shopManualName" placeholder="Nom du produit" required maxlength="200"><label class="sr-only" for="shopManualQty">Quantité</label><input id="shopManualQty" type="number" step="any" min="0.01" placeholder="Qté"><label class="sr-only" for="shopManualUnit">Unité</label><select id="shopManualUnit"><option value="pièce">pièce(s)</option><option value="g">g</option><option value="kg">kg</option><option value="ml">ml</option><option value="l">l</option><option value="boîte">boîte</option><option value="sachet">sachet</option><option value="pot">pot</option><option value="c. à soupe">c. à soupe</option><option value="c. à café">c. à café</option></select><button class="btn secondary" type="submit">Ajouter</button></div><small>Quantité facultative : le produit sera noté « Au besoin ».</small></form></details>
+ <details class="shop-share" id="shopShareDetails" hidden><summary>Choisir un mode de partage</summary><div class="shop-share-grid"><button type="button" class="btn primary" id="whatsAppShopping">WhatsApp</button><button type="button" class="btn secondary" id="mailShopping">E-mail</button><button type="button" class="btn secondary" id="shareShopping">Partager via l’appareil</button><button type="button" class="btn secondary" id="copyShopping">Copier</button><button type="button" class="btn secondary" id="downloadShopping">Télécharger (.txt)</button><button type="button" class="btn secondary" id="printShopping">Imprimer / PDF</button></div><p class="shop-share-help">Choisis ton contact dans WhatsApp et confirme l’envoi. Le partage système dépend de l’appareil.</p></details>
  </div>
- <div class="dialog-foot shop-footer"><button type="button" class="btn" id="clearShopping">Vider la liste</button><button type="button" class="btn secondary" id="shopContinueRecipes">Autres recettes</button><button type="button" class="btn secondary" id="shopReturnPlan">Mes menus</button><button type="button" class="btn primary" id="closeShopping2"><span id="shopReturnButton">Terminé</span></button></div>
+ <div class="dialog-foot shop-footer"><button type="button" class="btn secondary" id="shopReturnPlan">Mes menus</button><button type="button" class="btn primary" id="shopShareMain">Partager ma liste</button><details class="shop-other-actions"><summary>Autres options</summary><div><button type="button" class="btn secondary" id="shopContinueRecipes">Autres recettes</button><button type="button" class="btn secondary" id="clearShopping">Vider la liste</button><button type="button" class="btn secondary" id="closeShopping2"><span id="shopReturnButton">Terminé</span></button></div></details></div>
 </dialog>
 
 <dialog id="reviewDialog" aria-labelledby="reviewTitle">
@@ -935,9 +971,9 @@ function renderShopping(){
  list.replaceChildren();sources.replaceChildren();
  $('catalogShopCount').textContent=pending;
  $('shoppingSummary').textContent=atlasShopping.sources.length+' recette'+(atlasShopping.sources.length===1?'':'s')+' · '+pending+' article'+(pending===1?'':'s')+' restant'+(pending===1?'':'s')+' sur '+rows.length;
- $('shoppingInfo').textContent=atlasShoppingPersistent?'Liste générale conservée sur cet appareil. Le partage transmet les articles restant à acheter.':'Sauvegarde locale indisponible : partage ou télécharge la liste avant de fermer.';
+ $('shoppingInfo').textContent=atlasShoppingPersistent?'Coche ce que tu as déjà. Touche une quantité pour indiquer ton stock.':'Sauvegarde locale indisponible : partage ou télécharge la liste avant de fermer.';
  for(const id of ['copyShopping','downloadShopping','whatsAppShopping','mailShopping','shareShopping','printShopping'])$(id).disabled=!pending;
- $('clearShopping').disabled=!rows.length;
+ $('clearShopping').disabled=!rows.length;$('shopShareMain').disabled=!pending;
  $('shoppingSourceBox').hidden=!atlasShopping.sources.length;
  for(const s of atlasShopping.sources){
   const li=atlasShopEl('li','shop-source');const b=atlasShopEl('button','shop-delete','×');b.type='button';b.setAttribute('aria-label','Retirer la recette '+s.title);
@@ -949,17 +985,21 @@ function renderShopping(){
  for(const row of rows){
   if(row.aisle!==last){last=row.aisle;list.append(atlasShopEl('li','shop-aisle',last))}
   const li=atlasShopEl('li','shop-row'+(row.done?' done':''));
-  const label=atlasShopEl('label','shop-check'),input=atlasShopEl('input');input.type='checkbox';input.checked=row.done;
+  const line=atlasShopEl('div','shop-row-main'),label=atlasShopEl('label','shop-check'),input=atlasShopEl('input');input.type='checkbox';input.checked=row.done;input.setAttribute('aria-label','Marquer '+row.name+' comme disponible ou acheté');
   input.addEventListener('change',()=>{if(input.checked)atlasShopping.checked[row.groupKey]=atlasShopSignature(row);else {delete atlasShopping.checked[row.groupKey];if(row.stockDone)delete atlasShopping.deductions[row.groupKey]}atlasShopCommit()});
-  const text=atlasShopEl('span','shop-item-text');text.append(atlasShopEl('strong','',row.name),atlasShopEl('small','',atlasShopQty(row)+(row.have?' à acheter · '+atlasShopNumber(row.have)+' '+row.unit+' en stock':'')));
-  label.append(input,text);const b=atlasShopEl('button','shop-delete','×');b.type='button';b.setAttribute('aria-label','Retirer '+row.name);b.addEventListener('click',()=>atlasShopRemoveRow(row));li.append(label);
+  const text=atlasShopEl('span','shop-item-text');text.append(atlasShopEl('strong','',row.name));
+  if(row.done)text.append(atlasShopEl('span','shop-item-status',row.stockDone?'Stock suffisant':'Déjà disponible / acheté'));
+  else if(row.have)text.append(atlasShopEl('span','shop-item-status',atlasShopNumber(row.have)+' '+row.unit+' en stock'));
+  label.append(input,text);
+  const qty=atlasShopEl('button','shop-quantity',atlasShopQty(row));qty.type='button';qty.setAttribute('aria-expanded','false');qty.setAttribute('aria-label','Stock et options pour '+row.name);
+  const detail=atlasShopEl('div','shop-row-detail');detail.hidden=true;
+  qty.addEventListener('click',()=>{detail.hidden=!detail.hidden;qty.setAttribute('aria-expanded',String(!detail.hidden))});
+  line.append(label,qty);li.append(line);
   if(row.qty!=null){
-   const stock=atlasShopEl('button','btn secondary shop-stock-button','Stock');stock.type='button';stock.setAttribute('aria-label','Indiquer le stock de '+row.name);stock.addEventListener('click',()=>{
-    stock.disabled=true;const form=atlasShopEl('div','shop-stock-form'),label=atlasShopEl('label','','Quantité disponible ('+row.unit+')'),field=atlasShopEl('input');field.type='number';field.min='0';field.step='any';field.value=String(row.have||0);label.append(field);
-    const apply=atlasShopEl('button','btn secondary','Appliquer');apply.type='button';apply.addEventListener('click',()=>{const v=Number(field.value);if(!Number.isFinite(v)||v<0)return;if(v>0)atlasShopping.deductions[row.groupKey]=v;else delete atlasShopping.deductions[row.groupKey];delete atlasShopping.checked[row.groupKey];atlasShopCommit()});form.append(label,apply);li.append(form);
-   });li.append(stock);
+    const form=atlasShopEl('div','shop-stock-form'),label=atlasShopEl('label','','Quantité déjà disponible ('+row.unit+')'),field=atlasShopEl('input');field.type='number';field.min='0';field.step='any';field.inputMode='decimal';field.value=String(row.have||0);label.append(field);
+    const apply=atlasShopEl('button','btn primary','Appliquer');apply.type='button';apply.addEventListener('click',()=>{const v=Number(field.value);if(!Number.isFinite(v)||v<0)return;if(v>0)atlasShopping.deductions[row.groupKey]=v;else delete atlasShopping.deductions[row.groupKey];delete atlasShopping.checked[row.groupKey];atlasShopCommit()});form.append(label,apply);detail.append(form)
   }
-  li.append(b);list.append(li);
+  const remove=atlasShopEl('button','shop-remove-link','Retirer ce produit');remove.type='button';remove.setAttribute('aria-label','Retirer '+row.name);remove.addEventListener('click',()=>atlasShopRemoveRow(row));detail.append(remove);li.append(detail);list.append(li);
  }
 }
 function atlasShopAddRecipe(){
@@ -1019,6 +1059,7 @@ $('shoppingManualForm').addEventListener('submit',e=>{
  const entry=atlasShopEntry(name,qty,$('shopManualUnit').value,null,'Au besoin');if(!entry)return;
  atlasShopping.manual.push(entry);$('shopManualName').value='';$('shopManualQty').value='';atlasShopCommit();
 });
+$('shopShareMain').addEventListener('click',()=>{$('shopShareDetails').hidden=false;$('shopShareDetails').open=true;$('shopShareDetails').scrollIntoView({block:'end'})});
 $('copyShopping').addEventListener('click',atlasShopCopy);
 $('downloadShopping').addEventListener('click',()=>{const url=URL.createObjectURL(new Blob([shoppingText()],{type:'text/plain;charset=utf-8'}));let a=document.createElement('a');a.href=url;a.download='ATLAS_liste_courses.txt';$('shoppingDialog').append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000)});
 $('whatsAppShopping').addEventListener('click',()=>atlasShopSend('whatsapp'));
@@ -1978,8 +2019,8 @@ function guideTypeReply(n){
  if(/\b(?:desserts?|gateaux?|gateau|patisseries?)\b/.test(n))k.push('dessert');
  return guideTypes.filter(t=>k.includes(t))
 }
-function guideNew(){return {version:2,stage:'start',queue:[],current:null,lastPeople:null,completed:[],started:false}}
-function guideState(){if(mealPlan.guide?.version!==2||!Array.isArray(mealPlan.guide.queue))mealPlan.guide=guideNew();return mealPlan.guide}
+function guideNew(){return {version:3,stage:'start',queue:[],current:null,lastPeople:null,completed:[],started:false}}
+function guideState(){if(mealPlan.guide?.version!==3||!Array.isArray(mealPlan.guide.queue))mealPlan.guide=guideNew();return mealPlan.guide}
 function guideCurrent(){return guideState().current}
 function guideBlock(){const b=guideCurrent();return b?mealPlan.groups.filter(g=>g.guideBlock===b.id):[]}
 function guideCount(t){return mealPlan.groups.filter(g=>g.type===t).reduce((a,b)=>a+b.repeat,0)}
@@ -1998,44 +2039,15 @@ function guideSyncScope(){
 function guideQuick(options=[]){
  guideState().quick=options;try{localStorage.setItem(planKey,JSON.stringify(mealPlan))}catch{}const root=$('planQuickReplies');root.replaceChildren();
  for(const opt of options){const [label,reply]=Array.isArray(opt)?opt:[opt,opt];const b=planButton(label,()=>chefAsk(reply),'chef-suggestion');root.append(b)}
- const stage=guideState().stage;$('planChatBack').hidden=!['count','people','variety','prefs','combine','allocation','custom','review','replace','few','replaceExisting','picker'].includes(stage);
+ const stage=guideState().stage;$('planChatBack').hidden=!['recipeRepeat','recipePeople','suggestCount','prefs','combine','few','replaceExisting','picker'].includes(stage);
  $('planChatPropose').hidden=stage!=='start'&&stage!=='done';
  $('chefQuestion').placeholder=stage==='prefs'?'Une envie ou une liste de plats…':stage==='start'?'Réponds au choix des repas…':stage==='done'?'Que souhaites-tu faire ensuite ?':'Réponds à la question…';
 }
-function guideRestoreControls(){const d=guideState();if(d.stage==='prefs'&&!d.current?.prefMode){guideStartPicker('initial');return}if(['review','picker','prefs'].includes(d.stage))guidePrompt();else if(Array.isArray(d.quick)&&d.quick.length)guideQuick(d.quick);else guidePrompt()}
+function guideRestoreControls(){const d=guideState();guidePrompt()}
 function guideSay(msg,opts=[]){chefAppend('assistant',msg);guideQuick(opts)}
 function guideCommit(){planSave();planRender()}
 function guideNumbers(max,preferred=[]){return [...new Set([1,...preferred.filter(x=>x>=1&&x<=max),max])].sort((a,b)=>a-b).map(n=>String(n))}
 function guideStage(stage){guideState().stage=stage;guideCommit();guidePrompt()}
-function guidePrompt(){
- guideHidePanel();guideHideCatalog();
- const d=guideState(),b=d.current,t=b?.type,label=guideLabel(t),plural=guidePlural(t);
- if(d.stage==='start'){guideSay('Quels repas veux-tu organiser cette semaine ? Commençons par le midi et le soir. Les compléments restent facultatifs.',['Déjeuners','Dîners','Les deux','Compléments seuls']);return}
- if(d.stage==='extra'){const available=['matin','collation','dessert'].filter(t=>!mealPlan.groups.some(g=>g.type===t&&g.approved));guideSay((guideTotals()?'Tes préparations gardées : '+guideTotals()+'.\n\n':'')+'Souhaites-tu ajouter des préparations complémentaires ? Elles sont indépendantes des repas du midi et du soir.',[...available.map(t=>[({matin:'Petits-déjeuners',collation:'Collations',dessert:'Gâteaux et desserts'})[t],guidePlural(t)]),'Non, terminer']);return}
- if(d.stage==='done'){guideSay((guideTotals()?'Tout est prêt : '+guideTotals()+'.\n\n':'Aucune préparation gardée pour le moment.\n\n')+'Tu peux consulter ton menu ou générer les courses communes.',[...(planApproved()?[['Générer mes courses','Génère mes courses']]:[]),['Voir mes menus','Voir mes menus'],'Ajouter des compléments',...['dejeuner','diner'].filter(t=>!mealPlan.groups.some(g=>g.type===t&&g.approved)).map(t=>['Ajouter les '+guidePlural(t),'Ajouter les '+guidePlural(t)])]);return}
- if(!b){d.stage='start';guidePrompt();return}
- if(d.stage==='replaceExisting'){guideSay('Tu as déjà des '+plural+' gardés. Veux-tu les remplacer par une nouvelle sélection ? Les autres préparations resteront intactes.',['Remplacer ces '+plural,'Garder et passer']);return}
- if(d.stage==='count'){
-  guideSay(guideIsExtra(t)?'Combien de fois souhaites-tu prévoir '+(t==='dessert'?'un dessert ou une part de gâteau':'une collation')+' ? On calculera ensuite les portions.':'Combien de '+plural+' souhaites-tu prévoir cette semaine ?',guideNumbers(guideMax(t),[2,3,5,6,7,...(guideIsExtra(t)?[10]:[])]));return}
- if(d.stage==='people'){guideSay('Pour combien de personnes prépares-tu '+b.count+' '+(b.count===1?label:plural)+' ?'+(d.lastPeople?' Toujours '+d.lastPeople+' ?':''),[...(d.lastPeople?[['Oui, '+d.lastPeople,'Oui']]:[]),...guideNumbers(12,[2,3,4,6]).slice(0,5)]);return}
- if(d.stage==='variety'){guideSay('Pour '+b.count+' '+plural+', combien de recettes différentes souhaites-tu ? Tu peux préparer le même plat plusieurs fois.',[...Array.from({length:Math.min(b.count,7)},(_,i)=>String(i+1)), 'Je te laisse choisir']);return}
- if(d.stage==='picker'&&b.picker?.kind==='initial'){guideQuick([]);guideOpenCatalogPicker();return}
- if(d.stage==='picker'){guideSay(b.picker.kind==='replace'?'Choisis une nouvelle recette pour remplacer celle-ci. Les portions seront conservées.':'Choisis '+b.variety+' recettes dans le catalogue.',['Annuler le choix']);guidePickerView();return}
- if(d.stage==='prefs'){guideSay('As-tu des envies de plats ou d’ingrédients '+(t==='dejeuner'?'pour le midi':t==='diner'?'pour le soir':'pour cette préparation')+' ? Cite-les, par exemple '+(t==='matin'?'« skyr, avoine, fruits rouges »':t==='collation'?'« chocolat, amandes »':t==='dessert'?'« gâteau aux pommes »':'« pâtes, poulet, légumes »')+'. Tu peux aussi me laisser choisir ou sélectionner toi-même tes recettes.',['Je te laisse choisir','Je choisis mes recettes']);return}
- if(d.stage==='combine'){guideSay('J’ai noté : '+b.terms.join(' · ')+'. Veux-tu réunir ces envies dans chaque recette, ou les répartir entre différentes recettes ?',['Tout ensemble','Répartir les envies']);return}
- if(d.stage==='few'){guideSay(b.fewMessage||'Je n’ai pas assez de fiches correspondant à tes envies.',[...(b.available>0?[['Choisir '+b.available+' recette'+(b.available>1?'s':''),'Reduire a '+b.available]]:[]),'Modifier mes envies','Je te laisse choisir','Je choisis mes recettes']);return}
- if(d.stage==='allocation'){
-  const selection=b.selection.map((g,i)=>(i+1)+'. '+atlasShoppingRecipeById.get(g.recipeId).title+' — '+guideEven(b.count,b.selection.length)[i]+' '+label+(guideEven(b.count,b.selection.length)[i]>1?'s':'')).join('\n');
-  guideSay('Voici '+b.selection.length+' recette'+(b.selection.length>1?'s':'')+' de notre bibliothèque :\n\n'+selection+'\n\nCes quantités te conviennent-elles ? Tu pourras ensuite garder, remplacer ou choisir chaque recette individuellement.',['Répartition proposée','Je choisis les quantités',...(b.manual?['Modifier ma sélection']:[])]);return}
- if(d.stage==='custom'){
-  const i=b.alloc.length,remaining=b.count-b.alloc.reduce((a,v)=>a+v,0),max=remaining-(b.selection.length-i-1);
-  guideSay('Combien de '+plural+' pour « '+atlasShoppingRecipeById.get(b.selection[i].recipeId).title+' » ? Il reste '+remaining+' à répartir, dont au moins un pour chaque recette suivante.',guideNumbers(max,[2,3,4,5]));return}
- if(d.stage==='review'){
-  const groups=guideBlock();if(!groups.length){d.stage='allocation';guideCommit();guidePrompt();return}
-  const total=groups.reduce((sum,g)=>sum+g.repeat,0);
-  guideSay(total+' '+(total===1?label:plural)+' · '+groups.reduce((sum,g)=>sum+g.repeat*g.people,0)+' portions au total. Garde les recettes qui te plaisent, change les autres ou choisis-les toi-même.',['Valider ces recettes','Revoir mes choix','Voir mes menus']);
-  guideCards(groups);return}
-}
 /* V22.5.3 — choix individuels, remplacements ciblés, catalogue intégré. */
 let guideActivePanel=null;
 function guideHidePanel(){if(guideActivePanel)guideActivePanel.hidden=true;guideActivePanel=null}
@@ -2100,7 +2112,7 @@ function guideReplaceSelected(targets){
 }
 function guideStartPicker(kind,groupId=null,preserve=false){
  const b=guideCurrent();if(!b)return;
- if(kind==='initial'&&!preserve){b.selection=[];b.terms=[];b.exclude='';b.mode='all';b.alloc=[];b.manual=false}
+ if(kind==='initial'&&!preserve){b.selection=[];b.terms=[];b.exclude='';b.mode='all';b.assignments=[];b.manual=false;b.suggested=false}
  b.picker={kind,groupId,query:'',category:'',page:0};guideStage('picker')
 }
 function guidePickerRows(){
@@ -2164,11 +2176,11 @@ function guideOpenCatalogPicker(){
  chefVoiceCancel();guideHidePanel();
  const root=$('guideCatalogPicker');root.hidden=false;$('chefDialog').classList.add('guide-catalog-open');
  p.scope=p.scope==='all'?'all':'meal';p.favorites=!!p.favorites;
- b.selection=(b.selection||[]).filter((x,i,a)=>atlasShoppingRecipeById.has(x.recipeId)&&a.findIndex(y=>y.recipeId===x.recipeId)===i).slice(0,b.variety);
+ b.selection=(b.selection||[]).filter((x,i,a)=>atlasShoppingRecipeById.has(x.recipeId)&&a.findIndex(y=>y.recipeId===x.recipeId)===i).slice(0,35);
  root.replaceChildren();
- const header=planEl('div','guide-catalog-header'),topline=planEl('div','guide-catalog-topline'),title=planEl('h3','','Choisis tes '+b.variety+' recette'+(b.variety===1?'':'s')),context=planEl('p','guide-catalog-context',b.count+' '+guidePlural(b.type)+' · '+b.people+' personne'+(b.people>1?'s':''));
+ const header=planEl('div','guide-catalog-header'),topline=planEl('div','guide-catalog-topline'),title=planEl('h3','',b.type==='extras'?'Choisis tes préparations complémentaires':b.type==='dejeuner'?'Choisis tes recettes pour le midi':'Choisis tes recettes pour le soir'),context=planEl('p','guide-catalog-context',b.suggested?'Voici mes suggestions. Tu peux modifier la sélection.':'Sélectionne les recettes que tu veux cuisiner. On verra les quantités juste après.');
  const help=planButton('Demander à l’assistant',()=>guideCatalogSuggestions(),'btn secondary');
- const back=planButton('← Modifier le nombre',()=>{b.picker=null;b.selection=[];guideStage('variety')},'btn secondary');
+ const back=planButton('← Retour',()=>guideBack(),'btn secondary');
  const tools=planEl('div','guide-catalog-tools'),query=planEl('input','guide-picker-input'),cat=planEl('select','guide-picker-category'),scope=planEl('select','guide-picker-category'),fav=planButton('♡ Favoris',()=>{p.favorites=!p.favorites;p.page=0;render()},'btn secondary');
  query.type='search';query.value=p.query||'';query.placeholder='Rechercher une recette, un ingrédient…';query.setAttribute('aria-label','Rechercher une recette');
  cat.setAttribute('aria-label','Filtrer par catégorie');scope.setAttribute('aria-label','Périmètre du catalogue');fav.setAttribute('aria-pressed',String(p.favorites));
@@ -2186,23 +2198,23 @@ function guideOpenCatalogPicker(){
    const ids=new Set(planPool(q,b.type).map(r=>r.id)),ts=q.split(/\s+/).filter(Boolean);
    list=list.filter(r=>ids.has(r.id)||ts.every(x=>chefNormalize(r.title+' '+r.category+' '+r.ingredients.map(i=>i.name).join(' ')).includes(x)))
   }
-  return [...list].sort((a,z)=>a.title.localeCompare(z.title,'fr'))
+  return [...list].sort((a,z)=>(b.suggested?Number(b.selection.some(x=>x.recipeId===z.id))-Number(b.selection.some(x=>x.recipeId===a.id)):0)||a.title.localeCompare(z.title,'fr'))
  }
  function chosen(id){return b.selection.some(x=>x.recipeId===id)}
  function updateSelection(){
-  counter.textContent=b.selection.length+' / '+b.variety+' recette'+(b.variety===1?'':'s')+' sélectionnée'+(b.variety===1?'':'s');
-  validation.disabled=b.selection.length!==b.variety;chosenRow.replaceChildren();
+  counter.textContent=b.selection.length+' recette'+(b.selection.length===1?'':'s')+' sélectionnée'+(b.selection.length===1?'':'s');
+  validation.disabled=!b.selection.length;chosenRow.replaceChildren();
   if(!b.selection.length)chosenRow.append(planEl('span','guide-catalog-empty','Sélectionne les recettes qui te plaisent.'));
   for(const x of b.selection){const r=atlasShoppingRecipeById.get(x.recipeId);const tag=planButton(r.title+' ×',()=>toggle(r.id),'guide-catalog-chip');tag.setAttribute('aria-label','Retirer '+r.title);chosenRow.append(tag)}
  }
  function toggle(id){
   if(!guideCatalogActive()||guideCurrent()!==b||b.picker!==p)return;
   if(chosen(id))b.selection=b.selection.filter(x=>x.recipeId!==id);
-  else if(b.selection.length<b.variety&&atlasShoppingRecipeById.has(id))b.selection.push({recipeId:id,terms:[]});
+  else if(atlasShoppingRecipeById.has(id)&&guideSelectionCapacity(b,atlasShoppingRecipeById.get(id)))b.selection.push({recipeId:id,terms:[]});
   else return;
   guideCommit();updateSelection();
   // Update visible cards in place: no scroll jump and no photo reload.
-  for(const [rid,card,select] of visible){const active=chosen(rid);card.classList.toggle('guide-catalog-marked',active);select.setAttribute('aria-pressed',String(active));select.textContent=active?'✓ Sélectionnée':'Sélectionner';select.disabled=!active&&b.selection.length>=b.variety}
+  for(const [rid,card,select] of visible){const active=chosen(rid);card.classList.toggle('guide-catalog-marked',active);select.setAttribute('aria-pressed',String(active));select.textContent=active?'✓ Sélectionnée':'Sélectionner';select.disabled=!active&&!guideSelectionCapacity(b,atlasShoppingRecipeById.get(rid))}
  }
  let visible=[];
  function render(resetScroll=false){
@@ -2213,7 +2225,7 @@ function guideOpenCatalogPicker(){
    const card=planEl('article','guide-catalog-card'),img=planEl('img');img.src=thumbAssets[r.id]||photoAssets[r.id];img.alt=r.title;img.loading='lazy';img.decoding='async';img.width=480;img.height=360;
    const content=planEl('div','guide-catalog-card-body'),name=planEl('strong','',r.title),meta=planEl('p','guide-catalog-meta',r.category+' · '+r.totalMinutes+' min'),actions=planEl('div','guide-catalog-card-actions');
    const select=planButton(chosen(r.id)?'✓ Sélectionnée':'Sélectionner',()=>toggle(r.id),'btn guide-catalog-select');
-   select.setAttribute('aria-pressed',String(chosen(r.id)));select.disabled=!chosen(r.id)&&b.selection.length>=b.variety;card.classList.toggle('guide-catalog-marked',chosen(r.id));
+   select.setAttribute('aria-pressed',String(chosen(r.id)));select.disabled=!chosen(r.id)&&!guideSelectionCapacity(b,r);card.classList.toggle('guide-catalog-marked',chosen(r.id));
    const view=planButton('Voir la fiche',()=>{guideCatalogReturnRecipe=r.id;chefCloseForNavigation();openRecipe(r);$('guideReturnSelection').hidden=false},'btn secondary');
    visible.push([r.id,card,select]);actions.append(select,view);content.append(name,meta,actions);card.append(img,content);grid.append(card)
   }
@@ -2228,37 +2240,22 @@ function guideOpenCatalogPicker(){
 }
 function guideCatalogConfirm(){
  if(!guideCatalogActive())return;
- const b=guideCurrent();if(b.selection.length!==b.variety)return;
- b.picker=null;b.manual=true;b.alloc=[];guideCatalogReturnRecipe=null;
- if(b.variety===1||b.variety===b.count){guidePublish(guideEven(b.count,b.variety));return}
- guideStage('allocation')
+ const b=guideCurrent();if(!b.selection.length)return;guideStartQuantities()
 }
 function guideCatalogSuggestions(){
  const b=guideCurrent();if(!b)return;
  // Explicitly choosing assistant recommendations replaces any unconfirmed manual selection.
  if(b.selection.length&&!window.confirm('Passer aux suggestions de l’assistant ? Ta sélection non validée sera effacée.'))return;
- b.picker=null;b.selection=[];b.manual=false;b.prefMode=true;guideStage('prefs')
+ b.picker=null;b.selection=[];b.manual=false;guideStage('suggestCount')
 }
 function guideResumeCatalog(){
  if(!guideCatalogActive())return;
  guideCatalogReturnRecipe=null;$('guideReturnSelection').hidden=true;openPlan();chefOpen()
 }
 
-function guideNext(){
- const d=guideState();d.current=null;
- if(d.queue.length){const t=d.queue.shift();d.current={id:planId(),type:t,count:null,people:null,variety:null,terms:[],mode:'all',selection:[],alloc:[],avoid:[],available:0};
-  if(mealPlan.groups.some(g=>g.type===t&&g.approved)){guideStage('replaceExisting');return}
-  // Unvalidated proposals from an old draft for the same moment are superseded.
-  mealPlan.groups=mealPlan.groups.filter(g=>g.type!==t||g.approved);mealPlan.wishes=mealPlan.wishes.filter(w=>w.type!==t&&w.type);
-  guideSyncScope();guideStage('count');return
- }
- guideSyncScope();guideStage('extra')
-}
-function guideStart(types){
- const d=guideState();d.started=true;d.queue=guideTypes.filter(t=>types.includes(t));if(!d.queue.length){guideStage('extra');return}guideNext()
-}
 function guideEven(n,k){return Array.from({length:k},(_,i)=>Math.floor(n/k)+(i<n%k?1:0))}
 function guideBase(t){
+ if(t==='extras')return recipes.filter(r=>['Petits-déjeuners','Collations','Desserts','Pains maison','Pâtes à tartiner'].includes(r.category));
  if(guideFoodCats[t])return recipes.filter(r=>guideFoodCats[t].includes(r.category));
  const cats=['Plats traditionnels revisités','Volailles','Poissons et fruits de mer','Soupes et veloutés','Plats végétariens','Salades composées','Pâtes et sauces','Pizzas maison','Quiches & tartes','Cakes salés & terrines','Mijoteuse','Focaccias','Bruschettas'];
  return recipes.filter(r=>cats.includes(r.category))
@@ -2305,7 +2302,7 @@ function guideCandidates(t,terms,mode,exclude=''){
 function guideSelect(){
  const b=guideCurrent(),t=b.type,n=b.variety,pools=b.terms.map(term=>guideTermRows(t,term,b.exclude||''));
  if(pools.some(p=>!p.length)){b.available=0;b.fewMessage='Je ne trouve pas de '+guidePlural(t)+' correspondant à « '+b.terms.filter((_,i)=>!pools[i].length).join(' », « ')+' » dans la bibliothèque. Tu peux modifier tes envies ou me laisser choisir.';guideStage('few');return false}
- const pool=guideCandidates(t,b.terms,b.mode,b.exclude||'');if(pool.length<n){b.available=Math.min(pool.length,b.count);b.fewMessage=pool.length?'Je trouve '+pool.length+' recette'+(pool.length>1?'s':'')+' différente'+(pool.length>1?'s':'')+' avec ces critères. En veux-tu '+pool.length+', ou veux-tu modifier tes envies ?':'Je ne trouve pas de recette qui réunisse exactement tes envies. Je ne les remplace pas sans ton accord.';guideStage('few');return false}
+ const pool=guideCandidates(t,b.terms,b.mode,b.exclude||'');if(pool.length<n){b.available=pool.length;b.fewMessage=pool.length?'Je trouve '+pool.length+' recette'+(pool.length>1?'s':'')+' différente'+(pool.length>1?'s':'')+' avec ces critères. En veux-tu '+pool.length+', ou veux-tu modifier tes envies ?':'Je ne trouve pas de recette qui réunisse exactement tes envies. Je ne les remplace pas sans ton accord.';guideStage('few');return false}
  const used=new Set(),chosen=[],other=new Set(mealPlan.groups.filter(g=>g.guideBlock!==b.id).map(g=>g.recipeId)),avoid=new Set(b.avoid||[]);
  const randomOrder=arr=>arr.map(r=>({r,score:4*Number(avoid.has(r.id))+2*Number(other.has(r.id))+Math.random()})).sort((a,z)=>a.score-z.score).map(x=>x.r);
  const add=r=>{used.add(r.id);chosen.push({recipeId:r.id,terms:b.mode==='varied'?b.terms.filter((_,j)=>pools[j].some(x=>x.id===r.id)):[...b.terms]})};
@@ -2320,7 +2317,7 @@ function guideSelect(){
  }
  for(const r of randomOrder(pool)){if(chosen.length>=n)break;if(!used.has(r.id))add(r)}
  if(chosen.length!==n){b.available=chosen.length;b.fewMessage='Je n’ai pas assez de recettes différentes. Modifie tes envies.';guideStage('few');return false}
- b.selection=chosen;b.alloc=[];b.avoid=[];b.manual=false;b.kept={};b.rejected=[];if(n===1||n===b.count){guidePublish(guideEven(b.count,n));return true}guideStage('allocation');return true
+ b.selection=[];for(const x of chosen){const r=atlasShoppingRecipeById.get(x.recipeId);if(guideSelectionCapacity(b,r))b.selection.push(x)}if(!b.selection.length){b.fewMessage='Aucun créneau disponible pour ces préparations. Choisis dans le catalogue.';guideStage('few');return false}b.suggested=true;guideStartPicker('initial',null,true);return true
 }
 function guidePublish(alloc){
  const d=guideState(),b=d.current;
@@ -2334,81 +2331,149 @@ function guideReplace(g){
  const b=guideCurrent();const r=planPick(pool,new Set([...used,...(b?.id===g.guideBlock?b.rejected||[]:[])]));if(!r)return false;guideChangeGroup(g,r);planUpdate('Nouvelle proposition : '+r.title);return true
 }
 function guideRemoveDraft(){const b=guideCurrent();if(b){mealPlan.groups=mealPlan.groups.filter(g=>g.guideBlock!==b.id);guideSyncScope()}}
+/* V22.5.5 — les recettes d'abord, les quantités ensuite. */
+function guideMealChoice(){
+ const d=guideState(),bubble=guidePanel(),row=planEl('div','guide-meal-choices');
+ d.mealChoice=Array.isArray(d.mealChoice)?d.mealChoice:[];
+ for(const [type,txt] of [['dejeuner','Les déjeuners (midi)'],['diner','Les dîners (soir)']]){
+  const label=planEl('label','guide-meal-choice'),input=planEl('input');input.type='checkbox';input.checked=d.mealChoice.includes(type);
+  label.append(input,planEl('span','',txt));input.addEventListener('change',()=>{d.mealChoice=input.checked?[...new Set([...d.mealChoice,type])]:d.mealChoice.filter(x=>x!==type);validate.disabled=!d.mealChoice.length;guideCommit()});row.append(label)
+ }
+ const validate=planButton('Valider mon choix',()=>{if(d.mealChoice.length)guideStart(d.mealChoice)},'btn primary');validate.disabled=!d.mealChoice.length;bubble.append(row,validate)
+}
+function guideRecipeType(b,r){return b.type==='extras'?r.category==='Collations'?'collation':r.category==='Desserts'?'dessert':'matin':b.type}
+function guideRecipeMax(b,index){
+ const r=atlasShoppingRecipeById.get(b.selection[index].recipeId),t=guideRecipeType(b,r);
+ const prior=(b.assignments||[]).slice(0,index).filter(a=>a.type===t).reduce((sum,a)=>sum+(a.repeat||0),0);
+ const future=b.selection.slice(index+1).filter(x=>guideRecipeType(b,atlasShoppingRecipeById.get(x.recipeId))===t).length;
+ const existing=(!b.replaceExisting?mealPlan.groups.filter(g=>g.type===t&&g.approved&&g.guideBlock!==b.id).reduce((sum,g)=>sum+g.repeat,0):0);
+ return Math.max(0,guideMax(t)-prior-future-existing)
+}
+function guideSelectionCapacity(b,r){
+ const t=guideRecipeType(b,r),selected=(b.selection||[]).filter(x=>guideRecipeType(b,atlasShoppingRecipeById.get(x.recipeId))===t).length;
+ const existing=(!b.replaceExisting?mealPlan.groups.filter(g=>g.type===t&&g.approved&&g.guideBlock!==b.id).reduce((sum,g)=>sum+g.repeat,0):0);
+ return selected+existing<guideMax(t)&&b.selection.length<35
+}
+function guideCurrentAssignment(){const b=guideCurrent();return b?.selection[b.index||0]}
+function guideStartQuantities(){
+ const b=guideCurrent();if(!b?.selection.length)return;
+ b.picker=null;b.assignments=[];b.index=0;b.pendingRepeat=null;b.manual=true;guideCatalogReturnRecipe=null;guideStage('recipeRepeat')
+}
+function guideCommitCurrent(){
+ const d=guideState(),b=d.current;
+ if(!b||b.assignments.length!==b.selection.length||b.assignments.some(a=>!a.repeat||!a.people))return;
+ // Replace a previously validated meal block only after the new one is complete.
+ if(b.replaceExisting)mealPlan.groups=mealPlan.groups.filter(g=>g.type!==b.type);
+ mealPlan.groups=mealPlan.groups.filter(g=>g.guideBlock!==b.id);
+ b.assignments.forEach((a,i)=>mealPlan.groups.push({id:planId(),recipeId:b.selection[i].recipeId,type:a.type,people:a.people,repeat:a.repeat,approved:true,wishId:null,guideBlock:b.id,guideTerms:b.selection[i].terms||[],guideExclude:b.exclude||'',slots:[]}));
+ for(const a of b.assignments)if(!d.completed.includes(a.type))d.completed.push(a.type);
+ d.lastBlock={type:b.type,count:b.assignments.length};
+ guideSyncScope();guideCommit();guideSay('C’est noté : '+b.assignments.map((a,i)=>atlasShoppingRecipeById.get(b.selection[i].recipeId).title+' — '+(a.repeat*a.people)+' portions').join('\n'));
+ guideNext()
+}
+function guideFinish(){
+ const d=guideState();d.stage='done';d.current=null;d.queue=[];guideCommit();guidePrompt();
+ if(planApproved())planGenerateShopping()
+}
+function guideNext(){
+ const d=guideState();d.current=null;
+ if(d.queue.length){
+  const t=d.queue.shift();d.current={id:planId(),type:t,selection:[],assignments:[],index:0,terms:[],mode:'all',exclude:'',avoid:[],available:0,replaceExisting:false};
+  if(t!=='extras'&&mealPlan.groups.some(g=>g.type===t&&g.approved)){guideStage('replaceExisting');return}
+  // Discard only abandoned, unvalidated drafts for the active period.
+  if(t!=='extras')mealPlan.groups=mealPlan.groups.filter(g=>g.type!==t||g.approved);
+  guideSyncScope();guideSay(t==='extras'?'D’accord, choisis tes préparations complémentaires.':t==='dejeuner'?'OK, commençons par les déjeuners. Choisis les recettes que tu veux cuisiner.':'Passons aux dîners. Choisis les recettes que tu veux cuisiner.');guideStartPicker('initial');return
+ }
+ if(d.extrasAdded){guideFinish();return}
+ guideStage('extra')
+}
+function guideStart(types){
+ const d=guideState();d.started=true;d.extrasAdded=false;d.queue=guideTypes.filter(t=>types.includes(t)&&guideIsMain(t));
+ if(!d.queue.length){guideStage('extra');return}guideNext()
+}
+function guideExtras(types=[]){
+ const d=guideState();d.extrasAdded=true;d.queue=['extras'];d.current=null;guideNext();
+ const b=d.current;if(b?.picker&&types.length===1){const cats={matin:'Petits-déjeuners',collation:'Collations',dessert:'Desserts'};b.picker.category=cats[types[0]]||'';guideOpenCatalogPicker()}
+}
+function guidePrompt(){
+ guideHidePanel();guideHideCatalog();
+ const d=guideState(),b=d.current,t=b?.type;
+ if(d.stage==='start'){guideSay('Quels repas souhaites-tu organiser cette semaine ? Tu peux choisir le midi, le soir ou les deux.',['Compléments seuls']);guideMealChoice();return}
+ if(d.stage==='extra'){guideSay((guideTotals()?'Tes menus : '+guideTotals()+'.\n\n':'')+'Souhaites-tu également préparer des petits-déjeuners, des collations ou des desserts ?',['Oui','Non']);return}
+ if(d.stage==='done'){guideSay(planApproved()?'Tes menus sont prêts ! Voici ta liste de courses. Coche les produits que tu as déjà, puis partage ce qu’il reste à acheter.':'Aucune recette sélectionnée. On peut préparer un nouveau menu.',[...(planApproved()?['Voir ma liste de courses','Voir mes menus']:[]),'Nouveau menu']);return}
+ if(!b){d.stage='start';guidePrompt();return}
+ if(d.stage==='replaceExisting'){guideSay('Tu as déjà des '+guidePlural(t)+' dans tes menus. Souhaites-tu les remplacer par une nouvelle sélection ou les garder ?',['Remplacer','Garder et passer']);return}
+ if(d.stage==='picker'&&b.picker?.kind==='initial'){guideQuick([]);guideOpenCatalogPicker();return}
+ if(d.stage==='picker'&&b.picker?.kind==='replace'){guideSay('Choisis la recette qui te convient.',['Annuler le choix']);guidePickerView();return}
+ if(d.stage==='suggestCount'){guideSay('Combien de recettes veux-tu que je te propose ?',guideNumbers(t==='extras'?7:guideMax(t),[2,3,4,5]));return}
+ if(d.stage==='prefs'){guideSay('As-tu des envies particulières ? Donne-moi des plats ou ingrédients, ou laisse-moi choisir.',['Je te laisse choisir','Choisir dans le catalogue']);return}
+ if(d.stage==='combine'){guideSay('J’ai noté : '+b.terms.join(' · ')+'. Veux-tu réunir ces envies dans chaque recette ou les répartir ?',['Tout ensemble','Répartir les envies']);return}
+ if(d.stage==='few'){guideSay(b.fewMessage||'Je ne trouve pas assez de recettes. Modifie tes envies ou choisis dans le catalogue.',['Modifier mes envies','Choisir dans le catalogue','Je te laisse choisir']);return}
+ if(d.stage==='recipeRepeat'||d.stage==='recipePeople'){
+  const i=b.index||0,r=atlasShoppingRecipeById.get(b.selection[i]?.recipeId);if(!r){guideStartPicker('initial',null,true);return}
+  const rt=guideRecipeType(b,r),max=guideRecipeMax(b,i);
+  if(d.stage==='recipeRepeat'){
+   guideSay('Pour « '+r.title+' », combien de '+(guideIsExtra(rt)?'fois':'repas')+' souhaites-tu préparer ?'+(b.selection.length>1?' (Recette '+(i+1)+' sur '+b.selection.length+')':''),guideNumbers(Math.max(1,max),[2,3,4]));return
+  }
+  guideSay('Pour combien de personnes prépares-tu '+b.pendingRepeat+' '+(guideIsExtra(rt)?(b.pendingRepeat===1?'occasion':'occasions'):(b.pendingRepeat===1?'repas':'repas'))+' de « '+r.title+' » ?'+(d.lastPeople?' Toujours '+d.lastPeople+' ?':''),[...(d.lastPeople?[['Oui, '+d.lastPeople,'Oui']]:[]),'1','2','3','4','6']);return
+ }
+ guideStage('start')
+}
 function guideBack(){
- const d=guideState(),b=d.current;if(!b){guideStage('start');return}if(d.stage==='picker'){guideCancelPicker();return}if(d.stage==='allocation'&&b.manual){guideStartPicker('initial',null,true);return}
- if(d.stage==='replaceExisting'||d.stage==='count'){d.queue=[];d.current=null;guideStage(d.completed.length?'extra':'start');return}
- const prev={people:'count',variety:'people',prefs:'variety',combine:'prefs',allocation:'prefs',custom:'allocation',review:(b.selection.length===1||b.selection.length===b.count)?'prefs':'allocation',few:'variety'}[d.stage];
- if(!prev){guidePrompt();return}if(d.stage==='review')guideRemoveDraft();if(d.stage==='custom')b.alloc=[];guideStage(prev)
+ const d=guideState(),b=d.current;
+ if(!b){guideStage('start');return}
+ if(d.stage==='picker'&&b.picker?.kind==='initial'){if(b.selection.length&&!window.confirm('Revenir au choix des repas ? Cette sélection non validée sera effacée.'))return;d.queue=[];d.current=null;guideStage('start');return}
+ if(d.stage==='recipePeople'){guideStage('recipeRepeat');return}
+ if(d.stage==='recipeRepeat'){if(b.index>0){b.index--;b.assignments=b.assignments.slice(0,b.index);b.pendingRepeat=null;guideStage('recipeRepeat')}else guideStartPicker('initial',null,true);return}
+ if(['suggestCount','prefs','combine','few'].includes(d.stage)){guideStartPicker('initial',null,true);return}
+ guideStage('start')
 }
 function guideReset(){
  if(mealPlan.groups.length&&!window.confirm('Créer un nouveau menu ? Tes courses déjà générées restent dans leur liste.'))return false;
  const old=mealPlan;mealPlan={...planNew(),mode:old.mode};mealPlan.guide=guideNew();guideCommit();guidePrompt();return true
 }
-function planWelcome(){
- const d=guideState();if(d.stage!=='start'&&d.stage!=='done')guideSay('On reprend là où tu en étais.');guidePrompt()
-}
+function planWelcome(){const d=guideState();if(d.stage!=='start'&&d.stage!=='done')guideSay('On reprend là où tu en étais.');guidePrompt()}
 function planChat(q){
  const n=chefNormalize(q),d=guideState(),b=d.current;
  if(/\b(allerg\w*|intoler\w*|diabet\w*|grossesse|enceinte|maladie|traitement)\b|\bsans (?:gluten|lactose)\b/.test(n)){guideSay('Je peux filtrer les ingrédients inscrits dans les fiches mais je ne peux pas garantir leur compatibilité médicale ni l’absence de traces. Vérifie les ingrédients.');guidePrompt();return}
  if(/^(?:repartir de zero|on recommence|recommence|nouveau menu|recommencons|efface mes envies)$/.test(n)){guideReset();return}
  if(/^(?:retour|question precedente|etape precedente|reviens en arriere|corriger la reponse|precedent)$/.test(n)){guideBack();return}
  if(/^(?:voir mes menus|afficher mes menus|ouvre mes menus|mes menus)$/.test(n)){openPlan();return}
- if(/\b(?:genere|prepare|fais|cree)\b.*\b(?:courses|liste de courses)\b/.test(n)){if(!planApproved()){guideSay('Valide d’abord les recettes que tu veux garder.');guidePrompt();return}planGenerateShopping();return}
+ if(/^(?:voir ma liste de courses|voir mes courses)$/.test(n)){atlasNavOpenShopping();return}
+ if(/\b(?:genere|prepare|fais|cree)\b.*\b(?:courses|liste de courses)\b/.test(n)){if(planApproved())planGenerateShopping();else{guideSay('Choisissons d’abord les recettes.');guidePrompt()}return}
  if(/^(?:planning par jours|calendrier|mode calendrier)$/.test(n)){mealPlan.mode='calendar';planUpdate();guideSay('Le planning par jours est affiché.',['Voir mes menus']);return}
  if(/^(?:menu flexible|mode flexible)$/.test(n)){mealPlan.mode='flex';planUpdate();guideSay('Le menu flexible est affiché.',['Voir mes menus']);return}
- // No general food parsing except at the preference question.
- if(d.stage==='start'){
-  if(/^(?:garde tout|valide tout|valide les propositions)$/.test(n)&&mealPlan.groups.length){mealPlan.groups.forEach(g=>g.approved=true);guideCommit();guideStage('extra');return}
-  let types=guideTypeReply(n);
-  if(types.includes('extra')){guideStage('extra');return}
-  if(types.length){guideStart(types);return}
+ if(d.stage==='start'||d.stage==='done'){
+  const types=guideTypeReply(n);if(types.includes('extra')){guideStage('extra');return}
+  if(types.length){const mains=types.filter(guideIsMain);if(mains.length)guideStart(mains);else guideExtras(types);return}
   guidePrompt();return
  }
- if(d.stage==='extra'||d.stage==='done'){
-  if(d.stage==='extra'&&guideYes(n)){guideSay('Bien sûr. Lequel souhaites-tu préparer ?',['Petits-déjeuners','Collations','Gâteaux et desserts','Non, terminer']);return}
-  if(guideNo(n)||/^(?:non terminer|pas de complements|termine mes menus)$/.test(n)){guideStage('done');return}
-  if(/^(?:ajouter des complements|ajoute des complements|complements seuls)$/.test(n)){guideStage('extra');return}
-  const types=guideTypeReply(n).filter(t=>guideTypes.includes(t));if(types.length){guideStart(types);return}
-  if(d.stage==='done'&&/\b(?:prepare|propose|fais)\b.*\b(?:menus?|repas)\b/.test(n)){guideStage('start');return}
+ if(d.stage==='extra'){
+  if(guideNo(n)||/^(?:non terminer|pas de complements|termine mes menus)$/.test(n)){guideFinish();return}
+  const types=guideTypeReply(n).filter(t=>!guideIsMain(t)&&t!=='extra');
+  if(guideYes(n)||types.length||/^(?:oui.*(?:petits? dejeuners?|collations?|desserts?)|complements?)$/.test(n)){guideExtras(types);return}
   guidePrompt();return
  }
  if(d.stage==='replaceExisting'){
-  if(/^(?:remplace|remplacer)\b/.test(n)||guideYes(n)){
-   mealPlan.groups=mealPlan.groups.filter(g=>g.type!==b.type);mealPlan.wishes=mealPlan.wishes.filter(w=>w.type!==b.type);guideSyncScope();guideStage('count');return
-  }
+  if(/^(?:remplace|remplacer)\b/.test(n)||guideYes(n)){b.replaceExisting=true;guideStartPicker('initial');return}
   if(guideNo(n)||/^garder et passer$/.test(n)){guideNext();return}guidePrompt();return
  }
- if(d.stage==='count'){
-  let v=guideNumber(n,'jours?|repas|petits? dejeuners?|dejeuners?|diners?|midis?|soirs?|desserts?|collations?|portions?|fois|prises?|occasions?|jours? de repas|repas du midi|repas du soir');
-  if(v==null&&/^(?:je veux|je voudrais|j aimerais|je souhaite|prepare|prevois|pour|sur|pendant)\b/.test(n)){const match=n.match(new RegExp('(?:^|\\b)(?:pour |sur |pendant )?('+guideNum+') (?:jours?|repas|dejeuners?|diners?|petits? dejeuners?|midis?|soirs?|collations?|desserts?)\\b'));const types=guideTypeReply(n);if(match&&(!types.length||types.includes(b.type)))v=/^\d+$/.test(match[1])?Number(match[1]):chefNumberWords(match[1]);}
-  const replyTypes=guideTypeReply(n);if(replyTypes.length&&!replyTypes.includes(b.type)){guideSay('Nous sommes en train de préparer les '+guidePlural(b.type)+'. Les autres moments seront proposés séparément.');guidePrompt();return}
-  if(v!=null&&v>=1&&v<=guideMax(b.type)){b.count=v;b.variety=null;guideStage('people');return}
-  guideSay('Indique simplement un nombre de 1 à '+guideMax(b.type)+'.');guidePrompt();return
- }
- if(d.stage==='people'){
-  const v=guideYes(n)&&d.lastPeople?d.lastPeople:guideNumber(n,'personnes?|convives?|adultes?');
-  if(v!=null&&v>=1&&v<=12){b.people=v;d.lastPeople=v;mealPlan.people=v;guideStage('variety');return}
-  guideSay('Indique le nombre de personnes, entre 1 et 12.');guidePrompt();return
- }
- if(d.stage==='variety'){
-  const v=guideFree(n)?Math.min(3,b.count):guideNumber(n,'recettes?(?: differentes?)?|plats?(?: differents?)?|preparations?(?: differentes?)?');
-  if(v!=null&&v>=1&&v<=Math.min(b.count,7)){b.variety=v;guideStartPicker('initial');return}
-  guideSay('Tu peux choisir de 1 à '+Math.min(b.count,7)+' recettes différentes, ou me laisser choisir.');guidePrompt();return
- }
  if(d.stage==='picker'){
-  if(b.picker?.kind==='initial'&&guideFree(n)){guideCatalogSuggestions();if(d.stage==='prefs'){b.terms=[];b.exclude='';b.mode='all';guideSelect()}return}
-  if(b.picker?.kind==='initial'&&/^(?:demander a l assistant|suggestions de l assistant|propose des recettes|demande a l assistant)$/.test(n)){guideCatalogSuggestions();return}
+  if(b.picker?.kind==='initial'&&/^(?:demander a l assistant|suggestions de l assistant|propose des recettes|je te laisse choisir|demande a l assistant)$/.test(n)){guideCatalogSuggestions();return}
   if(b.picker?.kind==='initial'&&/^(?:valider ma selection|valide ma selection)$/.test(n)){guideCatalogConfirm();return}
-  if(/^(?:annuler le choix|annuler|retour)$/.test(n)){guideCancelPicker();return}
+  if(/^(?:annuler le choix|annuler|retour)$/.test(n)){guideBack();return}
   if(b.picker){b.picker.query=q;b.picker.page=0;guideCommit();guidePickerView();return}
  }
+ if(d.stage==='suggestCount'){
+  const v=guideFree(n)?3:guideNumber(n,'recettes?(?: differentes?)?|plats?(?: differents?)?');
+  if(v!=null&&v>=1&&v<=Math.min(7,tSafeMax(b.type))){b.variety=v;guideStage('prefs');return}guidePrompt();return
+ }
  if(d.stage==='prefs'){
-  if(/^(?:je choisis mes recettes|je choisis moi meme|choisir moi meme|choisir mes recettes|je choisis)$/.test(n)){guideStartPicker('initial');return}
+  if(/^(?:choisir dans le catalogue|je choisis mes recettes|je choisis)$/.test(n)){guideStartPicker('initial',null,true);return}
   if(guideFree(n)){b.terms=[];b.exclude='';b.mode='all';guideSelect();return}
-  if(/\b(?:repas du midi|repas de midi|repas du soir|personnes?|combien|jours? de repas|propose moi des recettes pour)\b/.test(n)&&!chefParse(q,null).rows?.length){guideSay('Nous avons déjà noté le nombre de repas et de personnes. Donne-moi seulement un plat ou quelques ingrédients.');guidePrompt();return}
-  const x=guideTerms(q);if(!x.terms.length&&!x.exclude){guideSay('Donne-moi au moins une envie, ou dis « je te laisse choisir ».');guidePrompt();return}
+  const x=guideTerms(q);if(!x.terms.length&&!x.exclude){guidePrompt();return}
   const unknown=x.terms.filter(t=>!guidePool(b.type,t).length);
-  if(unknown.length){guideSay('Je ne trouve pas de fiche '+guidePlural(b.type)+' correspondant à « '+unknown.join(' », « ')+' ». Essaie un autre intitulé ou laisse-moi choisir.');guidePrompt();return}
+  if(unknown.length){guideSay('Je ne trouve pas de fiche correspondant à « '+unknown.join(' », « ')+' ». Essaie un autre intitulé ou choisis dans le catalogue.');guidePrompt();return}
   b.terms=x.terms;b.exclude=x.exclude;b.mode='all';if(x.terms.length>1){guideStage('combine');return}guideSelect();return
  }
  if(d.stage==='combine'){
@@ -2416,41 +2481,28 @@ function planChat(q){
   if(/^(?:repartir(?: les envies)?|repartis(?: les envies)?|separe(?: les envies)?|separement|different(?:es)? recettes|reparties|varie|varier|repartis les ingredients|plutot varies)$/.test(n)){b.mode='varied';guideSelect();return}guidePrompt();return
  }
  if(d.stage==='few'){
-  if(/^je choisis mes recettes$/.test(n)){guideStartPicker('initial');return}
+  if(/^choisir dans le catalogue$/.test(n)){guideStartPicker('initial',null,true);return}
   if(guideFree(n)){b.terms=[];b.exclude='';b.mode='all';guideSelect();return}
-  if(/^modifier mes envies$/.test(n)){guideStage('prefs');return}
-  const m=n.match(/^reduire a (\d+)$/);if(m&&Number(m[1])>=1&&Number(m[1])<=b.count){b.variety=Number(m[1]);guideSelect();return}guidePrompt();return
+  if(/^modifier mes envies$/.test(n)){guideStage('prefs');return}guidePrompt();return
  }
- if(d.stage==='allocation'){
-  if(b.manual&&/^modifier ma selection$/.test(n)){guideStartPicker('initial',null,true);return}
-  if(guideYes(n)||/^(?:repartition proposee|la repartition proposee|repartis|repartition automatique|la premiere|ca me convient)$/.test(n)){guidePublish(guideEven(b.count,b.selection.length));return}
-  if(/^(?:je choisis les quantites|je choisis|moi meme|je decide|personnaliser|personnalise|non)$/.test(n)){b.alloc=[];if(b.selection.length===1){guidePublish([b.count]);return}guideStage('custom');return}
-  if(/^(?:autres recettes|autre proposition|change|change les recettes)$/.test(n)){b.avoid=b.selection.map(x=>x.recipeId);guideSelect();return}guidePrompt();return
+ if(d.stage==='recipeRepeat'){
+  const max=guideRecipeMax(b,b.index),v=guideNumber(n,'repas|petits? dejeuners?|dejeuners?|diners?|midis?|soirs?|collations?|desserts?|fois|jours?|occasions?|portions?');
+  if(v!=null&&v>=1&&v<=max){b.pendingRepeat=v;guideStage('recipePeople');return}
+  guideSay(max>0?'Pour rester dans ta semaine, tu peux prévoir entre 1 et '+max+' repas pour cette recette.':'Ce moment de la semaine est déjà complet. Reviens à la sélection pour retirer une recette.');guidePrompt();return
  }
- if(d.stage==='custom'){
-  const i=b.alloc.length,remaining=b.count-b.alloc.reduce((a,v)=>a+v,0),max=remaining-(b.selection.length-i-1),v=/^(?:le reste|le restant|tout le reste)$/.test(n)?max:guideNumber(n,'repas|petits? dejeuners?|dejeuners?|diners?|midis?|soirs?|collations?|desserts?|fois|jours?');
-  if(v!=null&&v>=1&&v<=max){b.alloc.push(v);if(b.alloc.length===b.selection.length-1){b.alloc.push(b.count-b.alloc.reduce((a,v)=>a+v,0));guidePublish(b.alloc);return}guideCommit();guidePrompt();return}guideSay('Il reste '+remaining+' occasions et il faut en garder une pour chaque recette suivante. Choisis de 1 à '+max+'.');guidePrompt();return
- }
- if(d.stage==='review'){
-  if(guideYes(n)||/^(?:valider ces recettes|valide ces recettes|je valide les recettes|garde ces recettes|garder toutes les propositions)$/.test(n)){
-   const groups=guideBlock(),total=groups.reduce((a,g)=>a+g.repeat,0);if(total!==b.count){guideSay('Le total a été modifié dans Mes menus ('+total+' au lieu de '+b.count+'). Ajuste les quantités ou reviens aux propositions.');guidePrompt();return}
-   groups.forEach(g=>g.approved=true);if(!d.completed.includes(b.type))d.completed.push(b.type);guideSay('C’est noté : '+total+' '+guidePlural(b.type)+' gardés.');guideNext();return
+ if(d.stage==='recipePeople'){
+  const v=guideYes(n)&&d.lastPeople?d.lastPeople:guideNumber(n,'personnes?|convives?|adultes?');
+  if(v!=null&&v>=1&&v<=12){
+   const r=atlasShoppingRecipeById.get(b.selection[b.index].recipeId);b.assignments[b.index]={repeat:b.pendingRepeat,people:v,type:guideRecipeType(b,r)};d.lastPeople=v;mealPlan.people=v;
+   if(b.index+1>=b.selection.length){guideCommitCurrent();return}
+   b.index++;b.pendingRepeat=null;guideStage('recipeRepeat');return
   }
-  if(/^(?:autres recettes|autre proposition|change les recettes|remplacer les recettes non gardees|remplacer les autres|change les autres|change celles qui ne sont pas gardees)$/.test(n)){guideReplaceSelected(guideBlock().filter(g=>!guideIsKept(g)));return}
-  if(/^(?:garder toutes|garde toutes)$/.test(n)){guideBlock().forEach(g=>guideKeep(g,true));guidePrompt();return}
-  const indices=n.match(/\b(?:[1-7]|un|une|deux|trois|quatre|cinq|six|sept|premiere|deuxieme|troisieme|quatrieme|cinquieme|sixieme|septieme)\b/g)||[];
-  const ordinal=['premiere','deuxieme','troisieme','quatrieme','cinquieme','sixieme','septieme'];
-  const groups=guideBlock(),chosen=[...new Set(indices.map(x=>/^\d+$/.test(x)?Number(x)-1:ordinal.includes(x)?ordinal.indexOf(x):chefNumberWords(x)-1))].map(i=>groups[i]).filter(Boolean);
-  if(/^(?:garde|garder|je garde|conserve|conserver)\b/.test(n)&&chosen.length){chosen.forEach(g=>guideKeep(g,true));guidePrompt();return}
-  if(/^(?:choisis|choisir|je choisis)\b/.test(n)&&chosen.length===1){guideStartPicker('replace',chosen[0].id);return}
-  if(/^(?:remplace|remplacer|change|changer)\b/.test(n)&&chosen.length){guideReplaceSelected(chosen);return}
-  if(/^(?:revoir mes choix|modifier mes envies|corriger mes choix|non)$/.test(n)){guideRemoveDraft();guideStage('count');return}
-  const m=n.match(new RegExp('^(?:remplace|remplacer|change|changer) (?:la |le )?(?:recette )?(?:numero |n )?('+guideNum+')$'));
-  if(m){const i=(/^\d+$/.test(m[1])?Number(m[1]):chefNumberWords(m[1]))-1,g=guideBlock()[i];if(g&&guideReplace(g)){guidePrompt();return}guideSay('Je n’ai pas trouvé d’autre fiche pour cette recette avec les mêmes envies. Tu peux revoir tes choix.');guidePrompt();return}
-  guidePrompt();return
+  guideSay('Indique le nombre de personnes (1 à 12).');guidePrompt();return
  }
  guidePrompt()
 }
+const tSafeMax=t=>t==='extras'?7:guideMax(t);
+
 
 $('navPlan').addEventListener('click',openPlan);
 $('assistantPlan').addEventListener('click',openPlan);
