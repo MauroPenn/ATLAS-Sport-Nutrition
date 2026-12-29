@@ -168,6 +168,59 @@ button.review-badge:hover{border-color:var(--accent)}
  .chef-input{font-size:14px;padding:9px}
 }
 
+/* V22.1 — bouton micro tactile et état de dictée. */
+#chefMic{display:grid;place-items:center;flex:none;width:47px;min-width:47px;height:47px;padding:0;background:#292d30;border:1px solid #66615d;border-radius:11px;color:#ffb079;cursor:pointer}
+#chefMic:hover,#chefMic:focus-visible{border-color:var(--accent);outline:2px solid #ff944c;outline-offset:2px}
+#chefMic svg{width:24px;height:24px;display:block}
+#chefMic [hidden]{display:none}
+#chefMic.listening{background:#ff943e;color:#17181b;border-color:#ffc18c;box-shadow:0 0 0 3px #ff943e38}
+#chefMic:disabled{opacity:.7;cursor:wait}
+#chefVoiceStatus{font-size:12px;line-height:1.35;color:var(--muted);margin:7px 0 0;overflow-wrap:anywhere;min-height:17px}
+#chefVoiceStatus[data-kind="listening"]{color:#ffb47e;font-weight:700}
+#chefVoiceStatus[data-kind="warning"]{color:#ffd0a5}
+#chefVoiceStatus[data-kind="success"]{color:#a1dbba}
+.chef-local-note{line-height:1.35}
+@media(max-width:680px){#chefMic{width:47px;min-width:47px;height:47px}#chefVoiceStatus{font-size:11px}}
+
+/* V22.2 — actions de la fiche et contexte de discussion. */
+.recipe-extra-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px}
+.recipe-extra-actions .btn{min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:7px;flex:1}
+.recipe-extra-actions .btn svg{width:18px;height:18px;flex:none}
+#chefFromRecipe{color:var(--accent2);border-color:#79573d}
+#chefRecipeContext{display:flex;align-items:center;gap:10px;padding:10px 20px;background:#30271f;border-bottom:1px solid #6b4d36;flex-shrink:0}
+#chefRecipeContext[hidden],#chefRecipeSuggestions[hidden]{display:none}
+#chefRecipeContext strong{display:block;color:var(--accent2);font-size:11px;margin-bottom:3px}
+#chefContextTitle{font-size:13px;font-weight:700;overflow-wrap:anywhere;line-height:1.3}
+#chefRecipeSuggestions{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+#chefChatTitle{overflow-wrap:anywhere}
+#atlasPrintRecipe{display:none}
+@media(max-width:680px){
+ #chefRecipeContext{padding:9px 12px}
+ #chefRecipeSuggestions{flex-wrap:nowrap;overflow-x:auto}
+ .chef-chat-head h2{font-size:16px}
+ .chef-chat-mode{font-size:10px}
+ .recipe-extra-actions .btn{font-size:12px;padding:8px 10px}
+}
+@media print{
+ @page{size:A4;margin:13mm}
+ body.atlas-printing-recipe{margin:0!important;padding:0!important;background:white!important;color:#181818!important;min-height:0!important;overflow:visible!important}
+ body.atlas-printing-recipe>*:not(#atlasPrintRecipe){display:none!important}
+ body.atlas-printing-recipe #atlasPrintRecipe{display:block!important;position:static!important;width:100%!important;max-width:none!important;margin:0!important;padding:0!important;color:#171717!important;background:#fff!important;font:10.5pt/1.36 Arial,sans-serif!important}
+ #atlasPrintRecipe *{color:#171717!important;background:none!important;box-shadow:none!important;text-shadow:none!important;max-width:100%;overflow:visible!important}
+ #atlasPrintRecipe h1{font:700 20pt/1.15 Arial,sans-serif!important;margin:3mm 0 2mm;break-after:avoid}
+ #atlasPrintRecipe h2{font:700 12pt/1.25 Arial,sans-serif!important;margin:0 0 1.8mm;border-bottom:1px solid #c6c6c6;padding-bottom:1mm;break-after:avoid;page-break-after:avoid}
+ #atlasPrintRecipe p{margin:0 0 1.5mm;white-space:pre-line}
+ #atlasPrintRecipe .atlas-print-header{border-bottom:2px solid #555;padding-bottom:2.5mm;margin-bottom:3mm;break-inside:avoid}
+ #atlasPrintRecipe .atlas-print-brand{font-size:10pt!important;font-weight:700;letter-spacing:1px}
+ #atlasPrintRecipe .atlas-print-category,#atlasPrintRecipe .atlas-print-small,#atlasPrintRecipe .atlas-print-footer{font-size:8.5pt!important}
+ #atlasPrintRecipe .atlas-print-meta{font-weight:700}
+ #atlasPrintRecipe .atlas-print-section{margin:0 0 3mm;padding:0;display:block}
+ #atlasPrintRecipe ul,#atlasPrintRecipe ol{margin:0;padding-left:5mm;display:block;list-style-position:outside}
+ #atlasPrintRecipe ul{list-style-type:disc}#atlasPrintRecipe ol{list-style-type:decimal}
+ #atlasPrintRecipe li{margin:0 0 1mm;padding:0;display:list-item;break-inside:avoid;page-break-inside:avoid}
+ #atlasPrintRecipe .atlas-print-footer{border-top:1px solid #c6c6c6;margin-top:2mm;padding-top:2mm}
+}
+
 </style>
 </head>
 <body>
@@ -176,7 +229,7 @@ button.review-badge:hover{border-color:var(--accent)}
  <div class="head-actions" id="recipeActions" hidden><button type="button" class="btn secondary favorite" id="favorite" aria-pressed="false" aria-label="Ajouter aux favoris"><span class="symbol" id="favIcon" aria-hidden="true">♡</span><span class="favorite-label" id="favText">Favoris</span></button><button type="button" class="btn secondary" id="viewShopping" aria-label="Voir ma liste de courses"><span class="symbol" aria-hidden="true">▤</span><span class="shopping-label">Mes courses</span><span id="shopCount">0</span></button></div>
 </header>
 <main class="wrap catalog" id="catalog">
-<section class="catalog-hero"><div class="catalog-hero-copy"><h1>Les recettes ATLAS</h1><p>725 recettes maison, dont 100 nouvelles recettes de pâtes, pizzas et focaccias.</p><div class="catalog-stats"><strong>725</strong><span>recettes</span><strong>18</strong><span>catégories</span><strong>725</strong><span>illustrées</span></div><div class="chef-entry"><button type="button" class="btn primary" id="chefOpen">Parler au Chef ATLAS</button><small>Que puis-je cuisiner pour toi ?</small></div></div><div class="catalog-visual"><img id="catalogChef" alt="Chef ATLAS Sport et Nutrition"></div></section>
+<section class="catalog-hero"><div class="catalog-hero-copy"><h1>Les recettes ATLAS</h1><p>725 recettes maison, dont 100 nouvelles recettes de pâtes, pizzas et focaccias.</p><div class="catalog-stats"><strong>725</strong><span>recettes</span><strong>18</strong><span>catégories</span><strong>725</strong><span>illustrées</span></div><div class="chef-entry"><button type="button" class="btn primary" id="chefOpen">Parler à l’assistant culinaire ATLAS</button><small>Que puis-je cuisiner pour toi ?</small></div></div><div class="catalog-visual"><img id="catalogChef" alt="Assistant culinaire ATLAS Sport et Nutrition"></div></section>
 <div class="catalog-tools"><label class="sr-only" for="recipeSearch">Rechercher une recette</label><input id="recipeSearch" type="search" placeholder="Rechercher une recette, un ingrédient…" autocomplete="off"><button type="button" class="btn secondary" id="favoriteFilter" aria-pressed="false">♡ Favoris</button></div>
  <div class="review-toolbar">
    <div class="review-filter-wrap"><label for="reviewFilter">Validation culinaire</label><select class="review-select" id="reviewFilter"><option value="all">Tous les statuts</option><option value="tested">Recettes testées</option><option value="untested">À tester</option><option value="improve">À améliorer</option><option value="approved">Approuvées</option></select></div>
@@ -184,7 +237,7 @@ button.review-badge:hover{border-color:var(--accent)}
  </div>
 
 <div class="categories" id="categoryFilters" role="group" aria-label="Catégories"></div>
-<div class="chef-result-filter" id="chefResultFilter" hidden><div><strong>Sélection du Chef ATLAS</strong><p id="chefSelectionLabel"></p></div><div class="chef-result-filter-actions"><button type="button" class="btn secondary" id="chefReturn">Revenir au chef</button><button type="button" class="btn" id="chefClearSelection">Effacer la sélection</button></div></div>
+<div class="chef-result-filter" id="chefResultFilter" hidden><div><strong>Sélection de l’assistant culinaire ATLAS</strong><p id="chefSelectionLabel"></p></div><div class="chef-result-filter-actions"><button type="button" class="btn secondary" id="chefReturn">Revenir à l’assistant</button><button type="button" class="btn" id="chefClearSelection">Effacer la sélection</button></div></div>
 <div class="catalog-summary"><h2 id="catalogHeading">Toutes les recettes</h2><span id="resultsCount" aria-live="polite"></span></div>
 <div class="recipe-cards" id="recipeCards"></div>
 <button type="button" class="btn catalog-more" id="catalogMore" hidden>Afficher la suite</button>
@@ -200,7 +253,7 @@ button.review-badge:hover{border-color:var(--accent)}
    <h1 id="recipeTitle"></h1>
    <p class="desc" id="recipeDesc"></p>
    <div class="meta" id="recipeMeta"></div><div class="tags"><span class="tag" id="imageTag">Photo à venir</span><button type="button" class="review-badge" id="reviewTrigger">Mon avis · À tester</button></div>
-   <div class="hero-buttons"><button class="btn primary" type="button" id="mainCook" data-cook><span class="symbol" aria-hidden="true">▷</span> Cuisiner avec moi</button><button class="btn secondary" type="button" id="jumpIngredients">Voir les ingrédients ↓</button></div>
+   <div class="hero-buttons"><button class="btn primary" type="button" id="mainCook" data-cook><span class="symbol" aria-hidden="true">▷</span> Cuisiner avec moi</button><button class="btn secondary" type="button" id="jumpIngredients">Voir les ingrédients ↓</button></div><div class="recipe-extra-actions"><button type="button" class="btn secondary" id="printRecipe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M6 14h12v7H6zM18 12h1"/></svg> Imprimer / PDF</button><button type="button" class="btn secondary" id="chefFromRecipe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5a8.5 8.5 0 0 1-8.5 8.5H4l1.5-4A8.5 8.5 0 1 1 20 11.5Z"/><path d="M8 11h7M8 14h5"/></svg> Assistant culinaire</button></div>
   </div>
  </article>
  <section class="nutrition" aria-labelledby="nutrition-title">
@@ -228,7 +281,7 @@ button.review-badge:hover{border-color:var(--accent)}
     <div class="panel-body"><div class="panel-title"><h2>Préparation</h2><span class="panel-sub" id="stepCount"></span></div><ol class="steps" id="steps"></ol></div>
    </section>
    <aside class="chef-tip">
-    <div class="chef-photo"><img src="assets/ui/atlas-chef.webp" alt="Le chef ATLAS Nutrition"></div><div class="tip-body"><div class="eyebrow">Le conseil du chef</div><p id="chefText"></p></div>
+    <div class="chef-photo"><img src="assets/ui/atlas-chef.webp" alt="L’assistant culinaire ATLAS Nutrition"></div><div class="tip-body"><div class="eyebrow">Le conseil du chef</div><p id="chefText"></p></div>
    </aside>
   </div>
  </div>
@@ -300,22 +353,27 @@ button.review-badge:hover{border-color:var(--accent)}
 
 <dialog id="chefDialog" aria-labelledby="chefChatTitle">
  <div class="dialog-head chef-chat-head">
-  <div class="chef-chat-identity"><img class="chef-avatar" src="assets/ui/atlas-chef.webp" alt=""><div><h2 id="chefChatTitle">Chef ATLAS</h2><span class="chef-chat-mode">Assistant culinaire · Recherche locale</span></div></div>
-  <div class="chef-chat-head-actions"><button type="button" class="btn secondary" id="chefNewChat">Nouveau</button><button type="button" class="x" id="chefClose" aria-label="Fermer le Chef ATLAS">×</button></div>
+  <div class="chef-chat-identity"><img class="chef-avatar" src="assets/ui/atlas-chef.webp" alt=""><div><h2 id="chefChatTitle">Assistant culinaire ATLAS</h2><span class="chef-chat-mode">Recherche dans la bibliothèque</span></div></div>
+  <div class="chef-chat-head-actions"><button type="button" class="btn secondary" id="chefNewChat">Nouveau</button><button type="button" class="x" id="chefClose" aria-label="Fermer l’assistant culinaire ATLAS">×</button></div>
  </div>
- <div class="chef-chat-body" id="chefMessages" role="log" aria-live="polite" aria-label="Conversation avec le chef"></div>
+ <div id="chefRecipeContext" hidden><div><strong>RECETTE CONSULTÉE</strong><span id="chefContextTitle"></span></div></div>
+ <div class="chef-chat-body" id="chefMessages" role="log" aria-live="polite" aria-label="Conversation avec l’assistant culinaire"></div>
  <div class="chef-composer">
-  <div class="chef-suggestions" id="chefSuggestions" aria-label="Exemples de questions">
+  <div id="chefRecipeSuggestions" hidden><button type="button" class="chef-suggestion" id="chefRecipeIngredients">Ingrédients de cette recette</button><button type="button" class="chef-suggestion" id="chefRecipeVariants">Variantes possibles</button><button type="button" class="chef-suggestion" id="chefRecipeTip">Conseil culinaire</button></div>
+ <div class="chef-suggestions" id="chefSuggestions" aria-label="Exemples de questions">
    <button type="button" class="chef-suggestion" id="chefSuggestPasta">Recettes avec des pâtes</button>
    <button type="button" class="chef-suggestion" id="chefSuggestChickpeas">Recettes aux pois chiches</button>
    <button type="button" class="chef-suggestion" id="chefSuggestQuick">Poulet en moins de 30 min</button>
    <button type="button" class="chef-suggestion" id="chefSuggestReviews">Mes recettes approuvées</button>
   </div>
-  <form class="chef-form" id="chefForm"><label for="chefQuestion" class="sr-only">Ta question au Chef ATLAS</label><textarea class="chef-input" id="chefQuestion" rows="1" maxlength="400" placeholder="Que puis-je cuisiner pour toi ?" required></textarea><button type="submit" class="btn primary" id="chefSend">Envoyer</button></form>
-  <p class="chef-local-note">Recherche par mots et critères dans le catalogue. Pas d'IA générative connectée.</p>
+  <form class="chef-form" id="chefForm"><label for="chefQuestion" class="sr-only">Ta question à l’assistant culinaire ATLAS</label><textarea class="chef-input" id="chefQuestion" rows="1" maxlength="400" placeholder="Que puis-je cuisiner pour toi ?" required></textarea><button type="button" class="btn secondary" id="chefMic" aria-label="Dicter une question" aria-pressed="false" title="Dicter une question en français">
+<svg id="chefMicIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3M9 22h6"/></svg>
+<svg id="chefStopIcon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" hidden><rect x="6" y="6" width="12" height="12" rx="2"/></svg></button><button type="submit" class="btn primary" id="chefSend">Envoyer</button></form>
+  <p id="chefVoiceStatus" role="status" aria-live="polite"></p><p class="chef-local-note">Recherche locale sans IA générative connectée. La dictée utilise le service vocal du navigateur, qui peut traiter l’audio en ligne. ATLAS ne conserve pas l’audio.</p>
  </div>
 </dialog>
 
+<section id="atlasPrintRecipe" aria-hidden="true"></section>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
 'use strict';
@@ -611,6 +669,35 @@ const chefTokens=s=>chefNormalize(s).split(/\s+/).filter(Boolean).map(chefSingul
 const chefKey=s=>chefTokens(s).join(' ');
 const chefStop=new Set(('a au aux de d du des le la les l un une en et ou avec sans ni pour par sur sous dans au from nature frais fraiche cuit cuite cuits cuites sec seche egoutte prepare complet complete integral integrale moulu doux fin entier entiere ajoute sucre non environ g ml mg kg bol grand petit frais moulin bien choix necessaire option facultatif ou type version morceau tranche dose').split(' ').map(chefSingular));
 const chefFill=new Set(('je j tu toi moi me m mon ma mes tes nos on nous vous il elle y quel quels quelle quelles ce ces cet cette ca c que quoi qui qu est sont soit etre avoir ai as peux peut pourrais pourrais-tu peux-tu pourrais tu veux voudrais aimerais cherche recherch rechercher montre montre-moi propose propose-moi ressort ressors sort donne donne-moi affiche trouve trouver selectionne selectionner liste lister recette recettes plat plats repas idee idees manger cuisiner cuisine cuisinerais faire prepare preparer cuisiner base contenant contient contiennent contenant avec dans dedans comme a au aux de d du des le la les l un une en et ou sans ni pour par sur sous parmi celle celles ceux ceux-ci celui toutes tous tout seulement uniquement plutot donc alors mais aussi encore stp s il te plait merci bonjour salut chef atlas aujourd hui ce soir midi demain rapide rapides facilement facile faciles simple simples gourmand gourmande gourmandes gourmandes bon bonne bonnes bien meilleur meilleures possible disponibles bibliotheque catalogue filtre filtrer recherche desormais finalement juste et etant tres plus moins petit grand petite part portion personnes personne temps maximum minimum max min minutes heure heures g gramme grammes kcal calorie calories proteine proteines riche riches note notes etoile etoiles au moins au plus environ').split(' ').map(chefSingular));
+for(const w of 'sort sors sorte sortes sortez sortent sortir ressort ressors ressorte ressortes ressortir retrouves retrouve retrouver retrouvons retrouvez recens recense recenser recenses presenter presente presentes presentez proposer propose proposes proposez donnes donnez montrer montres montrez afficher affiches affichez trouver trouves trouvez cherches cherchez cherchais cherchees lister listes listez selectionnes selectionnez selectionner selection toutes differente differentes different differents divers diverses ensemble plusieurs choix suggestions suggestion possibilite possibilites selection selectionne comporte comportent comportant utilise utilisent utilisant compren comprenant comprennent present presente presentes presents dedans ingredient ingredients contenant contiennent contient incorporant incorpore incorpores retrouve retrouvant retrouvees possede possedes possedent dispose disposes disposons repertorie repertoriees catalogue repertoire bibliotheque appartenant souhait souhaite souhaites souhaiterais souhaiter voudrai voudrait aimerai aimerait souhaiterais voudriez pourriez veux veut veux-tu peux pourra pourrai puis saurais sais sais-tu saurait deja actuellement exactement particulier particulierement concretement eventuellement envoie envoies envoyez obtenir obtenirais voit vois voir montreux lesquels lesquelles lequel laquelle auquel auxquelles auquel auxquels lesquelles auquel duquel desquels desquelles seraient sont avons avez avez-vous avez avoir aurais aurai auraient seraient puisse puisses pourriez pourrait pourrait-on quelque quelques types genre sortes sorte maniere facon vraiment sors-moi ressortir moi-meme'.split(' '))chefFill.add(chefSingular(w));
+/* V22.2 : normalisation des formulations orales et des quantités dites en français. */
+const chefSpokenUnits={zero:0,un:1,une:1,deux:2,trois:3,quatre:4,cinq:5,six:6,sept:7,huit:8,neuf:9,dix:10,onze:11,douze:12,treize:13,quatorze:14,quinze:15,seize:16};
+const chefTens={vingt:20,trente:30,quarante:40,cinquante:50,soixante:60};
+function chefNumberWords(phrase){
+ const words=phrase.split(' ').filter(x=>x!=='et');
+ if(words.length===1)return chefSpokenUnits[words[0]]??chefTens[words[0]]??(words[0]==='cent'?100:null);
+ if(words[0]==='quatre'&&(words[1]==='vingt'||words[1]==='vingts')){
+  const rest=words.slice(2).join(' ');const n=rest?chefNumberWords(rest):0;return n!=null&&n<20?80+n:null;
+ }
+ if(words[0]==='dix'&&words.length===2&&chefSpokenUnits[words[1]]>=7&&chefSpokenUnits[words[1]]<=9)return 10+chefSpokenUnits[words[1]];
+ if(chefTens[words[0]]!=null){const base=chefTens[words[0]],n=chefNumberWords(words.slice(1).join(' '));return n!=null&&n<(base===60?20:10)?base+n:null}
+ const pos=words.findIndex(x=>x==='cent'||x==='cents');
+ if(pos===0||pos===1){const hundred=pos===0?1:chefSpokenUnits[words[0]],rest=words.slice(pos+1).join(' '),n=rest?chefNumberWords(rest):0;return hundred>0&&hundred<10&&n!=null&&n<100?100*hundred+n:null}
+ return null;
+}
+function chefQueryNormalize(question){
+ let s=chefNormalize(String(question??'').replace(/\boù\b/gi,'contenant'));
+ s=s.replace(/\bou (?:il y a|on (?:trouve|retrouve)|l on trouve)\b/g,'contenant');
+ s=s.replace(/\bmoins d une heure\b/g,'moins de 60 min').replace(/\bmoins d une demi heure\b/g,'moins de 30 min').replace(/\bune demi heure\b/g,'30 min').replace(/\bun quart d heure\b/g,'15 min');
+ const numWords='(?:zero|un|une|deux|trois|quatre|cinq|six|sept|huit|neuf|dix|onze|douze|treize|quatorze|quinze|seize|vingts?|trente|quarante|cinquante|soixante|cents?|et)';
+ const rx=new RegExp('\\b('+numWords+'(?: '+numWords+'){0,6}) (minutes?|heures?|grammes?|g|kcal|calories?)\\b','g');
+ s=s.replace(rx,(all,words,unit)=>{const n=chefNumberWords(words);return n==null?all:n+' '+unit});
+ // Phrases d'introduction, pas les ingrédients ou conditions : conservez les mots négatifs et ET/OU.
+ s=s.replace(/\b(?:est ce que|qu est ce que|s il te plait|s il vous plait|je te remercie|serais tu capable de|aurais tu la possibilite de|as tu la possibilite de|j aimerais bien|j aimerais|je souhaiterais|je souhaite|je voudrais|j ai envie de|j ai besoin de|je suis a la recherche de|je recherche|je cherche|peux tu|pourrais tu|tu peux|tu pourrais|me donner|me sortir|me ressortir|me montrer|me proposer|me trouver|me lister|me selectionner|me recenser|me presenter|me faire voir|faire apparaitre|fais moi la liste|faire la liste|quels sont|quelles sont|qu est ce qu il y a|dans lesquelles il y a|dans lesquels il y a|dans lesquelles on trouve|dans lesquels on trouve)\b/g,' ');
+ s=s.replace(/\b(?:a base de|qui comportent|qui contiennent|qui utilisent|avec comme ingredient)\b/g,'avec');
+ return s.trim();
+}
+
 const chefIngredientIndex=new Map(),chefTitleIndex=new Map(),chefIngredientLabels=new Map();
 function chefAddIndex(map,k,id){if(!k)return;let ids=map.get(k);if(!ids){ids=new Set();map.set(k,ids)}ids.add(id)}
 for(const r of recipes){
@@ -725,7 +812,7 @@ function chefDescribe(c){
  return items.join(' · ')||'tout le catalogue';
 }
 function chefParse(question,previous=null){
- const normalized=chefNormalize(question);
+ const normalized=chefQueryNormalize(question);
  if(!normalized)return {kind:'help'};
  if(/\b(remplac\w*|substitu\w*|modifi\w*|adapt\w*|cree\w*|invent\w*|gener\w*)\b|\b(nouvelle recette|creer une fiche|ajout\w* une recette)\b/.test(normalized))
   return {kind:'future',text:'Pour le moment, je peux rechercher des recettes existantes. L’adaptation des ingrédients et la création de nouvelles fiches arriveront dans les prochaines versions. Dis-moi quel ingrédient tu veux retrouver ou éviter.'};
@@ -757,7 +844,7 @@ function chefParse(question,previous=null){
  for(let i=0;i<tokens.length;){
   const t=tokens[i],next=tokens[i+1];
   if(t==='sans'||t==='ni'||t==='sauf'||(t==='pas'&&next==='de')||(t==='eviter')){neg=true;mode='ingredient';orNext=false;i+=(t==='pas'?2:1);continue}
-  if(t==='avec'||t==='contenant'||t==='contient'||t==='contiennent'){neg=false;mode='ingredient';orNext=false;i++;continue}
+  if(t==='avec'||t==='contenant'||t==='contient'||t==='contiennent'||t==='comporte'||t==='comportent'||t==='utilise'||t==='utilisent'){neg=false;mode='ingredient';orNext=false;i++;continue}
   if(t==='mais'){neg=false;mode='category';orNext=false;i++;continue}
   if(t==='ou'){orNext=!neg;i++;continue}
   if(t==='et'){orNext=false;i++;continue}
@@ -828,17 +915,20 @@ function chefAppend(role,message,result=null){
  root.scrollTop=0;root.scrollTop=root.scrollHeight;
 }
 function chefWelcome(){
+ chefVoiceCancel();
  $('chefMessages').replaceChildren();chefMessageCount=0;chefPrevious=null;
  chefAppend('assistant','Bonjour ! Que puis-je cuisiner pour toi ?\nIndique-moi un ou plusieurs ingrédients, un type de plat ou un temps de préparation. Tu peux aussi me demander tes favoris et tes recettes approuvées.\nExemple : « Des recettes avec des pois chiches, sans fromage ».');
 }
 function chefOpen(){
+ chefSyncContext();
  if(!chefMessageCount)chefWelcome();
  $('chefDialog').showModal();$('chefMessages').scrollTop=$('chefMessages').scrollHeight;
 }
 function chefAsk(input){
  const q=String(input??'').trim().slice(0,400);if(!q)return;
+ chefVoiceCancel();
  $('chefQuestion').value='';chefAppend('user',q);
- const answer=chefParse(q,chefPrevious);
+ const answer=chefContextAnswer(q)||chefParse(q,chefPrevious);
  if(answer.kind==='results'){
   chefPrevious=answer.criteria;
   const n=answer.rows.length;
@@ -871,6 +961,185 @@ for(const [id,q] of [
  ['chefSuggestQuick','Des recettes avec du poulet en moins de 30 min'],
  ['chefSuggestReviews','Mes recettes approuvées']
 ])$(id).addEventListener('click',()=>chefAsk(q));
+
+/* V22.2 : dictée continue, relances temporaires et arrêt explicite. */
+const ChefRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+let chefVoiceSession=null;
+function chefVoiceStatus(text,kind='info'){
+ const status=$('chefVoiceStatus');status.textContent=text;status.setAttribute('data-kind',kind);
+}
+function chefVoiceDefault(){
+ chefVoiceStatus(ChefRecognition?'Touche le micro et parle à ton rythme. Touche le carré pour arrêter.':'Micro indisponible dans ce navigateur. Tu peux utiliser la dictée de ton clavier si elle est disponible.',ChefRecognition?'info':'warning');
+}
+function chefVoiceButtons(active,stopping=false){
+ const btn=$('chefMic');
+ btn.setAttribute('aria-pressed',String(active));btn.setAttribute('aria-label',active?'Arrêter la dictée':'Dicter une question');
+ btn.title=active?'Arrêter la dictée':'Dicter une question en français';
+ btn.classList.toggle('listening',active);btn.disabled=stopping;
+ $('chefMicIcon').hidden=active;$('chefStopIcon').hidden=!active;
+}
+function chefVoiceClearTimers(s){clearTimeout(s.restartTimer);clearTimeout(s.limitTimer);clearTimeout(s.stopTimer)}
+function chefVoiceCancel(resetStatus=true){
+ const s=chefVoiceSession;chefVoiceSession=null;
+ if(s){chefVoiceClearTimers(s);const recognition=s.recognition;s.recognition=null;try{recognition?.abort()}catch{}}
+ chefVoiceButtons(false);if(resetStatus)chefVoiceDefault();
+}
+function chefVoiceFinish(s,reason=''){
+ if(chefVoiceSession!==s)return;
+ const hasText=!!$('chefQuestion').value.trim();
+ chefVoiceCancel(false);
+ chefVoiceStatus(reason||(hasText?'Dictée terminée. Vérifie le texte puis touche Envoyer.':'Aucun texte reconnu. Touche le micro pour réessayer.'),hasText?'success':'info');
+}
+function chefVoiceStop(){
+ const s=chefVoiceSession;if(!s||s.stopping)return;
+ s.stopping=true;clearTimeout(s.restartTimer);clearTimeout(s.limitTimer);
+ if(!s.recognition){chefVoiceFinish(s);return}
+ chefVoiceButtons(true,true);chefVoiceStatus('Finalisation de la dictée…','listening');
+ s.stopTimer=setTimeout(()=>chefVoiceFinish(s),2500);
+ try{s.recognition.stop()}catch{chefVoiceFinish(s)}
+}
+function chefVoiceUpdate(s){
+ const phrase=s.parts.filter(Boolean).join(' ').trim();
+ $('chefQuestion').value=[s.base,phrase].filter(Boolean).join(' ').slice(0,400);
+}
+function chefVoiceRestart(s){
+ if(chefVoiceSession!==s||s.stopping)return;
+ // Commit this recognition cycle. Late callbacks from the old recognizer are ignored.
+ const previous=s.recognition;s.recognition=null;
+ const hadSpeech=s.parts.some(Boolean);
+ s.base=$('chefQuestion').value.trim();s.parts=[];
+ try{previous?.abort()}catch{}
+ s.emptyCycles=hadSpeech?0:s.emptyCycles+1;
+ if(s.emptyCycles>=4){
+  chefVoiceFinish(s,'Écoute arrêtée après plusieurs silences. Ton texte est conservé ; touche le micro pour reprendre.');return
+ }
+ chefVoiceStatus('Écoute active · tu peux reprendre après ta pause.','listening');
+ s.restartTimer=setTimeout(()=>{if(chefVoiceSession===s&&!s.stopping)chefVoiceCycle(s)},350);
+}
+function chefVoiceCycle(s){
+ if(chefVoiceSession!==s||s.stopping)return;
+ let recognition;
+ try{recognition=new ChefRecognition();recognition.lang='fr-FR';recognition.continuous=true;recognition.interimResults=true;recognition.maxAlternatives=1}
+ catch{chefVoiceCancel(false);chefVoiceStatus('La reconnaissance vocale n’est pas disponible. Essaie un autre navigateur ou la dictée du clavier.','warning');return}
+ s.recognition=recognition;
+ const active=()=>chefVoiceSession===s&&s.recognition===recognition;
+ recognition.onstart=()=>{
+  if(!active()||s.stopping)return;
+  chefVoiceStatus('Je t’écoute… Fais tes pauses, puis touche ■ pour terminer.','listening');
+ };
+ recognition.onresult=event=>{
+  if(!active())return;
+  s.parts=Array.from(event.results,result=>String(result[0]?.transcript??'').trim());
+  chefVoiceUpdate(s);
+  if(!s.stopping)chefVoiceStatus('Je t’écoute… Tu peux poursuivre ou faire une pause.','listening');
+  if($('chefQuestion').value.length>=400)chefVoiceStop();
+ };
+ recognition.onnomatch=()=>{if(active()&&!s.stopping)chefVoiceStatus('Je t’écoute toujours… Essaie de parler distinctement.','listening')};
+ recognition.onerror=event=>{
+  if(!active())return;
+  if(s.stopping){chefVoiceFinish(s);return}
+  if(event.error==='no-speech'){chefVoiceRestart(s);return}
+  const messages={
+   'not-allowed':'Micro non autorisé. Autorise le microphone pour ce site dans les paramètres du navigateur, puis réessaie.',
+   'service-not-allowed':'Le service de dictée est bloqué ou indisponible. Essaie Chrome/Edge ou la dictée du clavier.',
+   'audio-capture':'Aucun microphone accessible. Vérifie sa connexion et les autorisations du système.',
+   'network':'Le service de dictée est inaccessible. Vérifie ta connexion Internet et réessaie.',
+   'language-not-supported':'La dictée en français n’est pas prise en charge par ce navigateur.',
+   'aborted':'Dictée interrompue. Ton texte est conservé ; tu peux réessayer.'
+  };
+  chefVoiceCancel(false);chefVoiceStatus(messages[event.error]||'La dictée a rencontré un problème. Tu peux réessayer ou écrire ta question.','warning');
+ };
+ recognition.onend=()=>{
+  if(!active())return;
+  if(s.stopping)chefVoiceFinish(s);else chefVoiceRestart(s);
+ };
+ try{recognition.start()}catch{chefVoiceCancel(false);chefVoiceStatus('Impossible d’activer ou de reprendre le micro. Vérifie les autorisations ; ton texte reste disponible.','warning')}
+}
+function chefVoiceStart(){
+ if(chefVoiceSession){chefVoiceStop();return}
+ if(!ChefRecognition){chefVoiceDefault();return}
+ if(window.isSecureContext===false){chefVoiceStatus('Le micro nécessite une page sécurisée (HTTPS). Ouvre ATLAS depuis GitHub Pages.','warning');return}
+ const s={recognition:null,base:$('chefQuestion').value.trim(),parts:[],emptyCycles:0,stopping:false};
+ chefVoiceSession=s;chefVoiceButtons(true);
+ chefVoiceStatus('Activation du micro… Autorise-le si le navigateur te le demande.','listening');
+ // Safety limit: do not leave the microphone listening indefinitely.
+ s.limitTimer=setTimeout(()=>{if(chefVoiceSession===s)chefVoiceFinish(s,'Écoute arrêtée après 3 minutes. Ton texte est conservé ; touche le micro pour reprendre.')},180000);
+ chefVoiceCycle(s);
+}
+$('chefMic').addEventListener('click',chefVoiceStart);
+$('chefDialog').addEventListener('close',()=>chefVoiceCancel());
+$('chefDialog').addEventListener('cancel',()=>chefVoiceCancel());
+$('chefQuestion').addEventListener('input',()=>{if(chefVoiceSession){chefVoiceCancel(false);chefVoiceStatus('Dictée arrêtée : tu peux corriger la question puis l’envoyer.')}});
+window.addEventListener('pagehide',()=>chefVoiceCancel());
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')chefVoiceCancel()});
+chefVoiceButtons(false);chefVoiceDefault();
+
+/* L'assistant connaît la fiche affichée, sans modifier la recette originale (V23). */
+let chefContextRecipe=null;
+function chefSyncContext(){
+ chefContextRecipe=$('recipePage').hidden?null:recipe;
+ $('chefRecipeContext').hidden=!chefContextRecipe;
+ $('chefContextTitle').textContent=chefContextRecipe?chefContextRecipe.title:'';
+ $('chefRecipeSuggestions').hidden=!chefContextRecipe;
+}
+function chefContextAnswer(question){
+ const r=chefContextRecipe;if(!r)return null;
+ const q=chefNormalize(question);
+ // Keep health/allergen safety checks in the search engine.
+ if(/\b(allerg\w*|intoler\w*|diabet\w*|maladie|traitement|grossesse|enceinte)\b|\bsans (?:gluten|lactose)\b/.test(q))return null;
+ const variants=(r.variants||[]).filter(Boolean);
+ const isChange=/\b(remplac\w*|substitu\w*|modifi\w*|adapt\w*|a la place|changer|echange\w*)\b/.test(q);
+ if(isChange||/\b(?:variante|variantes|alternatives?)\b/.test(q)&&!(/\brecettes\b/.test(q))){
+  return {kind:'context',text:'Pour « '+r.title+' », '+(variants.length?'voici les variantes déjà proposées dans la fiche :\n• '+variants.join('\n• '):'aucune variante de remplacement n’est encore renseignée dans la fiche.')+(isChange?'\n\nJe ne modifie pas encore automatiquement les ingrédients ni les valeurs nutritionnelles. Ce sera l’objectif de la V23.':'')};
+ }
+ const pluralSearch=/\b(?:recettes|plats)\b/.test(q)&&!(/\bcette recette\b/.test(q));
+ if(!pluralSearch&&/\b(?:ingredients?|composition|quantites?)\b/.test(q)&&(/\b(?:cette recette|ce plat|ici|liste|donne|quels|quelle|combien|ingredients de)\b/.test(q)||q==='ingredients')){
+  return {kind:'context',text:'Ingrédients de « '+r.title+' » pour '+portions+' '+servingLabel(r,portions)+' :\n• '+r.ingredients.map(i=>quantity(i)+' — '+i.name+(i.detail?' ('+i.detail+')':'')).join('\n• ')};
+ }
+ if(!pluralSearch&&/\b(?:conseil|astuce|astuces|conseils)\b/.test(q))return {kind:'context',text:r.chefTip||'Aucun conseil supplémentaire dans cette fiche.'};
+ if(!pluralSearch&&/\b(?:preparation|etapes|comment preparer|comment cuisiner|comment faire cette recette)\b/.test(q))return {kind:'context',text:'Préparation de « '+r.title+' » :\n'+r.steps.map((s,i)=>(i+1)+'. '+s.title+' — '+s.text+(s.time?' ('+s.time+')':'')).join('\n')};
+ return null;
+}
+$('chefFromRecipe').addEventListener('click',chefOpen);
+$('chefRecipeIngredients').addEventListener('click',()=>chefAsk('Ingrédients de cette recette'));
+$('chefRecipeVariants').addEventListener('click',()=>chefAsk('Variantes de cette recette'));
+$('chefRecipeTip').addEventListener('click',()=>chefAsk('Conseil de cette recette'));
+
+/* Impression/PDF : une fiche indépendante, blanche, basée sur les données de la recette affichée. */
+function atlasPrintNode(tag,cls='',text){
+ const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n;
+}
+function atlasPrintSection(root,title,items,ordered=false){
+ if(!items.length)return;
+ const sec=atlasPrintNode('section','atlas-print-section');
+ sec.append(atlasPrintNode('h2','',title));
+ const list=atlasPrintNode(ordered?'ol':'ul');
+ for(const item of items){const li=atlasPrintNode('li');if(typeof item==='string')li.textContent=item;else li.append(...item);list.append(li)}
+ sec.append(list);root.append(sec);
+}
+function atlasBuildPrintRecipe(){
+ const r=recipe,root=$('atlasPrintRecipe');root.replaceChildren();
+ const header=atlasPrintNode('header','atlas-print-header');
+ header.append(atlasPrintNode('p','atlas-print-brand','ATLAS SPORT & NUTRITION'),atlasPrintNode('p','atlas-print-category',r.category),atlasPrintNode('h1','',r.title),atlasPrintNode('p','atlas-print-description',r.description));
+ header.append(atlasPrintNode('p','atlas-print-meta',portions+' '+servingLabel(r,portions)+' · '+[...$('recipeMeta').children].map(n=>n.textContent).join(' · ')));
+ root.append(header);
+ atlasPrintSection(root,'Ingrédients',r.ingredients.map(i=>[atlasPrintNode('strong','',quantity(i)+' — '),atlasPrintNode('span','',i.name+(i.detail?' ('+i.detail+')':''))]));
+ atlasPrintSection(root,'Préparation',r.steps.map(s=>[atlasPrintNode('strong','',s.title+(s.time?' · '+s.time:'')+' : '),atlasPrintNode('span','',s.text)]),true);
+ const nutri=atlasPrintNode('section','atlas-print-section');
+ nutri.append(atlasPrintNode('h2','',$('nutrition-title').textContent));
+ nutri.append(atlasPrintNode('p','atlas-print-nutrients',[['Énergie','metricEnergy'],['Protéines','metricProtein'],['Glucides','metricCarbs'],['Lipides','metricFat'],['Fibres','metricFiber']].map(([label,id])=>label+' : '+$(id).textContent).join(' · ')));
+ nutri.append(atlasPrintNode('p','atlas-print-small',$('nutritionHint').textContent+'. '+$('glycemicText').textContent));root.append(nutri);
+ if(r.chefTip){const tip=atlasPrintNode('section','atlas-print-section');tip.append(atlasPrintNode('h2','','Conseil culinaire'),atlasPrintNode('p','',r.chefTip));root.append(tip)}
+ atlasPrintSection(root,'Variantes & substitutions',r.variants||[]);
+ const allergy=atlasPrintNode('section','atlas-print-section');
+ allergy.append(atlasPrintNode('h2','','Allergènes à connaître'),atlasPrintNode('p','',$('allergenText').textContent));root.append(allergy);
+ root.append(atlasPrintNode('p','atlas-print-footer','ATLAS Nutrition · Recette '+r.id+' · Quantités adaptées au nombre de portions affiché ; la préparation reste celle de la fiche.'));
+}
+function atlasPreparePrint(){if($('recipePage').hidden)return false;atlasBuildPrintRecipe();document.body.classList.add('atlas-printing-recipe');return true}
+function atlasClearPrint(){document.body.classList.remove('atlas-printing-recipe')}
+$('printRecipe').addEventListener('click',()=>{if(!atlasPreparePrint())return;try{window.print()}catch{atlasClearPrint();toast('Impression indisponible dans ce navigateur.')}});
+window.addEventListener('beforeprint',()=>{if(!$('recipePage').hidden)atlasPreparePrint()});
+window.addEventListener('afterprint',atlasClearPrint);
 
 $('catalogChef').src=document.querySelector('.chef-photo img').src;
 renderCatalog();
