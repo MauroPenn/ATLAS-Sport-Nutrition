@@ -221,6 +221,92 @@ button.review-badge:hover{border-color:var(--accent)}
  #atlasPrintRecipe .atlas-print-footer{border-top:1px solid #c6c6c6;margin-top:2mm;padding-top:2mm}
 }
 
+/* V22.3 — liste de courses générale et assistant de recette non modal. */
+#shoppingDialog{width:min(760px,calc(100% - 24px));max-height:calc(100dvh - 24px);overflow:auto}
+.shop-summary{font-size:12px;color:var(--accent2);margin-top:3px}
+.shop-dialog-body{padding-top:14px}
+.shop-sources{border:1px solid var(--border);border-radius:11px;padding:10px 12px;margin:10px 0 15px;background:var(--panel2)}
+.shop-sources summary{font-weight:700;font-size:13px;cursor:pointer;color:var(--accent2)}
+#shoppingSources{list-style:none;padding:7px 0 0;margin:0}
+.shop-source{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;line-height:1.35;padding:5px 0;border-bottom:1px solid var(--border)}
+.shop-source:last-child{border-bottom:0}
+#shoppingList{list-style:none;margin:0 0 17px;padding:0}
+#shoppingList .shop-aisle{display:block;color:var(--accent2);font-weight:700;font-size:13px;letter-spacing:.02em;background:#32271f;border:0;border-radius:8px;padding:8px 11px;margin:10px 0 3px}
+#shoppingList .shop-row{display:flex;gap:8px;align-items:center;padding:8px 4px;border-bottom:1px solid var(--border)}
+.shop-check{display:flex;gap:9px;min-width:0;flex:1;align-items:center;cursor:pointer}
+.shop-check input{width:21px;height:21px;accent-color:var(--accent);flex:none}
+.shop-item-text{display:flex;align-items:center;gap:10px;justify-content:space-between;flex:1;min-width:0}
+.shop-item-text strong{font-size:13px;overflow-wrap:anywhere}
+.shop-item-text small{color:var(--accent2);font-size:13px;text-align:right;flex:none}
+.shop-row.done .shop-item-text{opacity:.55;text-decoration:line-through}
+.shop-delete{width:37px;height:37px;flex:none;border:1px solid var(--border);border-radius:9px;color:var(--muted);background:#262a2d;font-size:21px}
+.shop-delete:hover{border-color:var(--accent);color:var(--accent2)}
+.shop-manual{padding:12px;border:1px solid var(--border);border-radius:12px;background:var(--panel2);margin:7px 0 16px}
+.shop-manual h3,.shop-share h3{font-size:14px;margin:0 0 8px}
+.shop-manual-fields{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(0,.65fr) minmax(0,.8fr) auto;gap:6px;align-items:center}
+.shop-manual-fields input,.shop-manual-fields select{width:100%;min-width:0;border:1px solid #495154;border-radius:8px;color:var(--text);background:#16191c;font-size:13px;padding:9px 8px;min-height:42px}
+.shop-manual small{display:block;color:var(--muted);font-size:11px;margin-top:6px}
+.shop-share-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.shop-share-grid .btn{min-height:44px;font-size:12px;white-space:normal}
+.shop-footer{display:flex;gap:9px;justify-content:space-between}
+#catalogShopping{color:var(--accent2);border-color:#79573d}
+#catalogShopCount{margin-left:4px}
+#chefDialog.recipe-assistant[open]{position:fixed;inset:12px 12px 12px auto;margin:0;width:min(440px,calc(100vw - 24px));height:calc(100dvh - 24px);max-height:calc(100dvh - 24px);z-index:90;box-shadow:0 12px 50px #000b;border-color:#805b42}
+#chefDialog.recipe-assistant .chef-chat-head{padding:10px 12px}
+#chefDialog.recipe-assistant .chef-chat-head h2{font-size:17px}
+#chefDialog.recipe-assistant .chef-avatar{width:42px;height:42px}
+#chefDialog.recipe-assistant .chef-chat-body{padding:12px}
+#chefDialog.recipe-assistant .chef-composer{padding:10px 12px}
+#chefDialog.recipe-assistant .chef-results{grid-template-columns:1fr}
+#chefDialog.recipe-assistant .chef-chat-mode{font-size:11px}
+#chefDialog.recipe-assistant .chef-local-note{font-size:10px}
+#chefDialog.recipe-assistant #chefRecipeContext{padding:9px 12px}
+#chefDialog.recipe-assistant #chefRecipeSuggestions{overflow-x:auto;flex-wrap:nowrap}
+#chefDialog.recipe-assistant #chefRecipeSuggestions .chef-suggestion{flex:none}
+@media(min-width:1050px){
+ body.chef-recipe-open #recipePage{width:calc(100% - 464px);max-width:calc(100% - 464px);margin-left:0;margin-right:auto;padding-left:22px;padding-right:15px}
+ body.chef-recipe-open #recipePage .recipe-hero.has-photo{grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:10px;padding:13px;min-height:0}
+ body.chef-recipe-open #recipePage .recipe-info h1{font-size:clamp(25px,3vw,40px)}
+ body.chef-recipe-open #recipePage .content-grid{grid-template-columns:1fr}
+ body.chef-recipe-open #recipePage .nutri-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ body.chef-recipe-open #recipePage .hero-buttons{flex-wrap:wrap}
+ body.chef-recipe-open #recipePage .hero-buttons .btn{min-width:0;font-size:12px;padding:10px 9px}
+ body.chef-recipe-open #recipePage .recipe-extra-actions .btn{font-size:12px;padding:9px 10px}
+ body.chef-recipe-open .top{width:calc(100% - 464px);max-width:calc(100% - 464px);margin-left:0;margin-right:auto;padding-left:22px;padding-right:15px}
+}
+@media(max-width:1049px){
+ #chefDialog.recipe-assistant[open]{inset:auto 6px 6px 6px;width:calc(100% - 12px);height:min(58dvh,520px);max-height:calc(100dvh - 12px);border-radius:15px}
+ body.chef-recipe-open #recipePage{padding-bottom:calc(min(58dvh,520px) + 35px)}
+ body.chef-recipe-open .mobile-bar{display:none!important}
+ #chefDialog.recipe-assistant .chef-chat-head{padding:7px 10px}
+ #chefDialog.recipe-assistant .chef-avatar{width:32px;height:32px}
+ #chefDialog.recipe-assistant .chef-chat-body{padding:8px}
+ #chefDialog.recipe-assistant .chef-composer{padding:7px 10px}
+ #chefDialog.recipe-assistant .chef-voice-status{font-size:10px}
+}
+@media(max-width:680px){
+ #shoppingDialog{width:calc(100% - 12px);max-height:calc(100dvh - 12px);border-radius:15px}
+ #shoppingDialog .dialog-body{padding:12px}
+ .shop-manual-fields{grid-template-columns:minmax(0,1fr) minmax(0,.7fr) minmax(0,.8fr)}
+ #shopManualName{grid-column:1/-1}
+ .shop-share-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .shop-item-text{align-items:flex-start;flex-direction:column;gap:2px}
+ .shop-item-text small{text-align:left}
+ .catalog-tools{flex-wrap:wrap}
+ .catalog-tools #recipeSearch{flex-basis:100%}
+ .catalog-tools #catalogShopping,.catalog-tools #favoriteFilter{flex:1}
+}
+#atlasPrintShopping{display:none}
+@media print{
+ body.atlas-printing-shopping{margin:0!important;padding:0!important;background:white!important;color:#141414!important;overflow:visible!important}
+ body.atlas-printing-shopping>*:not(#atlasPrintShopping){display:none!important}
+ body.atlas-printing-shopping #atlasPrintShopping{display:block!important;background:white!important;color:#141414!important;font:12pt/1.5 Arial,sans-serif!important;padding:0!important}
+ #atlasPrintShopping h1{font:700 19pt/1.2 Arial,sans-serif!important;margin:0 0 7mm}
+ #atlasPrintShopping h2{font:700 13pt/1.2 Arial,sans-serif!important;margin:4mm 0 1mm;break-after:avoid;border-bottom:1px solid #aaa}
+ #atlasPrintShopping ul{list-style:none;padding:0;margin:0}
+ #atlasPrintShopping li{break-inside:avoid;padding:1mm 0}
+}
+
 </style>
 </head>
 <body>
@@ -230,7 +316,7 @@ button.review-badge:hover{border-color:var(--accent)}
 </header>
 <main class="wrap catalog" id="catalog">
 <section class="catalog-hero"><div class="catalog-hero-copy"><h1>Les recettes ATLAS</h1><p>725 recettes maison, dont 100 nouvelles recettes de pâtes, pizzas et focaccias.</p><div class="catalog-stats"><strong>725</strong><span>recettes</span><strong>18</strong><span>catégories</span><strong>725</strong><span>illustrées</span></div><div class="chef-entry"><button type="button" class="btn primary" id="chefOpen">Parler à l’assistant culinaire ATLAS</button><small>Que puis-je cuisiner pour toi ?</small></div></div><div class="catalog-visual"><img id="catalogChef" alt="Assistant culinaire ATLAS Sport et Nutrition"></div></section>
-<div class="catalog-tools"><label class="sr-only" for="recipeSearch">Rechercher une recette</label><input id="recipeSearch" type="search" placeholder="Rechercher une recette, un ingrédient…" autocomplete="off"><button type="button" class="btn secondary" id="favoriteFilter" aria-pressed="false">♡ Favoris</button></div>
+<div class="catalog-tools"><label class="sr-only" for="recipeSearch">Rechercher une recette</label><input id="recipeSearch" type="search" placeholder="Rechercher une recette, un ingrédient…" autocomplete="off"><button type="button" class="btn secondary" id="favoriteFilter" aria-pressed="false">♡ Favoris</button><button type="button" class="btn secondary" id="catalogShopping">▤ Mes courses <span id="catalogShopCount">0</span></button></div>
  <div class="review-toolbar">
    <div class="review-filter-wrap"><label for="reviewFilter">Validation culinaire</label><select class="review-select" id="reviewFilter"><option value="all">Tous les statuts</option><option value="tested">Recettes testées</option><option value="untested">À tester</option><option value="improve">À améliorer</option><option value="approved">Approuvées</option></select></div>
    <button type="button" class="btn secondary" id="reviewBackupOpen">Sauvegarde des avis</button>
@@ -273,7 +359,7 @@ button.review-badge:hover{border-color:var(--accent)}
     <div class="panel-title"><h2>Ingrédients</h2><div class="serving"><button type="button" id="minus" aria-label="Diminuer les portions">−</button><span class="num" id="portion">4</span><span class="serving-label" id="portionLabel">personnes</span><button type="button" id="plus" aria-label="Augmenter les portions">+</button></div></div>
     <div class="ingredient-progress"><span>Coche ce que tu as déjà</span><span id="checkedCount">0 / 10</span></div><div class="progress-track"><span id="ingredientProgress"></span></div>
     <ul class="ingredients" id="ingredients"></ul>
-    <div class="list-actions"><button type="button" class="btn secondary" id="addShopping">Ajouter les manquants aux courses</button><button type="button" class="quiet" id="uncheck">Tout décocher</button></div>
+    <div class="list-actions"><button type="button" class="btn secondary" id="addShopping">Ajouter les manquants à mes courses</button><button type="button" class="quiet" id="uncheck">Tout décocher</button></div>
    </div>
   </section>
   <div>
@@ -305,10 +391,17 @@ button.review-badge:hover{border-color:var(--accent)}
  <div class="dialog-foot"><button type="button" class="btn secondary" id="prevStep">← Précédent</button><button type="button" class="btn primary" id="nextStep">Suivant →</button></div>
 </dialog>
 <dialog id="shoppingDialog" aria-labelledby="shoppingTitle">
- <div class="dialog-head"><h2 id="shoppingTitle">Ma liste de courses</h2><button type="button" class="x" id="closeShopping" aria-label="Fermer la liste de courses">×</button></div>
- <div class="dialog-body"><p class="dialog-note" id="shoppingInfo">Liste de cette recette, conservée sur cet appareil.</p><ul class="shopping-list" id="shoppingList"></ul><div class="shopping-buttons"><button type="button" class="btn secondary" id="copyShopping">Copier</button><button type="button" class="btn secondary" id="downloadShopping">Télécharger (.txt)</button><button type="button" class="btn" id="clearShopping">Vider</button></div></div>
- <div class="dialog-foot"><button type="button" class="btn primary" id="closeShopping2">Terminé</button></div>
+ <div class="dialog-head"><div><h2 id="shoppingTitle">Ma liste de courses</h2><p id="shoppingSummary" class="shop-summary"></p></div><button type="button" class="x" id="closeShopping" aria-label="Fermer la liste de courses">×</button></div>
+ <div class="dialog-body shop-dialog-body">
+ <p class="dialog-note" id="shoppingInfo">Liste générale conservée sur cet appareil.</p>
+ <details id="shoppingSourceBox" class="shop-sources" hidden><summary>Recettes ajoutées · gérer les contributions</summary><ul id="shoppingSources"></ul></details>
+ <ul class="shopping-list" id="shoppingList"></ul>
+ <form id="shoppingManualForm" class="shop-manual"><h3>Ajouter un produit</h3><div class="shop-manual-fields"><label class="sr-only" for="shopManualName">Produit</label><input id="shopManualName" placeholder="Nom du produit" required maxlength="200"><label class="sr-only" for="shopManualQty">Quantité</label><input id="shopManualQty" type="number" step="any" min="0.01" placeholder="Qté"><label class="sr-only" for="shopManualUnit">Unité</label><select id="shopManualUnit"><option value="pièce">pièce(s)</option><option value="g">g</option><option value="kg">kg</option><option value="ml">ml</option><option value="l">l</option><option value="boîte">boîte</option><option value="sachet">sachet</option><option value="pot">pot</option><option value="c. à soupe">c. à soupe</option><option value="c. à café">c. à café</option></select><button class="btn secondary" type="submit">Ajouter</button></div><small>Quantité facultative : le produit sera noté « Au besoin ».</small></form>
+ <div class="shop-share"><h3>Partager les articles restant à acheter</h3><div class="shop-share-grid"><button type="button" class="btn primary" id="whatsAppShopping">WhatsApp</button><button type="button" class="btn secondary" id="mailShopping">E-mail</button><button type="button" class="btn secondary" id="shareShopping">Partager (SMS…)</button><button type="button" class="btn secondary" id="copyShopping">Copier</button><button type="button" class="btn secondary" id="downloadShopping">Télécharger (.txt)</button><button type="button" class="btn secondary" id="printShopping">Imprimer / PDF</button></div></div>
+ </div>
+ <div class="dialog-foot shop-footer"><button type="button" class="btn" id="clearShopping">Vider la liste</button><button type="button" class="btn primary" id="closeShopping2">Terminé</button></div>
 </dialog>
+
 <dialog id="reviewDialog" aria-labelledby="reviewTitle">
  <div class="dialog-head"><h2 id="reviewTitle">Mon avis culinaire</h2><button class="x" type="button" id="reviewClose" aria-label="Fermer mon avis">×</button></div>
  <div class="dialog-body">
@@ -353,7 +446,7 @@ button.review-badge:hover{border-color:var(--accent)}
 
 <dialog id="chefDialog" aria-labelledby="chefChatTitle">
  <div class="dialog-head chef-chat-head">
-  <div class="chef-chat-identity"><img class="chef-avatar" src="assets/ui/atlas-chef.webp" alt=""><div><h2 id="chefChatTitle">Assistant culinaire ATLAS</h2><span class="chef-chat-mode">Recherche dans la bibliothèque</span></div></div>
+  <div class="chef-chat-identity"><img class="chef-avatar" src="assets/ui/atlas-chef.webp" alt=""><div><h2 id="chefChatTitle">Assistant culinaire ATLAS</h2><span class="chef-chat-mode" id="chefChatMode">Recherche dans la bibliothèque</span></div></div>
   <div class="chef-chat-head-actions"><button type="button" class="btn secondary" id="chefNewChat">Nouveau</button><button type="button" class="x" id="chefClose" aria-label="Fermer l’assistant culinaire ATLAS">×</button></div>
  </div>
  <div id="chefRecipeContext" hidden><div><strong>RECETTE CONSULTÉE</strong><span id="chefContextTitle"></span></div></div>
@@ -374,6 +467,7 @@ button.review-badge:hover{border-color:var(--accent)}
 </dialog>
 
 <section id="atlasPrintRecipe" aria-hidden="true"></section>
+<section id="atlasPrintShopping" aria-hidden="true"></section>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
 'use strict';
@@ -388,7 +482,7 @@ const getFor=(id,key,defaultValue)=>{try {const v=localStorage.getItem(storagePr
 const get=(key,defaultValue)=>{try {const v=localStorage.getItem(storagePrefix+recipe.id+'.'+key);return v===null?defaultValue:JSON.parse(v)}catch{return defaultValue}};
 const save=(key,value)=>{try{localStorage.setItem(storagePrefix+recipe.id+'.'+key,JSON.stringify(value));return true}catch{return false}};
 let portions=recipe.basePortions;let checked=new Set();let favorite=!!get('favorite',false);
-let shopping=get('shopping',[]);if(!Array.isArray(shopping))shopping=[];
+
 let toastTimeout;
 function toast(message){$('toast').textContent=message;$('toast').classList.add('show');clearTimeout(toastTimeout);toastTimeout=setTimeout(()=>$('toast').classList.remove('show'),2800);}
 /* V21 — données personnelles séparées du catalogue, pour les 725 recettes. */
@@ -550,22 +644,234 @@ window.addEventListener('storage',e=>{
  function servingLabel(r,n){return n===1?(r.servingSingular||'personne'):(r.servingPlural||'personnes')}
 function quantity(item){if(item.qty===null)return item.qtyLabel||'Au goût';const scale=portions/recipe.basePortions;const amount=item.qty*scale;const f=n=>new Intl.NumberFormat('fr-FR',{maximumFractionDigits:2}).format(n);const max=item.qtyMax==null?null:item.qtyMax*scale;const unit=item.unit==='gousse'?(amount>1?'gousses':'gousse'):item.unit==='pièce'?(amount>1?'pièces':'pièce'):item.unit;return f(amount)+(max==null?'':' à '+f(max))+' '+unit}
 function renderIngredients(){const target=$('ingredients');target.replaceChildren();recipe.ingredients.forEach((item,index)=>{const li=document.createElement('li');li.className='ingredient';const label=document.createElement('label');const input=document.createElement('input');input.type='checkbox';input.checked=checked.has(index);input.addEventListener('change',()=>{if(input.checked)checked.add(index);else checked.delete(index);renderCount()});const name=document.createElement('span');name.className='name';name.textContent=item.name;if(item.detail){const detail=document.createElement('span');detail.className='detail';detail.textContent=item.detail;name.append(detail)}const qty=document.createElement('span');qty.className='qty';qty.textContent=quantity(item);label.append(input,name,qty);li.append(label);target.append(li)});$('portion').textContent=portions;$('portionLabel').textContent=servingLabel(recipe,portions);$('minus').disabled=portions===1;$('plus').disabled=portions===12;renderCount();}
-function renderCount(){$('checkedCount').textContent=checked.size+' / '+recipe.ingredients.length;$('ingredientProgress').style.width=100*checked.size/recipe.ingredients.length+'%';$('uncheck').disabled=checked.size===0;$('addShopping').disabled=checked.size===recipe.ingredients.length;}
+function renderCount(){$('checkedCount').textContent=checked.size+' / '+recipe.ingredients.length;$('ingredientProgress').style.width=100*checked.size/recipe.ingredients.length+'%';$('uncheck').disabled=checked.size===0;atlasShopSyncRecipeButton();}
 function changePortions(n){portions=Math.min(12,Math.max(1,portions+n));renderIngredients();}
 $('minus').addEventListener('click',()=>changePortions(-1));$('plus').addEventListener('click',()=>changePortions(1));$('uncheck').addEventListener('click',()=>{checked.clear();renderIngredients()});
 $('jumpIngredients').addEventListener('click',()=>$('ingredientsPanel').scrollIntoView({behavior:'smooth',block:'start'}));
 function renderSteps(){const el=$('steps');el.replaceChildren();recipe.steps.forEach((s,i)=>{const li=document.createElement('li');li.className='step';const number=document.createElement('span');number.className='step-no';number.textContent=i+1;const body=document.createElement('div');const top=document.createElement('div');top.className='step-top';const h=document.createElement('h3');h.textContent=s.title;const time=document.createElement('span');time.className='step-time';time.textContent=s.time;const p=document.createElement('p');p.textContent=s.text;top.append(h,time);body.append(top,p);li.append(number,body);el.append(li)});}
 function renderFavorite(){$('favorite').setAttribute('aria-pressed',String(favorite));$('favorite').setAttribute('aria-label',favorite?'Retirer des favoris':'Ajouter aux favoris');$('favIcon').textContent=favorite?'♥':'♡';$('favText').textContent=favorite?'Favori':'Favoris'}
 $('favorite').addEventListener('click',()=>{favorite=!favorite;const ok=save('favorite',favorite);renderFavorite();toast((favorite?'Recette mise en favori':'Recette retirée des favoris')+(ok?'':' · session uniquement'))});
-function renderShopping(){const list=$('shoppingList');list.replaceChildren();$('shopCount').textContent=shopping.length;$('copyShopping').disabled=!shopping.length;$('downloadShopping').disabled=!shopping.length;$('clearShopping').disabled=!shopping.length;if(!shopping.length){const li=document.createElement('li');li.className='shopping-empty';li.textContent='Aucun ingrédient dans la liste.';list.append(li);return}shopping.forEach((item,index)=>{const li=document.createElement('li');const content=document.createElement('span');content.textContent=item.qty+' — '+item.name;const b=document.createElement('button');b.type='button';b.textContent='×';b.setAttribute('aria-label','Retirer '+item.name);b.addEventListener('click',()=>{shopping.splice(index,1);save('shopping',shopping);renderShopping()});li.append(content,b);list.append(li)});}
-function shoppingPersist(){const persistent=save('shopping',shopping);$('shoppingInfo').textContent=persistent?'Liste de cette recette, conservée sur cet appareil.':'Liste disponible durant cette session.';renderShopping();}
-$('addShopping').addEventListener('click',()=>{shopping=recipe.ingredients.flatMap((item,i)=>checked.has(i)?[]:[{name:item.name,qty:quantity(item)}]);shoppingPersist();$('shoppingDialog').showModal();});
-$('viewShopping').addEventListener('click',()=>{renderShopping();$('shoppingDialog').showModal()});
+/* V22.3 : panier cumulatif, contributions par recette, conversions compatibles et sauvegarde locale. */
+const atlasShoppingKey='atlasNutrition.shopping.v2';
+const atlasShoppingRecipeById=new Map(recipes.map(r=>[r.id,r]));
+let atlasShopping={version:2,sources:[],manual:[],checked:{}},atlasShoppingPersistent=true;
+const atlasShopNorm=s=>String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/œ/g,'oe').replace(/æ/g,'ae').replace(/[^a-z0-9]+/g,' ').trim();
+const atlasShopKeep=new Set(['pois','noix','jus','riz','mais','sans','gras','ananas','couscous','radis','fruits','petits','gros']);
+function atlasShopNameKey(name){
+ // Conservative normalization: accents, punctuation, and ordinary plurals, but no synonym guessing.
+ let key=atlasShopNorm(name).split(' ').map(w=>w.length>3&&!atlasShopKeep.has(w)&&w.endsWith('s')?w.slice(0,-1):w).join(' ');
+ if(/^(?:oeuf|oeufs)$/.test(key))return 'oeuf';
+ if(key==='poulet blanc'||key==='blanc de poulet')return 'blanc de poulet';
+ return key;
+}
+function atlasShopUnit(input){
+ const u=atlasShopNorm(input);
+ if(['g','gr','gramme','grammes'].includes(u))return ['g',1];
+ if(['kg','kilogramme','kilogrammes'].includes(u))return ['g',1000];
+ if(['mg','milligramme','milligrammes'].includes(u))return ['g',.001];
+ if(['ml','millilitre','millilitres'].includes(u))return ['ml',1];
+ if(['cl','centilitre','centilitres'].includes(u))return ['ml',10];
+ if(['l','litre','litres'].includes(u))return ['ml',1000];
+ if(['piece','pieces','unite','unites'].includes(u))return ['pièce',1];
+ if(u==='gousse'||u==='gousses')return ['gousse',1];
+ if(u==='c a cafe'||u==='cuillere a cafe'||u==='cuilleres a cafe')return ['c. à café',1];
+ if(u==='c a soupe'||u==='cuillere a soupe'||u==='cuilleres a soupe')return ['c. à soupe',1];
+ return [String(input??'').trim()||'unité',1];
+}
+function atlasShopEntry(name,qty,unit,max=null,label=''){
+ const clean=String(name??'').trim().slice(0,200);if(!clean)return null;
+ if(qty==null||!Number.isFinite(Number(qty))||Number(qty)<=0)return {name:clean,key:atlasShopNameKey(clean),qty:null,max:null,unit:'',label:String(label||'Au besoin').slice(0,120)};
+ const [u,factor]=atlasShopUnit(unit);
+ const q=Number(qty)*factor,hi=max!=null&&Number.isFinite(Number(max))&&Number(max)>=Number(qty)?Number(max)*factor:q;
+ return {name:clean,key:atlasShopNameKey(clean),qty:q,max:hi,unit:u,label:''};
+}
+function atlasShopLegacyEntry(item){
+ // Previous versions stored the visible quantity as text. Convert only well-formed numeric entries.
+ const raw=String(item.qty??'').trim().replace(/[\u202f\u00a0]/g,' ');
+ const m=raw.match(/^([\d.,]+(?: \d{3})*)(?:\s+à\s+([\d.,]+(?: \d{3})*))?\s*(.*)$/i);
+ if(!m||/^[\/]/.test(m[3]))return atlasShopEntry(item.name,null,'',null,raw||'Au goût');
+ const n=x=>Number(x.replace(/ /g,'').replace(',','.'));
+ return atlasShopEntry(item.name,n(m[1]),m[3],m[2]?n(m[2]):null,raw);
+}
+function atlasShopSanitizeEntry(e){
+ if(!e||typeof e.name!=='string')return null;
+ return atlasShopEntry(e.name,e.qty,e.unit,e.max,e.label);
+}
+function atlasShopLoad(){
+ try{
+  const raw=localStorage.getItem(atlasShoppingKey);
+  if(raw!==null){
+   const data=JSON.parse(raw);
+   if(data?.version===2&&Array.isArray(data.sources)&&Array.isArray(data.manual)){
+    atlasShopping={version:2,sources:data.sources.filter(s=>s&&atlasShoppingRecipeById.has(s.id)&&Array.isArray(s.entries)).map(s=>({id:s.id,title:atlasShoppingRecipeById.get(s.id).title,servings:String(s.servings||'').slice(0,80),entries:s.entries.map(atlasShopSanitizeEntry).filter(Boolean)})).filter(s=>s.entries.length),manual:data.manual.map(atlasShopSanitizeEntry).filter(Boolean),checked:data.checked&&typeof data.checked==='object'?data.checked:{}};
+    return;
+   }
+   atlasShoppingPersistent=false;return; // Don't overwrite a newer or corrupt state automatically.
+  }
+  // Recover the old per-recipe lists once, without touching their original storage keys.
+  for(const r of recipes){
+   const saved=getFor(r.id,'shopping',[]);
+   if(!Array.isArray(saved)||!saved.length)continue;
+   const entries=saved.map(atlasShopLegacyEntry).filter(Boolean);
+   if(entries.length)atlasShopping.sources.push({id:r.id,title:r.title,servings:'Liste précédente',entries});
+  }
+  atlasShopPersist();
+ }catch{atlasShoppingPersistent=false}
+}
+function atlasShopPersist(){
+ if(!atlasShoppingPersistent)return false;
+ try{localStorage.setItem(atlasShoppingKey,JSON.stringify(atlasShopping));return true}catch{atlasShoppingPersistent=false;return false}
+}
+const atlasShopNumber=n=>new Intl.NumberFormat('fr-FR',{maximumFractionDigits:2}).format(n);
+function atlasShopQty(r){
+ if(r.qty==null)return r.label;
+ const converted=r.unit==='g'&&r.qty>=1000?['kg',1000]:r.unit==='ml'&&r.qty>=1000?['l',1000]:[r.unit,1];
+ const unit=converted[0],div=converted[1],a=atlasShopNumber(r.qty/div),b=atlasShopNumber(r.max/div);
+ return a+(Math.abs(r.max-r.qty)>.0001?' à '+b:'')+' '+(unit==='pièce'&&r.qty>1?'pièces':unit==='gousse'&&r.qty>1?'gousses':unit);
+}
+const atlasShopAisles=['Fruits et légumes','Boucherie et volaille','Poissons et fruits de mer','Produits frais et œufs','Épicerie salée','Épicerie sucrée','Épices et condiments','Surgelés','Autres produits'];
+function atlasShopAisle(name){
+ const n=atlasShopNorm(name);
+ if(/\b(surgele|surgeles|surgelee|surgelees)\b/.test(n))return 'Surgelés';
+ if(/\b(sel|poivre|paprika|cumin|curcuma|cannelle|muscade|curry|moutarde|vinaigre|huile|herbes|origan|thym|romarin|basilic|persil|piment|epices|sauce soja|bouillon)\b/.test(n))return 'Épices et condiments';
+ if(/\bpate a tartiner\b/.test(n))return 'Épicerie sucrée';
+ if(/\b(farine|flocon|avoine|pate|pates|riz|quinoa|semoule|boulgour|lentille|lentilles|pois chiches|haricot sec|haricots secs|chapelure|pain|tortilla|wrap|conserve|tomates concassees|coulis|passata|tomate sechee|levure|psyllium|nouille|nouilles)\b/.test(n))return 'Épicerie salée';
+ if(/\b(chocolat|cacao|sucre|miel|sirop|vanille|confiture|pate a tartiner|whey|amande|amandes|noix|noisette|noisettes|cacahuete|cacahuetes|graine|graines)\b/.test(n))return 'Épicerie sucrée';
+ if(/\b(skyr|yaourt|fromage|ricotta|mozzarella|feta|parmesan|cottage|emmental|comte|gruyere|lait|creme|beurre|oeuf|oeufs|mascarpone|chèvre|chevre)\b/.test(n))return 'Produits frais et œufs';
+ if(/\b(poulet|dinde|boeuf|veau|porc|agneau|canard|jambon|lard|bacon|chorizo|saucisse|viande)\b/.test(n))return 'Boucherie et volaille';
+ if(/\b(poisson|saumon|thon|cabillaud|crevette|crevettes|moule|moules|merlu|colin|truite|sardine|maquereau|calamar|poulpe|gambas|dorade|lotte|lieu noir)\b/.test(n))return 'Poissons et fruits de mer';
+ if(/\b(tomate|tomates|courgette|courgettes|carotte|carottes|oignon|oignons|ail|echalote|echalotes|poivron|poivrons|epinard|epinards|chou|choux|brocoli|brocolis|salade|roquette|concombre|aubergine|aubergines|champignon|champignons|pomme|pommes|poire|poires|orange|oranges|citron|citrons|banane|bananes|kiwi|figue|figues|fraise|fraises|framboise|framboises|myrtille|myrtilles|courge|butternut|potimarron|avocat|avocats|poireau|poireaux|des fruits|legume|legumes|celeri|navet|fenouil|radis|betterave|asperge|haricots verts|endive|endives)\b/.test(n))return 'Fruits et légumes';
+ return 'Autres produits';
+}
+function atlasShopKey(e){return JSON.stringify([e.key,e.qty==null?'label:'+atlasShopNorm(e.label):e.unit])}
+function atlasShopSignature(r){return r.qty==null?'label:'+atlasShopNorm(r.label):r.qty.toFixed(5)+'|'+r.max.toFixed(5)}
+function atlasShopRows(){
+ const map=new Map();
+ for(const [entries,source] of [...atlasShopping.sources.map(s=>[s.entries,s.id]),[atlasShopping.manual,'manual']]){
+  for(const e of entries){
+   const key=atlasShopKey(e);
+   if(!map.has(key))map.set(key,{...e,groupKey:key,sources:new Set(),aisle:atlasShopAisle(e.name)});
+   else if(e.qty!=null){const row=map.get(key);row.qty+=e.qty;row.max+=e.max}
+   map.get(key).sources.add(source);
+  }
+ }
+ const rows=[...map.values()];
+ for(const r of rows)r.done=atlasShopping.checked[r.groupKey]===atlasShopSignature(r);
+ return rows.sort((a,b)=>atlasShopAisles.indexOf(a.aisle)-atlasShopAisles.indexOf(b.aisle)||a.name.localeCompare(b.name,'fr'));
+}
+function atlasShopCommit(){
+ const current=atlasShopRows(),next={};for(const r of current)if(r.done)next[r.groupKey]=atlasShopSignature(r);atlasShopping.checked=next;
+ atlasShopPersist();renderShopping();
+}
+function atlasShopEl(tag,cls='',text){
+ const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n;
+}
+function atlasShopRemoveRow(row){
+ const keep=e=>atlasShopKey(e)!==row.groupKey;
+ atlasShopping.sources=atlasShopping.sources.map(s=>({...s,entries:s.entries.filter(keep)})).filter(s=>s.entries.length);
+ atlasShopping.manual=atlasShopping.manual.filter(keep);atlasShopCommit();
+}
+function atlasShopSyncRecipeButton(){
+ const included=atlasShopping.sources.some(s=>s.id===recipe.id);
+ const btn=$('addShopping');
+ btn.textContent=included?'Actualiser mes courses':'Ajouter les manquants à mes courses';
+ btn.disabled=!included&&checked.size===recipe.ingredients.length;
+}
+function renderShopping(){
+ if(!$('recipePage').hidden)atlasShopSyncRecipeButton();
+ const rows=atlasShopRows(),pending=rows.filter(r=>!r.done).length,list=$('shoppingList'),sources=$('shoppingSources');
+ list.replaceChildren();sources.replaceChildren();
+ $('shopCount').textContent=pending;$('catalogShopCount').textContent=pending;
+ $('shoppingSummary').textContent=atlasShopping.sources.length+' recette'+(atlasShopping.sources.length===1?'':'s')+' · '+pending+' article'+(pending===1?'':'s')+' restant'+(pending===1?'':'s')+' sur '+rows.length;
+ $('shoppingInfo').textContent=atlasShoppingPersistent?'Liste générale conservée sur cet appareil. Le partage transmet les articles restant à acheter.':'Sauvegarde locale indisponible : partage ou télécharge la liste avant de fermer.';
+ for(const id of ['copyShopping','downloadShopping','whatsAppShopping','mailShopping','shareShopping','printShopping'])$(id).disabled=!pending;
+ $('clearShopping').disabled=!rows.length;
+ $('shoppingSourceBox').hidden=!atlasShopping.sources.length;
+ for(const s of atlasShopping.sources){
+  const li=atlasShopEl('li','shop-source');const b=atlasShopEl('button','shop-delete','×');b.type='button';b.setAttribute('aria-label','Retirer la recette '+s.title);
+  b.addEventListener('click',()=>{atlasShopping.sources=atlasShopping.sources.filter(x=>x.id!==s.id);atlasShopCommit()});
+  const name=atlasShopEl('span','',s.title+(s.servings?' · '+s.servings:''));li.append(name,b);sources.append(li);
+ }
+ if(!rows.length){list.append(atlasShopEl('li','shopping-empty','Ta liste de courses est vide. Ajoute les ingrédients manquants de tes recettes ou un produit personnel.'));return}
+ let last='';
+ for(const row of rows){
+  if(row.aisle!==last){last=row.aisle;list.append(atlasShopEl('li','shop-aisle',last))}
+  const li=atlasShopEl('li','shop-row'+(row.done?' done':''));
+  const label=atlasShopEl('label','shop-check'),input=atlasShopEl('input');input.type='checkbox';input.checked=row.done;
+  input.addEventListener('change',()=>{if(input.checked)atlasShopping.checked[row.groupKey]=atlasShopSignature(row);else delete atlasShopping.checked[row.groupKey];atlasShopCommit()});
+  const text=atlasShopEl('span','shop-item-text');text.append(atlasShopEl('strong','',row.name),atlasShopEl('small','',atlasShopQty(row)));
+  label.append(input,text);const b=atlasShopEl('button','shop-delete','×');b.type='button';b.setAttribute('aria-label','Retirer '+row.name);b.addEventListener('click',()=>atlasShopRemoveRow(row));li.append(label,b);list.append(li);
+ }
+}
+function atlasShopAddRecipe(){
+ const r=recipe,scale=portions/r.basePortions;
+ const entries=r.ingredients.flatMap((i,index)=>{
+  if(checked.has(index))return [];
+  const e=atlasShopEntry(i.name,i.qty==null?null:i.qty*scale,i.unit,i.qtyMax==null?null:i.qtyMax*scale,i.qtyLabel||'Au goût');
+  return e?[e]:[];
+ });
+ atlasShopping.sources=atlasShopping.sources.filter(s=>s.id!==r.id);
+ if(entries.length)atlasShopping.sources.push({id:r.id,title:r.title,servings:portions+' '+servingLabel(r,portions),entries});
+ atlasShopCommit();$('shoppingDialog').showModal();
+}
+function atlasShopOpen(){renderShopping();$('shoppingDialog').showModal()}
+function shoppingText(){
+ const rows=atlasShopRows().filter(r=>!r.done);let last='',lines=['ATLAS — Ma liste de courses',''];
+ for(const r of rows){if(r.aisle!==last){last=r.aisle;lines.push('',last.toUpperCase())}lines.push('• '+atlasShopQty(r)+' — '+r.name)}
+ return lines.join('\n').replace(/\n{3,}/g,'\n\n');
+}
+async function atlasShopCopy(){
+ const text=shoppingText();
+ try{if(!navigator.clipboard?.writeText)throw Error('clipboard');await navigator.clipboard.writeText(text);$('shoppingInfo').textContent='Liste copiée. Tu peux la coller dans WhatsApp ou ta messagerie.';return true}
+ catch{const t=document.createElement('textarea');t.value=text;$('shoppingDialog').append(t);t.select();try{if(!document.execCommand('copy'))throw Error('copy');$('shoppingInfo').textContent='Liste copiée.';t.remove();return true}catch{t.remove();$('shoppingInfo').textContent='Copie indisponible : télécharge la liste.';return false}}
+}
+function atlasShopShareUrl(channel){
+ const encoded=encodeURIComponent(shoppingText());
+ return channel==='whatsapp'?'https://wa.me/?text='+encoded:'mailto:?subject='+encodeURIComponent('Ma liste de courses ATLAS')+'&body='+encoded;
+}
+function atlasShopSend(channel){
+ if(!atlasShopRows().some(r=>!r.done))return;
+ let url=atlasShopShareUrl(channel);
+ if(url.length>7000){
+  // Never send a truncated list. Keep the complete list available via copy/download.
+  $('shoppingInfo').textContent='Liste trop longue pour un lien direct. Copie ou télécharge la liste complète puis colle-la dans ta messagerie.';return
+ }
+ if(channel==='whatsapp')window.open(url,'_blank','noopener,noreferrer');
+ else window.location.href=url;
+}
+function atlasShopPrint(){
+ const root=$('atlasPrintShopping');root.replaceChildren();root.append(atlasShopEl('h1','','ATLAS — Ma liste de courses'));
+ let section=null,last='';
+ for(const row of atlasShopRows().filter(r=>!r.done)){
+  if(row.aisle!==last){last=row.aisle;root.append(atlasShopEl('h2','',last));section=atlasShopEl('ul');root.append(section)}
+  section.append(atlasShopEl('li','','□  '+atlasShopQty(row)+' — '+row.name));
+ }
+ document.body.classList.add('atlas-printing-shopping');
+ try{window.print()}catch{document.body.classList.remove('atlas-printing-shopping');$('shoppingInfo').textContent='Impression indisponible.'}
+}
+$('addShopping').addEventListener('click',atlasShopAddRecipe);
+$('viewShopping').addEventListener('click',atlasShopOpen);
+$('catalogShopping').addEventListener('click',atlasShopOpen);
 for(const id of ['closeShopping','closeShopping2'])$(id).addEventListener('click',()=>$('shoppingDialog').close());
-$('clearShopping').addEventListener('click',()=>{shopping=[];shoppingPersist()});
-function shoppingText(){return 'ATLAS — Liste de courses\n'+recipe.title+'\n\n'+shopping.map(v=>v.qty+' — '+v.name).join('\n')}
-$('copyShopping').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(shoppingText());$('shoppingInfo').textContent='Liste copiée dans le presse-papiers.'}catch{const t=document.createElement('textarea');t.value=shoppingText();$('shoppingDialog').append(t);t.select();try{const ok=document.execCommand('copy');if(!ok)throw Error('copy');$('shoppingInfo').textContent='Liste copiée dans le presse-papiers.'}catch{$('shoppingInfo').textContent='Copie indisponible : utilise Télécharger.'}t.remove()}})
+$('clearShopping').addEventListener('click',()=>{if(!window.confirm('Vider toute la liste générale de courses ?'))return;atlasShopping.sources=[];atlasShopping.manual=[];atlasShopping.checked={};atlasShopCommit()});
+$('shoppingManualForm').addEventListener('submit',e=>{
+ e.preventDefault();const name=$('shopManualName').value.trim(),raw=$('shopManualQty').value.trim(),qty=raw===''?null:Number(raw.replace(',','.'));
+ if(!name||qty!=null&&(!Number.isFinite(qty)||qty<=0))return;
+ const entry=atlasShopEntry(name,qty,$('shopManualUnit').value,null,'Au besoin');if(!entry)return;
+ atlasShopping.manual.push(entry);$('shopManualName').value='';$('shopManualQty').value='';atlasShopCommit();
+});
+$('copyShopping').addEventListener('click',atlasShopCopy);
 $('downloadShopping').addEventListener('click',()=>{const url=URL.createObjectURL(new Blob([shoppingText()],{type:'text/plain;charset=utf-8'}));let a=document.createElement('a');a.href=url;a.download='ATLAS_liste_courses.txt';$('shoppingDialog').append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000)});
+$('whatsAppShopping').addEventListener('click',()=>atlasShopSend('whatsapp'));
+$('mailShopping').addEventListener('click',()=>atlasShopSend('mail'));
+$('shareShopping').addEventListener('click',async()=>{
+ if(!navigator.share){const copied=await atlasShopCopy();$('shoppingInfo').textContent=copied?'Partage système indisponible. Liste copiée ; colle-la dans ta messagerie ou utilise WhatsApp / e-mail.':'Partage système indisponible. Utilise WhatsApp, e-mail ou Télécharger.';return}
+ try{await navigator.share({title:'Ma liste de courses ATLAS',text:shoppingText()});$('shoppingInfo').textContent='Liste transmise au menu de partage.'}catch(e){if(e.name!=='AbortError')$('shoppingInfo').textContent='Partage indisponible. Utilise WhatsApp, e-mail ou Copier.'}
+});
+$('printShopping').addEventListener('click',atlasShopPrint);
+window.addEventListener('afterprint',()=>document.body.classList.remove('atlas-printing-shopping'));
+atlasShopLoad();renderShopping();
+
 let activeStep=0;let wakeLock=null;
 function cancelVoice(){if('speechSynthesis' in window){try{speechSynthesis.cancel()}catch{}}}
 function renderGuide(){const s=recipe.steps[activeStep];$('guideNumber').textContent='Étape '+(activeStep+1)+' / '+recipe.steps.length;$('guidePortions').textContent=portions+' '+servingLabel(recipe,portions);$('guideProgress').style.width=100*(activeStep+1)/recipe.steps.length+'%';$('guideTime').textContent=s.time;$('guideStepTitle').textContent=s.title;$('guideStepText').textContent=s.text;$('prevStep').disabled=activeStep===0;$('nextStep').textContent=activeStep===recipe.steps.length-1?'Terminer ✓':'Suivant →';$('guideMessage').textContent='';const list=$('guideIngredients');list.replaceChildren();for(const item of recipe.ingredients){const li=document.createElement('li');li.textContent=quantity(item)+' — '+item.name;list.append(li)}$('readStep').disabled=!('speechSynthesis' in window);$('readStep').textContent='♪  Lire l’étape';}
@@ -642,8 +948,9 @@ function renderCatalog(){
 $('catalogMore').addEventListener('click',appendCatalogPage);
 function updateMetric(id,value,unit){const node=$(id);if(value==null){node.textContent='—';return}node.textContent='~'+fmt(value)+' ';const span=document.createElement('span');span.textContent=unit;node.append(span)}
 function openRecipe(r){
+ chefCloseForNavigation();
  stopCatalogObserver();
- recipe=r;portions=r.basePortions;checked=new Set();favorite=!!get('favorite',false);shopping=get('shopping',[]);if(!Array.isArray(shopping))shopping=[];
+ recipe=r;portions=r.basePortions;checked=new Set();favorite=!!get('favorite',false);
  const picture=photoAssets[r.id];$('recipePhotoBox').hidden=!picture;$('recipeHero').classList.toggle('has-photo',!!picture);
  if(picture){$('recipePhoto').decoding='async';$('recipePhoto').width=960;$('recipePhoto').height=720;$('recipePhoto').src=picture;$('recipePhoto').alt=r.imageAlt;$('imageTag').textContent='Illustration du plat';}
  else{$('recipePhoto').removeAttribute('src');$('recipePhoto').alt='';$('imageTag').textContent='Photo à venir';}
@@ -656,10 +963,10 @@ function openRecipe(r){
  $('glycemicText').textContent='Adaptation ATLAS : '+r.glycemicApproach+(r.legacyOriginal?(r.nutrition.kcal==null?' Valeurs nutritionnelles historiques à calculer.':r.nutrition.status==='historical_source_estimate'?' Repères indicatifs repris de la fiche d’origine, non vérifiés.':' Estimations historiques génériques non validées, hors ingrédients facultatifs.'):' Estimations nutritionnelles génériques non validées.');
  $('stepCount').textContent=r.steps.length+' étapes';$('chefText').textContent=r.chefTip;$('chefText').style.whiteSpace=r.legacyOriginal?'pre-line':'';$('allergenText').textContent=(r.allergens.length?r.allergens.join(' · ')+'. ':'Aucun allergène identifié dans les ingrédients de base. ')+r.allergenNote;
  const v=$('variantsList');v.replaceChildren();for(const t of r.variants){const li=document.createElement('li');li.textContent=t;v.append(li)}
- $('shoppingInfo').textContent='Liste de cette recette, conservée sur cet appareil.';
+ 
  $('catalog').hidden=true;$('recipePage').hidden=false;$('recipeActions').hidden=false;renderIngredients();renderSteps();renderFavorite();renderShopping();renderReviewTrigger();window.scrollTo(0,0);syncMobileCook();
 }
-function openCatalog(){cancelVoice();$('recipePhoto').removeAttribute('src');$('recipePage').hidden=true;$('recipeActions').hidden=true;$('catalog').hidden=false;renderCatalog();window.scrollTo(0,0);syncMobileCook()}
+function openCatalog(){chefCloseForNavigation();cancelVoice();$('recipePhoto').removeAttribute('src');$('recipePage').hidden=true;$('recipeActions').hidden=true;$('catalog').hidden=false;renderCatalog();window.scrollTo(0,0);syncMobileCook()}
 $('recipeSearch').addEventListener('input',renderCatalog);$('favoriteFilter').addEventListener('click',()=>{favoritesOnly=!favoritesOnly;renderCatalog()});$('backCatalog').addEventListener('click',openCatalog);
 /* Chef ATLAS V22 : recherche déterministe. Aucun serveur, aucun appel réseau. */
 const chefNormalize=s=>String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/œ/g,'oe').replace(/æ/g,'ae').replace(/[^a-z0-9]+/g,' ').trim();
@@ -917,18 +1224,19 @@ function chefAppend(role,message,result=null){
 function chefWelcome(){
  chefVoiceCancel();
  $('chefMessages').replaceChildren();chefMessageCount=0;chefPrevious=null;
+ if(chefContextRecipe){chefAppend('assistant','Nous sommes sur « '+chefContextRecipe.title+' ». Je reste à côté de ta fiche. Que souhaites-tu savoir sur les ingrédients, les quantités, la préparation ou les variantes ?');return}
  chefAppend('assistant','Bonjour ! Que puis-je cuisiner pour toi ?\nIndique-moi un ou plusieurs ingrédients, un type de plat ou un temps de préparation. Tu peux aussi me demander tes favoris et tes recettes approuvées.\nExemple : « Des recettes avec des pois chiches, sans fromage ».');
 }
 function chefOpen(){
- chefSyncContext();
+ chefSyncContext();chefSwitchThread();
  if(!chefMessageCount)chefWelcome();
- $('chefDialog').showModal();$('chefMessages').scrollTop=$('chefMessages').scrollHeight;
+ chefOpenPresentation();
 }
 function chefAsk(input){
  const q=String(input??'').trim().slice(0,400);if(!q)return;
  chefVoiceCancel();
  $('chefQuestion').value='';chefAppend('user',q);
- const answer=chefContextAnswer(q)||chefParse(q,chefPrevious);
+ const answer=chefContextRecipe?chefRecipeLocalAnswer(q):chefParse(q,chefPrevious);
  if(answer.kind==='results'){
   chefPrevious=answer.criteria;
   const n=answer.rows.length;
@@ -1135,11 +1443,76 @@ function atlasBuildPrintRecipe(){
  allergy.append(atlasPrintNode('h2','','Allergènes à connaître'),atlasPrintNode('p','',$('allergenText').textContent));root.append(allergy);
  root.append(atlasPrintNode('p','atlas-print-footer','ATLAS Nutrition · Recette '+r.id+' · Quantités adaptées au nombre de portions affiché ; la préparation reste celle de la fiche.'));
 }
-function atlasPreparePrint(){if($('recipePage').hidden)return false;atlasBuildPrintRecipe();document.body.classList.add('atlas-printing-recipe');return true}
+function atlasPreparePrint(){if($('recipePage').hidden||document.body.classList.contains('atlas-printing-shopping'))return false;atlasBuildPrintRecipe();document.body.classList.add('atlas-printing-recipe');return true}
 function atlasClearPrint(){document.body.classList.remove('atlas-printing-recipe')}
 $('printRecipe').addEventListener('click',()=>{if(!atlasPreparePrint())return;try{window.print()}catch{atlasClearPrint();toast('Impression indisponible dans ce navigateur.')}});
 window.addEventListener('beforeprint',()=>{if(!$('recipePage').hidden)atlasPreparePrint()});
 window.addEventListener('afterprint',atlasClearPrint);
+
+/* V22.3 : conversation catalogue et discussions propres à chacune des recettes. */
+let chefThreadKey=null;
+const chefThreads=new Map();
+function chefSaveThread(){
+ if(chefThreadKey===null)return;
+ chefThreads.set(chefThreadKey,{nodes:Array.from($('chefMessages').children),count:chefMessageCount,previous:chefPrevious,draft:$('chefQuestion').value});
+ // Conversation histories stay in memory; cap cached recipe threads to limit resource usage.
+ if(chefThreads.size>26){for(const k of chefThreads.keys())if(k!=='catalog'&&k!==chefThreadKey){chefThreads.delete(k);break}}
+}
+function chefSwitchThread(){
+ const key=chefContextRecipe?'recipe:'+chefContextRecipe.id:'catalog';
+ if(chefThreadKey===key)return;
+ chefVoiceCancel();chefSaveThread();chefThreadKey=key;
+ const cached=chefThreads.get(key);
+ if(cached){
+  $('chefMessages').replaceChildren(...cached.nodes);chefMessageCount=cached.count;chefPrevious=cached.previous;$('chefQuestion').value=cached.draft;
+ }else{
+  $('chefQuestion').value='';chefWelcome();
+ }
+}
+function chefOpenPresentation(){
+ const dlg=$('chefDialog'),inRecipe=!!chefContextRecipe;
+ dlg.classList.toggle('recipe-assistant',inRecipe);
+ document.body.classList.toggle('chef-recipe-open',inRecipe);
+ $('chefSuggestions').hidden=inRecipe;
+ $('chefChatMode').textContent=inRecipe?'Discussion sur cette recette':'Recherche dans la bibliothèque';
+ $('chefQuestion').placeholder=inRecipe?'Que souhaites-tu savoir sur cette recette ?':'Que puis-je cuisiner pour toi ?';
+ if(!dlg.open){
+  if(inRecipe&&typeof dlg.show==='function')dlg.show();else dlg.showModal();
+ }
+ if(inRecipe)dlg.setAttribute('aria-modal','false');else dlg.removeAttribute('aria-modal');
+ $('chefMessages').scrollTop=$('chefMessages').scrollHeight;
+}
+function chefCloseForNavigation(){
+ const dlg=$('chefDialog');
+ if(dlg.open)dlg.close();
+ document.body.classList.remove('chef-recipe-open');
+}
+$('chefDialog').addEventListener('close',()=>{
+ if($('chefDialog').open)return;
+ chefSaveThread();
+ document.body.classList.remove('chef-recipe-open');
+ $('chefDialog').classList.remove('recipe-assistant');
+});
+function chefRecipeLocalAnswer(q){
+ const direct=chefContextAnswer(q);if(direct)return direct;
+ const r=chefContextRecipe,n=chefNormalize(q);
+ if(/\b(allerg\w*|intoler\w*|diabet\w*|maladie|traitement|grossesse|enceinte)\b|\bsans (?:gluten|lactose)\b/.test(n)){
+  return {kind:'context',text:'Allergènes indiqués dans la fiche : '+(r.allergens.length?r.allergens.join(' · '):'aucun identifié dans les ingrédients de base')+'. '+r.allergenNote+' Je ne peux pas garantir l’absence de traces ou l’adaptation à un régime médical.'};
+ }
+ if(/\b(calories?|kcal|proteines?|glucides?|lipides?|fibres?|nutrition|nutritionnelles?)\b/.test(n)){
+  const fields=[['Énergie',r.nutrition.kcal,'kcal'],['Protéines',r.nutrition.protein,'g'],['Glucides',r.nutrition.carbs,'g'],['Lipides',r.nutrition.fat,'g'],['Fibres',r.nutrition.fiber,'g']];
+  return {kind:'context',text:'Repères '+(r.nutrition.basis||'par portion')+' de « '+r.title+' » :\n'+fields.map(([name,value,u])=>name+' : '+(value==null?'à calculer':'≈ '+fmt(value)+' '+u)).join('\n')+'\nValeurs indicatives non validées. IG du plat non mesuré.'};
+ }
+ if(/\b(?:temps|duree|minutes?|cuisson|combien de temps)\b/.test(n)){
+  return {kind:'context',text:'Pour « '+r.title+' » : '+[...$('recipeMeta').children].map(el=>el.textContent).join(' · ')+'.'};
+ }
+ if(/\b(?:combien|quantite|grammes?|dose)\b/.test(n)){
+  const tokens=chefTokens(n).filter(t=>!chefFill.has(t)&&!['quantite','dose','gramme'].includes(t));
+  const matches=r.ingredients.filter(i=>tokens.length&&tokens.every(t=>chefTokens(i.name).includes(t)));
+  if(matches.length)return {kind:'context',text:'Pour '+portions+' '+servingLabel(r,portions)+' :\n'+matches.map(i=>quantity(i)+' — '+i.name).join('\n')};
+ }
+ return {kind:'context',text:'Je suis ici pour t’aider avec « '+r.title+' ». Demande-moi ses ingrédients, ses quantités, sa préparation, ses variantes déjà prévues ou ses valeurs nutritionnelles. Pour rechercher d’autres recettes, reviens au catalogue : ta discussion de recherche y est conservée.'};
+}
 
 $('catalogChef').src=document.querySelector('.chef-photo img').src;
 renderCatalog();
