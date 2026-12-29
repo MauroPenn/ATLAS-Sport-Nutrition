@@ -1,23 +1,26 @@
-ATLAS SPORT & NUTRITION — V22.5
-725 recettes illustrées · 18 catégories
+ATLAS SPORT & NUTRITION — V22.5.1
+725 recettes illustrées · correctif du dialogue de planification
 
-PLANIFICATEUR DE REPAS
-- Mes menus : menu flexible ou planning par jours. Les deux vues partagent les mêmes préparations et quantités.
-- Choisir le nombre de personnes (1 à 12), le nombre de repas (1 à 21) et le type de repas. Par défaut : 2 personnes, 7 dîners.
-- Ajouter des envies, préciser le nombre de repas par envie, ou laisser l'assistant proposer des plats du catalogue. Ex. soupe 3 repas, pizza 1, pâtes 2, quiche 1. Pour 2 personnes, la soupe représente 6 portions à préparer.
-- Garder, remplacer, retirer, ou ouvrir les recettes proposées. Le bouton Ajouter à mes menus est disponible dans les fiches. Le planning permet de déplacer chaque repas et échange les places si une case est occupée. Les quantités restent calculées par préparation.
-- Commandes de l'assistant : « Fais-moi mes menus pour la semaine », « Je veux de la soupe et une pizza », « Trois soirs », « Prépare 7 repas pour 2 personnes », « Garde tout », « Génère mes courses ». Dans le chat, Mes menus permet d'afficher le plan et ses propositions.
-- Le planificateur fonctionne par règles locales et sélection dans la bibliothèque, sans IA générative connectée. Certaines phrases peuvent nécessiter une reformulation ou les contrôles visibles. Les propositions ne sont pas un programme nutritionnel personnalisé. La sauvegarde est locale au navigateur, sans synchronisation entre appareils.
-- Nouveau menu conserve les courses déjà ajoutées.
-
-COURSES
-- Générer mes courses ajoute uniquement les préparations gardées. Une nouvelle génération du même menu remplace ses contributions, sans effacer les contributions provenant de fiches individuelles ou de produits manuels. Si tu modifies les menus, régénère les courses pour mettre la liste à jour.
-- Cocher les produits déjà disponibles ou achetés. Bouton Stock : quantité disponible dans l'unité indiquée, déduite automatiquement du total. Seul le reste à acheter est partagé. Les unités incompatibles et les quantités non chiffrées restent distinctes.
-- Les contributions de menus et les stocks sont sauvegardés localement. WhatsApp et e-mail restent disponibles avec l'envoi confirmé par l'utilisateur.
-
-MISE À JOUR DEPUIS V22.4
+MISE À JOUR DEPUIS V22.5
 1. Extraire cette archive dans le dossier nutrition de ton dépôt ATLAS-Sport-Nutrition.
 2. Remplacer index.html et LISEZ-MOI.txt ; conserver le dossier assets et tous les catalogues JSON.
-3. Dans GitHub Desktop, saisir : ATLAS Nutrition V22.5 - Planificateur de repas
-4. Commit to main, puis Push origin. Attendre le déploiement GitHub Pages et actualiser la page.
-Cette archive est une mise à jour différentielle. Les 725 recettes et les images restent inchangées.
+3. Dans GitHub Desktop, saisir : ATLAS Nutrition V22.5.1 - Dialogue naturel des menus
+4. Commit to main, puis Push origin. Attendre le déploiement GitHub Pages et actualiser la page (Ctrl+F5 sur PC).
+Les recettes, illustrations, avis, favoris et données de courses ne sont pas modifiés par l'installation.
+
+NOUVEAUTÉS
+- L'assistant distingue le nombre de jours (1 à 7), les moments de repas (petit-déjeuner, déjeuner, dîner et combinaisons) et le nombre de personnes (1 à 12).
+- Il sépare le nombre total de repas des nombres de répétitions par préparation. Il demande seulement les informations nécessaires et conserve les réponses.
+- Le texte dicté peut atteindre 1200 caractères, avec des réponses telles que « au moins trois repas », « le reste », ou des raccourcis cliquables.
+- Le calendrier place les préparations dans les moments choisis. Le mode flexible reste disponible ; les quantités se calculent par nombre de repas et de personnes.
+- Les petits-déjeuners, déjeuners ou dîners peuvent être ajoutés au menu sans changer les propositions des autres moments. Le bouton « Garde tout » approuve les propositions ; les courses se génèrent ensuite comme en V22.5.
+- En cas de plat non trouvé, proposer un autre intitulé ou demander une autre idée ; aucune recette inventée.
+
+TEST CONSEILLÉ SUR PC
+Si l'ancien essai a enregistré des envies incorrectes, ouvre Mes menus > Assistant > Repartir de zéro. Les courses déjà générées restent dans leur liste.
+Dicte :
+« Cette semaine je veux manger du poulet façon couscous, je voudrais aussi manger des pâtes avec une sauce à la crème, ça c'est pour les repas du midi, prépare-moi les quantités pour les 7 repas pour deux personnes. »
+Réponds « au moins trois repas », puis « le reste ».
+Résultat attendu : 7 déjeuners, 6 portions de couscous poulet et 8 portions de pâtes à la crème (recette existante choisie dans le catalogue).
+Autre test : « Préparer mes menus », « cinq jours », « midi et soir », « deux personnes ». Résultat : 10 repas.
+La dictée dépend du navigateur ; les règles locales ne constituent pas une IA générative générale. Certaines formulations peuvent encore nécessiter une clarification. Les tests de logique sont automatisés, la validation de la dictée réelle et de l'affichage sur tes appareils reste à faire.
