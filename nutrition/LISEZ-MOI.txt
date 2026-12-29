@@ -1,24 +1,21 @@
-ATLAS SPORT & NUTRITION — V22.3
+ATLAS SPORT & NUTRITION — V22.4
 725 recettes illustrées · 18 catégories
 
-LISTE GÉNÉRALE DE COURSES
-- Accessible au catalogue (Mes courses) et dans chaque fiche. Coche les ingrédients que tu as déjà, puis ajoute les manquants.
-- La liste cumule les ingrédients de toutes les recettes ajoutées. Une nouvelle addition de la même recette actualise sa contribution (nombre de portions et ingrédients manquants), sans doublon de recette.
-- Les quantités d'un même ingrédient sont additionnées si les unités sont compatibles : g/kg, ml/cl/l, pièces etc. Les noms ou formes différents et les unités incompatibles restent séparés ; les quantités non chiffrées restent explicites. Le classement par rayon est indicatif.
-- Déplie « Recettes ajoutées » pour retirer la contribution d'une recette. Tu peux aussi ajouter des produits personnels, retirer une ligne, cocher les articles achetés ou vider la liste.
-- Les listes de courses de l'ancienne version sont importées la première fois sans supprimer les sauvegardes d'origine. Le panier général est sauvegardé localement sur chaque appareil ; il n'est pas synchronisé automatiquement.
-- Les boutons de partage transmettent les articles non cochés, classés par rayon. WhatsApp ouvre une conversation à choisir (Web/Desktop ou téléphone), e-mail prépare un message dans la messagerie configurée. L'utilisateur choisit le destinataire et confirme l'envoi. Le partage système (SMS, etc.) dépend de l'appareil et du navigateur. Les listes très longues restent exportables par copie ou fichier .txt. Impression / PDF disponible.
-- Pour préparer les courses sur PC et les récupérer sur ton téléphone, envoie-toi la liste via WhatsApp Web (compte associé), ou par e-mail.
+NAVIGATION INTUITIVE
+- Trois accès permanents : Recettes, Assistant culinaire et Mes courses.
+- Dans une fiche, l'assistant reste dédié à la recette. « Autres recettes » permet de revenir directement à la recherche générale et à sa discussion. Le bouton « Dernière recette » dans l'assistant général retrouve la fiche consultée.
+- Les portions et ingrédients cochés de chaque fiche sont mémorisés pendant la session. Les favoris, avis et la liste de courses restent sauvegardés comme avant.
+- Depuis la recherche ou une fiche : le bouton Mes courses ouvre la liste. « Autres recettes » dans les courses revient à la recherche générale ; « Terminé » revient au contexte précédent. Si les courses ont été ouvertes depuis l'assistant, le bouton « Revenir à l’assistant » le retrouve.
+- Commandes à dire ou écrire : « Retour à l’accueil », « Reviens à la recherche précédente », « Affiche les résultats précédents », « Je voudrais choisir une autre recette », « Montre-moi d'autres recettes de lentilles », « Ouvre ma liste de courses », « Reviens à ma dernière recette ».
+- Les commandes de navigation sont reconnues par règles locales. Certaines formulations inhabituelles nécessiteront les raccourcis visibles. La recherche d'autres recettes depuis une fiche est transférée à l'assistant général, sans modifier la fiche.
+- Les menus hebdomadaires flexibles seront développés en V22.5.
 
-ASSISTANT CULINAIRE DÉDIÉ À LA RECETTE
-- Depuis une fiche, ouvrir Assistant culinaire : un panneau non modal s'affiche à droite sur grand écran, en bas sur mobile/tablette. La fiche reste ouverte et consultable.
-- La discussion de recherche du catalogue et les discussions de recettes sont séparées (session en cours). Tu retrouves la recherche précédente au retour au catalogue.
-- Dans une recette, l'assistant répond à partir des informations de la fiche existante : ingrédients, quantités, préparation, conseils, variantes et nutrition indicative. Pas de modification automatique ni de création de recette avant les versions suivantes.
-- Dictée continue et impression des recettes conservées.
-
-MISE À JOUR DEPUIS V22.2 (GitHub Desktop)
+COURSES ET PARTAGE
+Le panier cumulatif, les anciennes listes migrées et les partages WhatsApp/e-mail déjà validés restent inchangés. WhatsApp prépare le message : sélectionner son propre nom ou un contact puis Envoyer. Partage via l'appareil (SMS selon disponibilité). Aucun envoi automatique ni synchronisation entre appareils.
+ 
+MISE À JOUR DEPUIS V22.3
 1. Extraire cette archive dans le dossier nutrition de votre dépôt ATLAS-Sport-Nutrition.
 2. Remplacer index.html et LISEZ-MOI.txt ; conserver le dossier assets et le catalogue JSON.
-3. Saisir : ATLAS Nutrition V22.3 - Courses intelligentes et assistant recette
+3. Saisir : ATLAS Nutrition V22.4 - Navigation intuitive
 4. Commit to main, puis Push origin. Attendre le déploiement GitHub Pages et actualiser la page.
-Cette archive est une mise à jour différentielle. Les 725 recettes, photos, avis et favoris restent inchangés.
+Cette archive est une mise à jour différentielle. Les 725 recettes et les images restent inchangées.
