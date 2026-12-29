@@ -1,26 +1,30 @@
-ATLAS SPORT & NUTRITION — V22.5.1
-725 recettes illustrées · correctif du dialogue de planification
+ATLAS SPORT & NUTRITION — V22.5.2
+725 recettes illustrées — Assistant conversationnel guidé
 
-MISE À JOUR DEPUIS V22.5
+MISE À JOUR DEPUIS V22.5.1
 1. Extraire cette archive dans le dossier nutrition de ton dépôt ATLAS-Sport-Nutrition.
-2. Remplacer index.html et LISEZ-MOI.txt ; conserver le dossier assets et tous les catalogues JSON.
-3. Dans GitHub Desktop, saisir : ATLAS Nutrition V22.5.1 - Dialogue naturel des menus
+   C:\Users\Admin\Documents\GitHub\ATLAS-Sport-Nutrition\nutrition
+2. Remplacer index.html et LISEZ-MOI.txt. Conserver le dossier assets et tous les catalogues JSON.
+3. Dans GitHub Desktop, saisir : ATLAS Nutrition V22.5.2 - Assistant conversationnel guide
 4. Commit to main, puis Push origin. Attendre le déploiement GitHub Pages et actualiser la page (Ctrl+F5 sur PC).
-Les recettes, illustrations, avis, favoris et données de courses ne sont pas modifiés par l'installation.
+Les recettes et illustrations d'origine sont inchangées. Les favoris, avis et listes de courses sont conservés par la mise à jour.
 
 NOUVEAUTÉS
-- L'assistant distingue le nombre de jours (1 à 7), les moments de repas (petit-déjeuner, déjeuner, dîner et combinaisons) et le nombre de personnes (1 à 12).
-- Il sépare le nombre total de repas des nombres de répétitions par préparation. Il demande seulement les informations nécessaires et conserve les réponses.
-- Le texte dicté peut atteindre 1200 caractères, avec des réponses telles que « au moins trois repas », « le reste », ou des raccourcis cliquables.
-- Le calendrier place les préparations dans les moments choisis. Le mode flexible reste disponible ; les quantités se calculent par nombre de repas et de personnes.
-- Les petits-déjeuners, déjeuners ou dîners peuvent être ajoutés au menu sans changer les propositions des autres moments. Le bouton « Garde tout » approuve les propositions ; les courses se génèrent ensuite comme en V22.5.
-- En cas de plat non trouvé, proposer un autre intitulé ou demander une autre idée ; aucune recette inventée.
+- L'assistant mène les questions, une par une : déjeuners, dîners ou les deux ; leur nombre ; nombre de personnes ; nombre de recettes différentes ; envies ; répartition des repas.
+- Le midi est traité avant le soir lorsque les deux sont sélectionnés. Les boutons permettent de répondre sans clavier ; la dictée reste disponible.
+- Les petits-déjeuners, collations, gâteaux et desserts sont des compléments facultatifs et indépendants.
+- La sélection se fait dans les 725 recettes existantes. On peut consulter les fiches, demander d'autres recettes, remplacer une proposition ou revoir les choix.
+- Validation par groupe de préparations ; quantités calculées selon les répétitions et le nombre de personnes ; modes flexible et calendrier conservés.
+- Toutes les préparations validées peuvent alimenter une liste de courses commune. Les éléments déjà disponibles peuvent être décochés.
 
 TEST CONSEILLÉ SUR PC
-Si l'ancien essai a enregistré des envies incorrectes, ouvre Mes menus > Assistant > Repartir de zéro. Les courses déjà générées restent dans leur liste.
-Dicte :
-« Cette semaine je veux manger du poulet façon couscous, je voudrais aussi manger des pâtes avec une sauce à la crème, ça c'est pour les repas du midi, prépare-moi les quantités pour les 7 repas pour deux personnes. »
-Réponds « au moins trois repas », puis « le reste ».
-Résultat attendu : 7 déjeuners, 6 portions de couscous poulet et 8 portions de pâtes à la crème (recette existante choisie dans le catalogue).
-Autre test : « Préparer mes menus », « cinq jours », « midi et soir », « deux personnes ». Résultat : 10 repas.
-La dictée dépend du navigateur ; les règles locales ne constituent pas une IA générative générale. Certaines formulations peuvent encore nécessiter une clarification. Les tests de logique sont automatisés, la validation de la dictée réelle et de l'affichage sur tes appareils reste à faire.
+Mes menus > Assistant. Si une ancienne planification de test est incorrecte, utiliser Repartir de zéro (réinitialise le menu, pas la liste de courses existante).
+Choisir Déjeuners, 6, 2 personnes, 3 recettes différentes.
+Indiquer : pâtes, poulet, légumes.
+Choisir « Répartir les envies », puis la répartition proposée.
+Vérifier : 6 déjeuners, 3 recettes pour 2 déjeuners chacune = 4 portions par recette.
+Valider, ajouter si souhaité un complément, puis consulter Mes menus et générer les courses.
+En mode « Les deux », vérifier que la discussion sur les dîners commence après validation des déjeuners.
+
+L'assistant fonctionne avec des règles locales et ne constitue pas une IA générative générale.
+Les tests automatisés valident la logique et les données. La dictée réelle et le rendu sur tes appareils restent à vérifier.

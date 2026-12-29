@@ -383,6 +383,13 @@ button.review-badge:hover{border-color:var(--accent)}
 .plan-wish label{width:125px;max-width:100%}
 @media(max-width:680px){.plan-settings{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
+/* V22.5.2 — dialogue guidé et compléments séparés */
+.plan-manual-settings{margin:12px 0}.plan-manual-settings summary,.plan-panel details>summary{cursor:pointer;color:var(--text);font-weight:650;font-size:13px;padding:8px 0}
+.plan-manual-settings .plan-settings{margin-top:8px}.plan-extra-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:24px;padding-top:20px;border-top:1px solid #3c4145}.plan-extra-head h2{margin:0}
+.guide-result-grid{display:grid;gap:9px}.guide-result-card{display:grid;grid-template-columns:88px minmax(0,1fr);gap:10px;border:1px solid #41464a;border-radius:10px;padding:8px;background:#1a1e21;align-items:start}.guide-result-card img{width:100%;aspect-ratio:4/3;object-fit:contain;border-radius:7px}.guide-result-card strong{font-size:13px;line-height:1.35}.guide-card-sub{font-size:12px;color:#ffb77f;margin:6px 0}.guide-card-actions{display:flex;gap:5px;flex-wrap:wrap}.guide-card-actions .btn{min-height:32px;font-size:11px;padding:5px 8px}
+.plan-quick-replies{max-height:140px;overflow:auto;align-content:start}.plan-quick-replies .chef-suggestion{white-space:normal;min-height:38px;flex:0 1 auto;padding:7px 10px}.chef-suggestion[hidden]{display:none!important}
+@media(max-width:680px){.guide-result-card{grid-template-columns:62px minmax(0,1fr)}.guide-card-actions .btn{font-size:11px}.plan-quick-replies{max-height:110px}}
+
 </style>
 </head>
 <body>
@@ -407,15 +414,15 @@ button.review-badge:hover{border-color:var(--accent)}
 <p class="catalog-note">725 recettes · 725 illustrations intégrées · catalogue entièrement illustré. Valeurs nutritionnelles provisoires à valider avec CIQUAL. Temps hors repos, sauf indication.</p>
 </main>
 <main class="wrap" id="planPage" hidden>
- <section class="panel plan-panel"><div class="plan-head"><div><h1>Mes menus</h1><p>Prépare tes repas pour la semaine, à ton rythme.</p></div><button class="btn secondary" type="button" id="planAskAssistant">Parler à l’assistant</button></div>
+ <section class="panel plan-panel"><div class="plan-head"><div><h1>Mes menus</h1><p>Prépare tes déjeuners et dîners, puis ajoute des compléments si tu le souhaites.</p></div><button class="btn secondary" type="button" id="planAskAssistant">Préparer avec l’assistant</button></div>
  <div class="plan-switch"><button type="button" class="btn secondary" id="planFlex">Menu flexible</button><button type="button" class="btn secondary" id="planCalendarMode">Planning par jours</button></div>
- <div class="plan-settings"><label>Semaine du<input type="date" id="planWeek"></label><label>Jours à prévoir<input id="planDaysCount" type="number" min="1" max="7" value="7"></label><label>Personnes<input type="number" id="planPeople" min="1" max="12" value="2"></label><label>Nombre de repas<input type="number" id="planTarget" min="1" max="21" value="7"></label><label>Type de repas<select id="planMealType"><option value="diner">Dîners</option><option value="dejeuner">Déjeuners</option><option value="matin">Petits-déjeuners</option><option value="matinMidi">Petits-déjeuners + déjeuners</option><option value="matinSoir">Petits-déjeuners + dîners</option><option value="midiSoir">Déjeuners + dîners</option><option value="mixte">Tous les repas</option></select></label></div>
- <div id="planScopeSummary" class="plan-muted"></div><div class="plan-summary" id="planSummary" aria-live="polite"></div></section>
- <section class="panel plan-panel"><h2>Mes envies</h2><p class="plan-muted">Une soupe pour 3 repas, une pizza… ou laisse l’assistant choisir.</p>
+ <details class="plan-manual-settings"><summary>Réglages manuels du planning</summary><div class="plan-settings"><label>Semaine du<input type="date" id="planWeek"></label><label>Jours à prévoir<input id="planDaysCount" type="number" min="1" max="7" value="7"></label><label>Personnes<input type="number" id="planPeople" min="1" max="12" value="2"></label><label>Nombre de repas<input type="number" id="planTarget" min="1" max="21" value="7"></label><label>Type de repas<select id="planMealType"><option value="diner">Dîners</option><option value="dejeuner">Déjeuners</option><option value="matin">Petits-déjeuners</option><option value="matinMidi">Petits-déjeuners + déjeuners</option><option value="matinSoir">Petits-déjeuners + dîners</option><option value="midiSoir">Déjeuners + dîners</option><option value="mixte">Tous les repas</option></select></label></div>
+ </details><div id="planScopeSummary" class="plan-muted"></div><div class="plan-summary" id="planSummary" aria-live="polite"></div></section>
+ <section class="panel plan-panel"><details><summary>Choisir des recettes manuellement</summary><h2>Mes envies</h2><p class="plan-muted">Une soupe pour 3 repas, une pizza… ou laisse l’assistant choisir.</p>
  <form id="planWishForm" class="plan-wish-form"><label>Plat ou ingrédient<input id="planWishName" required maxlength="120" placeholder="Ex. velouté de tomates"></label><label>Moment du repas<select id="planWishType"><option value="">Automatique</option><option value="matin">Petit-déjeuner</option><option value="dejeuner">Déjeuner</option><option value="diner">Dîner</option></select></label><label>Nombre de repas<input id="planWishCount" type="number" min="1" max="21" placeholder="À préciser"></label><button class="btn secondary" type="submit">Ajouter</button></form>
- <div id="planWishes"></div><div class="plan-actions"><button type="button" class="btn primary" id="planPropose">Proposer mes repas</button><button type="button" class="btn secondary" id="planBrowse">Choisir dans les recettes</button></div><p id="planStatus" role="status" aria-live="polite"></p></section>
+ <div id="planWishes"></div><div class="plan-actions"><button type="button" class="btn primary" id="planPropose">Proposer mes repas</button><button type="button" class="btn secondary" id="planBrowse">Choisir dans les recettes</button></div></details><p id="planStatus" role="status" aria-live="polite"></p></section>
  <section class="panel plan-panel" id="planCalendar" hidden><h2>Planning de la semaine</h2><p class="plan-muted">Choisis le jour et le moment de chaque repas. Les portions restent regroupées par préparation.</p><div id="planDays" class="plan-days"></div></section>
- <section class="panel plan-panel"><div class="plan-head"><h2>Mes préparations</h2><button class="btn secondary" type="button" id="planValidateAll">Garder toutes les propositions</button></div><div id="planGroups"></div><div class="plan-actions"><button type="button" class="btn primary" id="planGenerateShopping">Générer mes courses</button><button type="button" class="btn secondary" id="planReset">Nouveau menu</button></div><p class="plan-muted">Seuls les repas gardés sont ajoutés aux courses. Tu peux ensuite retirer ce que tu as déjà ou indiquer ton stock.</p></section>
+ <section class="panel plan-panel"><div class="plan-head"><h2>Mes repas principaux</h2><button class="btn secondary" type="button" id="planValidateAll">Garder toutes les propositions</button></div><div id="planGroups"></div><div class="plan-extra-head"><h2>Préparations complémentaires</h2><button class="btn secondary" type="button" id="planAskExtras">Ajouter des compléments</button></div><p class="plan-muted">Petits-déjeuners, collations et desserts · facultatifs</p><div id="planExtraGroups"></div><div class="plan-actions"><button type="button" class="btn primary" id="planGenerateShopping">Générer mes courses</button><button type="button" class="btn secondary" id="planReset">Nouveau menu</button></div><p class="plan-muted">Seuls les repas gardés sont ajoutés aux courses. Tu peux ensuite retirer ce que tu as déjà ou indiquer ton stock.</p></section>
 </main>
 
 <main class="wrap" id="recipePage" hidden>
@@ -543,7 +550,7 @@ button.review-badge:hover{border-color:var(--accent)}
 <div class="chef-chat-body" id="chefMessages" role="log" aria-live="polite" aria-label="Conversation avec l’assistant culinaire"></div>
  <div class="chef-composer">
   <div id="chefRecipeSuggestions" hidden><button type="button" class="chef-suggestion" id="chefRecipeIngredients">Ingrédients de cette recette</button><button type="button" class="chef-suggestion" id="chefRecipeVariants">Variantes possibles</button><button type="button" class="chef-suggestion" id="chefRecipeTip">Conseil culinaire</button></div>
- <div id="chefPlanSuggestions" hidden><button type="button" class="chef-suggestion" id="planChatPropose">Préparer mes menus</button><button type="button" class="chef-suggestion" id="planChatRestart">Repartir de zéro</button><div id="planQuickReplies" class="plan-quick-replies"></div></div><div class="chef-suggestions" id="chefSuggestions" aria-label="Exemples de questions">
+ <div id="chefPlanSuggestions" hidden><button type="button" class="chef-suggestion" id="planChatPropose">Préparer mes menus</button><button type="button" class="chef-suggestion" id="planChatRestart">Repartir de zéro</button><button type="button" class="chef-suggestion" id="planChatBack" hidden>← Question précédente</button><div id="planQuickReplies" class="plan-quick-replies"></div></div><div class="chef-suggestions" id="chefSuggestions" aria-label="Exemples de questions">
    <button type="button" class="chef-suggestion" id="chefSuggestPasta">Recettes avec des pâtes</button>
    <button type="button" class="chef-suggestion" id="chefSuggestChickpeas">Recettes aux pois chiches</button>
    <button type="button" class="chef-suggestion" id="chefSuggestQuick">Poulet en moins de 30 min</button>
@@ -1331,6 +1338,7 @@ function chefOpen(){
  chefSyncContext();chefSwitchThread();
  if(!chefMessageCount)chefWelcome();
  chefOpenPresentation();atlasRefreshNav();
+ if(chefContextPlan)guideRestoreControls();
 }
 function chefAsk(input,skipNav=false){
  const q=String(input??'').trim().slice(0,1200);if(!q)return;
@@ -1578,7 +1586,7 @@ function chefOpenPresentation(){
  document.body.classList.toggle('chef-recipe-open',inRecipe);
  $('chefSuggestions').hidden=inRecipe||chefContextPlan;$('chefPlanSuggestions').hidden=!chefContextPlan;
  $('chefChatMode').textContent=chefContextPlan?'Planification des repas':inRecipe?'Discussion sur cette recette':'Recherche dans la bibliothèque';
- $('chefQuestion').placeholder=chefContextPlan?'Que veux-tu manger cette semaine ?':inRecipe?'Que souhaites-tu savoir sur cette recette ?':'Que puis-je cuisiner pour toi ?';
+ $('chefQuestion').placeholder=chefContextPlan?'Réponds à la question…':inRecipe?'Que souhaites-tu savoir sur cette recette ?':'Que puis-je cuisiner pour toi ?';
  if(!dlg.open){
   if(inRecipe&&typeof dlg.show==='function')dlg.show();else dlg.showModal();
  }
@@ -1716,7 +1724,7 @@ function atlasHandleNavIntent(q){
  chefVoiceCancel();$('chefQuestion').value='';
  if(intent.type==='planAdd'){planAddCurrent();return true}
  if(intent.type==='planOpen'){openPlan();return true}
- if(intent.type==='planRequest'){openPlan();chefOpen();chefAsk(q,true);return true}
+ if(intent.type==='planRequest'){openPlan();chefOpen();return true}
  if(intent.type==='shopping')atlasNavOpenShopping();
  else if(intent.type==='catalog')atlasGoCatalog(false);
  else if(intent.type==='all')atlasGoCatalog(false,true);
@@ -1744,23 +1752,24 @@ const planDays=['Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi','Dimanche
 const planInt=(n,min,max,fallback)=>Number.isFinite(Number(n))&&String(n).trim()!==''?Math.min(max,Math.max(min,Math.trunc(Number(n)))):fallback;
 const planId=()=>Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,10);
 function planMonday(){const d=new Date();d.setDate(d.getDate()-((d.getDay()+6)%7));return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
-function planNew(){return {id:planId(),week:planMonday(),mode:'flex',people:2,target:7,mealType:'diner',wishes:[],groups:[],scope:null,chat:null}}
+function planNew(){return {id:planId(),week:planMonday(),mode:'flex',people:2,target:7,mealType:'diner',wishes:[],groups:[],scope:null,chat:null,guide:null}}
 let mealPlan=planNew(),planPersistent=true,planMessage='';
 try{const p=JSON.parse(localStorage.getItem(planKey)||'null');if(p&&typeof p.id==='string'&&Array.isArray(p.groups)&&Array.isArray(p.wishes)){
- mealPlan={...planNew(),...p,people:planInt(p.people,1,12,2),target:planInt(p.target,1,21,7),mode:p.mode==='calendar'?'calendar':'flex',mealType:['diner','dejeuner','matin','mixte','midiSoir','matinMidi','matinSoir'].includes(p.mealType)?p.mealType:'diner',
+ mealPlan={...planNew(),...p,people:planInt(p.people,1,12,2),target:planInt(p.target,0,21,7),mode:p.mode==='calendar'?'calendar':'flex',mealType:['diner','dejeuner','matin','mixte','midiSoir','matinMidi','matinSoir'].includes(p.mealType)?p.mealType:'diner',
  wishes:p.wishes.filter(w=>w&&typeof w.query==='string').slice(0,21).map(w=>({id:String(w.id||planId()),query:w.query.slice(0,120),count:w.count==null?null:planInt(w.count,1,21,1),type:['matin','dejeuner','diner'].includes(w.type)?w.type:null,min:!!w.min})),
- groups:p.groups.filter(g=>g&&atlasShoppingRecipeById.has(g.recipeId)).slice(0,21).map(g=>({id:String(g.id||planId()),recipeId:g.recipeId,people:planInt(g.people,1,12,2),repeat:planInt(g.repeat,1,21,1),approved:!!g.approved,wishId:g.wishId||null,type:['matin','dejeuner','diner'].includes(g.type)?g.type:null,slots:Array.isArray(g.slots)?g.slots:[]}))};
+ groups:p.groups.filter(g=>g&&atlasShoppingRecipeById.has(g.recipeId)).slice(0,100).map(g=>({id:String(g.id||planId()),recipeId:g.recipeId,people:planInt(g.people,1,12,2),repeat:planInt(g.repeat,1,21,1),approved:!!g.approved,wishId:g.wishId||null,type:['matin','dejeuner','diner','collation','dessert'].includes(g.type)?g.type:null,guideBlock:typeof g.guideBlock==='string'?g.guideBlock:null,guideTerms:Array.isArray(g.guideTerms)?g.guideTerms.filter(x=>typeof x==='string').slice(0,8):[],guideExclude:typeof g.guideExclude==='string'?g.guideExclude.slice(0,160):'',slots:Array.isArray(g.slots)?g.slots:[]}))};
 }}catch{planPersistent=false}
 if(mealPlan.scope){const p=mealPlan.scope;const days=planInt(p.days,1,7,7),counts=Object.fromEntries(['matin','dejeuner','diner'].map(t=>[t,planInt(p.counts?.[t],0,days,0)]));mealPlan.scope=Object.values(counts).some(Boolean)?{days,counts}:null}
-if(mealPlan.chat&&(!Array.isArray(mealPlan.chat.kinds)||typeof mealPlan.chat.stage!=='string'))mealPlan.chat=null;
-const planTotal=()=>mealPlan.groups.reduce((n,g)=>n+g.repeat,0);
+mealPlan.chat=null;
+const planTotal=()=>mealPlan.groups.filter(g=>g.type!=='collation'&&g.type!=='dessert').reduce((n,g)=>n+g.repeat,0);
+const planMainTotal=()=>mealPlan.groups.filter(g=>guideIsMain(g.type)).reduce((n,g)=>n+g.repeat,0);
 const planApproved=()=>mealPlan.groups.filter(g=>g.approved).reduce((n,g)=>n+g.repeat,0);
 function planOrder(){const order=mealPlan.mealType==='matin'?[0,1,2]:mealPlan.mealType==='dejeuner'?[1,2,0]:[2,1,0];return mealPlan.mealType==='mixte'?Array.from({length:21},(_,i)=>i):order.flatMap(t=>planDays.map((_,d)=>d*3+t))}
 function planEnsureSlots(){
- let remaining=21;const used=new Set();
- mealPlan.groups=mealPlan.groups.filter(g=>{g.repeat=Math.min(g.repeat,remaining);remaining-=g.repeat;return g.repeat>0});
- for(const g of mealPlan.groups){g.slots=g.slots.slice(0,g.repeat).map(s=>{if(Number.isInteger(s)&&s>=0&&s<21&&!used.has(s)&&(!mealPlan.scope||!g.type||(s%3===planKinds.indexOf(g.type)&&Math.floor(s/3)<mealPlan.scope.days))){used.add(s);return s}return null});while(g.slots.length<g.repeat)g.slots.push(null)}
- for(const g of mealPlan.groups)g.slots=g.slots.map(s=>{if(s!=null)return s;const preferred=mealPlan.scope&&g.type?Array.from({length:mealPlan.scope.days},(_,d)=>d*3+planKinds.indexOf(g.type)):mealPlan.mealType==='mixte'?(atlasShoppingRecipeById.get(g.recipeId)?.category==='Petits-déjeuners'?[0,1,2]:[1,2,0]).flatMap(t=>planDays.map((_,d)=>d*3+t)):planOrder();const next=preferred.find(x=>!used.has(x))??planOrder().find(x=>!used.has(x));used.add(next);return next});
+ const used=new Set(),scheduled=mealPlan.groups.filter(g=>!guideIsExtra(g.type));
+ for(const g of mealPlan.groups.filter(g=>guideIsExtra(g.type)))g.slots=[];
+ for(const g of scheduled){g.slots=g.slots.slice(0,g.repeat).map(s=>{if(Number.isInteger(s)&&s>=0&&s<21&&!used.has(s)&&(!mealPlan.scope||!g.type||(s%3===planKinds.indexOf(g.type)&&Math.floor(s/3)<mealPlan.scope.days))){used.add(s);return s}return null});while(g.slots.length<g.repeat)g.slots.push(null)}
+ for(const g of scheduled)g.slots=g.slots.map(s=>{if(s!=null)return s;const pref=g.type&&planKinds.includes(g.type)?Array.from({length:mealPlan.scope?.days||7},(_,d)=>d*3+planKinds.indexOf(g.type)):planOrder();const next=pref.find(x=>!used.has(x));if(next!=null)used.add(next);return next??null});
 }
 function planSave(){planEnsureSlots();try{localStorage.setItem(planKey,JSON.stringify(mealPlan))}catch{planPersistent=false}}
 const planEl=(tag,cls='',txt)=>atlasShopEl(tag,cls,txt);
@@ -1768,26 +1777,26 @@ function planButton(txt,fn,cls='btn secondary'){const b=planEl('button',cls,txt)
 function planNumber(label,value,min,max,callback){const l=planEl('label','',label),i=planEl('input');i.type='number';i.min=min;i.max=max;i.value=value??'';i.addEventListener('change',()=>callback(i.value));l.append(i);return l}
 function planUpdate(msg=''){planMessage=msg;planSave();planRender()}
 function planRender(){
- $('planDaysCount').value=mealPlan.scope?.days||7;$('planScopeSummary').textContent=mealPlan.scope?planScopeText():'';$('planWeek').value=mealPlan.week;$('planPeople').value=mealPlan.people;$('planTarget').value=mealPlan.target;$('planMealType').value=mealPlan.mealType;
+ $('planDaysCount').value=mealPlan.scope?.days||7;$('planScopeSummary').textContent=mealPlan.groups.length?guideTypes.map(t=>[t,guideCount(t)]).filter(([,n])=>n).map(([t,n])=>n+' '+(n===1?guideLabel(t):guidePlural(t))).join(' · '):(mealPlan.scope?planScopeText():'');$('planWeek').value=mealPlan.week;$('planPeople').value=mealPlan.people;$('planTarget').value=mealPlan.target;$('planMealType').value=mealPlan.mealType;
  $('planFlex').setAttribute('aria-pressed',String(mealPlan.mode==='flex'));$('planCalendarMode').setAttribute('aria-pressed',String(mealPlan.mode==='calendar'));$('planCalendar').hidden=mealPlan.mode!=='calendar';
- $('planSummary').textContent=planTotal()+' / '+mealPlan.target+' repas prévus · '+planApproved()+' gardés · '+mealPlan.groups.length+' préparations'+(planTotal()>mealPlan.target?' · objectif dépassé':'');
+ $('planSummary').textContent=planMainTotal()+' repas principaux prévus · '+guideCount('matin')+' petits-déjeuners · '+(guideCount('collation')+guideCount('dessert'))+' collations/desserts · '+planApproved()+' repas ou occasions gardés';
  $('planStatus').textContent=planMessage+(!planPersistent?' La sauvegarde locale est indisponible.':'');
  const wishes=$('planWishes');wishes.replaceChildren();
  for(const w of mealPlan.wishes){const row=planEl('div','plan-wish');row.append(planEl('strong','',w.query+(w.type?' · '+planKindLabels[w.type]:'')),planNumber('Repas',w.count,1,21,v=>{w.count=v.trim()===''?null:planInt(v,1,21,1);planUpdate()}),planButton('×',()=>{mealPlan.wishes=mealPlan.wishes.filter(x=>x.id!==w.id);planUpdate()}));wishes.append(row)}
- const groups=$('planGroups');groups.replaceChildren();
- if(!mealPlan.groups.length)groups.append(planEl('p','plan-muted','Aucun repas prévu. Indique tes envies ou choisis des recettes.'));
+ const groups=$('planGroups'),extras=$('planExtraGroups');groups.replaceChildren();extras.replaceChildren();
+ if(!mealPlan.groups.some(g=>guideIsMain(g.type)))groups.append(planEl('p','plan-muted','Aucun repas principal prévu. Demande à l’assistant de préparer tes menus.'));if(!mealPlan.groups.some(g=>!guideIsMain(g.type)))extras.append(planEl('p','plan-muted','Aucune préparation complémentaire. Elles sont facultatives.'));
  for(const g of mealPlan.groups){
   const r=atlasShoppingRecipeById.get(g.recipeId),card=planEl('article','plan-group'),img=planEl('img');img.src=thumbAssets[r.id]||photoAssets[r.id]||'';img.alt=r.title;img.loading='lazy';
-  const content=planEl('div');content.append(planEl('h3','',r.title),planEl('div','plan-muted',(g.type?planKindLabels[g.type]+' · ':'')+r.category+' · '+r.totalMinutes+' min · '+(g.approved?'Gardée':'Proposition')));
-  const controls=planEl('div','plan-group-controls');controls.append(planNumber('Personnes',g.people,1,12,v=>{g.people=planInt(v,1,12,g.people);planUpdate()}),planNumber('Repas',g.repeat,1,21,v=>{g.repeat=planInt(v,1,Math.max(1,21-planTotal()+g.repeat),g.repeat);planUpdate()}),planEl('span','plan-portions',g.people*g.repeat+' portions à préparer'));content.append(controls);
-  const a=planEl('div','plan-actions');a.append(planButton(g.approved?'✓ Gardée':'Garder',()=>{g.approved=!g.approved;planUpdate()},'btn secondary'+(g.approved?' plan-kept':'')),planButton('Remplacer',()=>planReplace(g)),planButton('Voir la recette',()=>planOpenRecipe(g)),planButton('Retirer',()=>{mealPlan.groups=mealPlan.groups.filter(x=>x.id!==g.id);planUpdate()}));content.append(a);card.append(img,content);groups.append(card);
+  const content=planEl('div');content.append(planEl('h3','',r.title),planEl('div','plan-muted',(g.type?guideLabel(g.type)+' · ':'')+r.category+' · '+r.totalMinutes+' min · '+(g.approved?'Gardée':'Proposition')));
+  const controls=planEl('div','plan-group-controls');controls.append(planNumber('Personnes',g.people,1,12,v=>{g.people=planInt(v,1,12,g.people);planUpdate()}),planNumber(guideIsExtra(g.type)?'Occasions':'Repas',g.repeat,1,guideIsExtra(g.type)?14:7,v=>{const room=guideIsExtra(g.type)?14:Math.max(1,7-mealPlan.groups.filter(x=>x.type===g.type&&x.id!==g.id).reduce((a,b)=>a+b.repeat,0));g.repeat=planInt(v,1,room,g.repeat);if(mealPlan.guide)guideSyncScope();planUpdate()}),planEl('span','plan-portions',g.people*g.repeat+' portions à préparer'));content.append(controls);
+  const a=planEl('div','plan-actions');a.append(planButton(g.approved?'✓ Gardée':'Garder',()=>{g.approved=!g.approved;planUpdate()},'btn secondary'+(g.approved?' plan-kept':'')),planButton('Remplacer',()=>planReplace(g)),planButton('Voir la recette',()=>planOpenRecipe(g)),planButton('Retirer',()=>{mealPlan.groups=mealPlan.groups.filter(x=>x.id!==g.id);if(mealPlan.guide)guideSyncScope();planUpdate()}));content.append(a);card.append(img,content);(guideIsMain(g.type)?groups:extras).append(card);
  }
  $('planValidateAll').disabled=!mealPlan.groups.some(g=>!g.approved);$('planGenerateShopping').disabled=!mealPlan.groups.some(g=>g.approved);
  if(mealPlan.mode==='calendar')planRenderCalendar();
 }
 function planRenderCalendar(){
  const root=$('planDays');root.replaceChildren();
- const occupied=new Map();for(const g of mealPlan.groups)g.slots.forEach((s,i)=>occupied.set(s,{g,i}));
+ const occupied=new Map();for(const g of mealPlan.groups)g.slots.forEach((s,i)=>{if(Number.isInteger(s))occupied.set(s,{g,i})});
  for(let d=0;d<7;d++){const day=planEl('div','plan-day');day.append(planEl('h3','',planDays[d]));for(let t=0;t<3;t++){const slot=d*3+t,item=occupied.get(slot),box=planEl('div','plan-slot');box.append(planEl('strong','',planTimes[t]));if(item){const {g,i}=item;box.append(planEl('span','',atlasShoppingRecipeById.get(g.recipeId).title+(g.approved?'':' · à garder')));const s=planEl('select');s.setAttribute('aria-label','Déplacer ce repas');for(let j=0;j<21;j++){if(mealPlan.scope&&g.type&&(j%3!==planKinds.indexOf(g.type)||Math.floor(j/3)>=mealPlan.scope.days)&&j!==slot)continue;const o=planEl('option','',planDays[Math.floor(j/3)]+' · '+planTimes[j%3]);o.value=j;s.append(o)}s.value=slot;s.addEventListener('change',()=>{const dest=Number(s.value),other=occupied.get(dest);if(other)other.g.slots[other.i]=slot;g.slots[i]=dest;planUpdate()});box.append(s)}else box.append(planEl('span','plan-muted',mealPlan.scope&&(d>=mealPlan.scope.days||!mealPlan.scope.counts[planKinds[t]])?'Non prévu':'—'));day.append(box)}root.append(day)}
 }
 function openPlan(){
@@ -1795,10 +1804,11 @@ function openPlan(){
 }
 function planOpenRecipe(g){openRecipe(atlasShoppingRecipeById.get(g.recipeId));portions=g.people*g.repeat;checked.clear();renderIngredients()}
 function planAddCurrent(){
- let g=mealPlan.groups.find(x=>x.recipeId===recipe.id);
- if(!g&&planTotal()>=21){openPlan();planUpdate('Le planning contient déjà 21 repas. Retire un repas avant de continuer.');return}
- if(g)g.approved=true;else mealPlan.groups.push({id:planId(),recipeId:recipe.id,people:mealPlan.people,repeat:1,approved:true,wishId:null,type:mealPlan.scope?(planScopeKinds().find(t=>mealPlan.groups.filter(x=>x.type===t).reduce((a,b)=>a+b.repeat,0)<planRoom(t))||null):null,slots:[]});
- openPlan();planUpdate('Recette ajoutée. Ajuste le nombre de repas si tu veux la cuisiner plusieurs fois.')
+ const t=recipe.category==='Petits-déjeuners'?'matin':recipe.category==='Collations'?'collation':recipe.category==='Desserts'?'dessert':mealPlan.mealType==='diner'||mealPlan.mealType==='matinSoir'?'diner':'dejeuner';
+ let g=mealPlan.groups.find(x=>x.recipeId===recipe.id&&x.type===t);
+ if(!g&&!guideIsExtra(t)&&guideCount(t)>=7){openPlan();planUpdate('Ce moment contient déjà sept repas. Retire un repas avant de continuer.');return}
+ if(g)g.approved=true;else mealPlan.groups.push({id:planId(),recipeId:recipe.id,people:mealPlan.people,repeat:1,approved:true,wishId:null,type:t,slots:[]});
+ guideSyncScope();openPlan();planUpdate('Recette ajoutée. Ajuste le nombre de repas ou d’occasions si tu veux la cuisiner plusieurs fois.')
 }
 function planPool(query='',type=null){
  if(query){
@@ -1826,7 +1836,7 @@ function planRemissing(){return mealPlan.wishes.find(w=>w.count==null)}
 function planProposeLegacy(){
  const pending=planRemissing();if(pending){planUpdate('Pour combien de repas veux-tu « '+pending.query+' » ? Indique le nombre dans Mes envies.');return false}
  if(mealPlan.wishes.reduce((n,w)=>n+w.count,0)>mealPlan.target){planUpdate('Tes envies dépassent le nombre de repas prévu. Ajuste les quantités ou augmente ton objectif.');return false}
- const approved=mealPlan.groups.filter(g=>g.approved),draft=[...approved],used=new Set(approved.map(g=>g.recipeId));let count=approved.reduce((n,g)=>n+g.repeat,0);
+ const supplements=mealPlan.groups.filter(g=>guideIsExtra(g.type)),approved=mealPlan.groups.filter(g=>g.approved&&!guideIsExtra(g.type)),draft=[...approved],used=new Set(approved.map(g=>g.recipeId));let count=approved.reduce((n,g)=>n+g.repeat,0);
  const credited=new Set();
  for(const w of mealPlan.wishes){const pool=planPool(w.query),ids=new Set(pool.map(r=>r.id));let covered=0;for(const g of approved){if(!credited.has(g.id)&&(g.wishId===w.id||ids.has(g.recipeId))){covered+=g.repeat;credited.add(g.id)}}const missing=Math.max(0,w.count-covered);if(!missing)continue;
   if(count+missing>mealPlan.target){planUpdate('Il ne reste pas assez de repas libres pour « '+w.query+' ». Ajuste les repas gardés ou l’objectif.');return false}
@@ -1835,11 +1845,11 @@ function planProposeLegacy(){
  }
  const base=planPool(),categories=[...new Set(base.map(r=>r.category))];let offset=Math.floor(Math.random()*Math.max(1,categories.length));
  while(count<mealPlan.target){const breakfastCount=draft.filter(g=>atlasShoppingRecipeById.get(g.recipeId)?.category==='Petits-déjeuners').reduce((n,g)=>n+g.repeat,0),wantBreakfast=mealPlan.mealType==='mixte'&&breakfastCount<Math.max(0,mealPlan.target-14),allowed=mealPlan.mealType==='mixte'&&!wantBreakfast?categories.filter(c=>c!=='Petits-déjeuners'):categories;const c=wantBreakfast?'Petits-déjeuners':allowed[offset++%allowed.length],r=planPick(base.filter(x=>x.category===c),used)||planPick(base,used);if(!r)break;draft.push({id:planId(),recipeId:r.id,people:mealPlan.people,repeat:1,approved:false,wishId:null,slots:[]});used.add(r.id);count++}
- mealPlan.groups=draft;planUpdate(count+' repas proposés. Garde ceux qui te plaisent, remplace les autres ou ajuste les portions.');return true
+ mealPlan.groups=[...draft,...supplements];planUpdate(count+' repas proposés. Garde ceux qui te plaisent, remplace les autres ou ajuste les portions.');return true
 }
 function planPropose(){
  if(!mealPlan.scope)return planProposeLegacy();
- const kinds=planScopeKinds(),draft=mealPlan.groups.filter(g=>g.approved||mealPlan.chat?.keepCurrent).map(g=>({...g,slots:[...g.slots]})),used=new Set(draft.map(g=>g.recipeId)),usedByType=Object.fromEntries(planKinds.map(t=>[t,0])),credited=new Set();
+ const supplements=mealPlan.groups.filter(g=>guideIsExtra(g.type)),kinds=planScopeKinds(),draft=mealPlan.groups.filter(g=>(g.approved||mealPlan.chat?.keepCurrent)&&!guideIsExtra(g.type)).map(g=>({...g,slots:[...g.slots]})),used=new Set(draft.map(g=>g.recipeId)),usedByType=Object.fromEntries(planKinds.map(t=>[t,0])),credited=new Set();
  for(const g of draft){if(!g.type)g.type=kinds.find(t=>g.slots.some(s=>s%3===planKinds.indexOf(t)))||kinds.find(t=>usedByType[t]+g.repeat<=planRoom(t))||kinds[0];usedByType[g.type]+=g.repeat;if(!kinds.includes(g.type)||usedByType[g.type]>planRoom(g.type)){planUpdate('Des repas déjà gardés dépassent le cadre choisi. Ajuste-les dans Mes menus avant de refaire les propositions.');return false}}
  for(const w of mealPlan.wishes){
   if(w.count==null){planUpdate('Combien de repas pour « '+w.query+' » ?');return false}
@@ -1851,30 +1861,20 @@ function planPropose(){
   const r=planPick(pool,used)||pool[0];draft.push({id:planId(),recipeId:r.id,people:mealPlan.people,repeat:missing,approved:false,wishId:w.id,type:t,slots:[]});used.add(r.id);usedByType[t]+=missing;
  }
  for(const t of kinds){const base=planPool('',t),categories=[...new Set(base.map(r=>r.category))];let offset=Math.floor(Math.random()*Math.max(1,categories.length));while(usedByType[t]<planRoom(t)){const c=categories[offset++%categories.length],r=planPick(base.filter(x=>x.category===c),used)||planPick(base,used)||base[0];if(!r){planUpdate('Aucune recette disponible pour '+planKindLabels[t]+'.');return false}draft.push({id:planId(),recipeId:r.id,people:mealPlan.people,repeat:1,approved:false,wishId:null,type:t,slots:[]});used.add(r.id);usedByType[t]++}}
- mealPlan.groups=draft;planUpdate(planTotal()+' repas proposés. Tu peux les garder, les remplacer ou ajuster les portions.');return true
+ mealPlan.groups=[...draft,...supplements];planUpdate(planTotal()+' repas proposés. Tu peux les garder, les remplacer ou ajuster les portions.');return true
 }
-function planReplace(g){const w=mealPlan.wishes.find(x=>x.id===g.wishId),used=new Set(mealPlan.groups.map(x=>x.recipeId)),pool=planPool(w?.query||'',g.type||null),r=planPick(pool,used);if(!r){planUpdate('Aucune autre recette trouvée pour cette envie.');return}g.recipeId=r.id;g.approved=false;planUpdate('Nouvelle proposition : '+r.title)}
+function planReplace(g){if(g.guideBlock||guideIsExtra(g.type)){if(!guideReplace(g))planUpdate('Aucune autre fiche disponible avec les mêmes envies.');return}const w=mealPlan.wishes.find(x=>x.id===g.wishId),used=new Set(mealPlan.groups.map(x=>x.recipeId)),pool=planPool(w?.query||'',g.type||null),r=planPick(pool,used);if(!r){planUpdate('Aucune autre recette trouvée pour cette envie.');return}g.recipeId=r.id;g.approved=false;planUpdate('Nouvelle proposition : '+r.title)}
 function planGenerateShopping(){
  const groups=mealPlan.groups.filter(g=>g.approved);if(!groups.length)return;
  atlasShopping.sources=atlasShopping.sources.filter(s=>s.origin!=='plan'||s.planId!==mealPlan.id);
  for(const g of groups){const r=atlasShoppingRecipeById.get(g.recipeId),servings=g.people*g.repeat,scale=servings/r.basePortions,entries=r.ingredients.map(i=>atlasShopEntry(i.name,i.qty==null?null:i.qty*scale,i.unit,i.qtyMax==null?null:i.qtyMax*scale,i.qtyLabel||'Au goût')).filter(Boolean);if(entries.length)atlasShopping.sources.push({id:'plan:'+mealPlan.id+':'+g.id,origin:'plan',planId:mealPlan.id,recipeId:r.id,title:'Menu · '+r.title,servings:servings+' '+servingLabel(r,servings),entries})}
- atlasShopCommit();planUpdate(planApproved()+' repas ajoutés aux courses. Les contributions de ce menu sont actualisées, sans doublons de régénération.');atlasNavOpenShopping()
+ atlasShopCommit();planUpdate(planApproved()+' repas ou occasions ajoutés aux courses. Les contributions de ce menu sont actualisées, sans doublons de régénération.');atlasNavOpenShopping()
 }
 function planSetPeople(v){mealPlan.people=planInt(v,1,12,mealPlan.people);for(const g of mealPlan.groups)g.people=mealPlan.people}
 /* V22.5.1 — dialogue de planification : cadre, envies, répartitions, propositions. */
 const planKinds=['matin','dejeuner','diner'];
 const planKindLabels={matin:'petit-déjeuner',dejeuner:'déjeuner',diner:'dîner'};
 const planKindPlural={matin:'petits-déjeuners',dejeuner:'déjeuners',diner:'dîners'};
-const planNumPattern='(?:[0-9]+|vingt et un|dix sept|dix huit|dix neuf|vingt|seize|quinze|quatorze|treize|douze|onze|dix|neuf|huit|sept|six|cinq|quatre|trois|deux|une|un)';
-const planReadNumber=s=>/^\d+$/.test(s)?Number(s):chefNumberWords(s);
-function planTypes(s){
- s=chefNormalize(s);const k=[];
- if(/\b(?:petits? dejeuners?|petit dej|le matin|les matins|du matin|matinee|matin)\b/.test(s)&&!/\b(?:sans|pas de|pas besoin de) (?:les? |des |de )?(?:petits? dejeuners?|matin)\b/.test(s))k.push('matin');
- if(/\b(?:midis?|dejeuners?)\b/.test(s.replace(/\bpetits? dejeuners?\b/g,''))&&!/\b(?:sans|pas de) (?:les? |des )?(?:dejeuners?|midi)\b/.test(s))k.push('dejeuner');
- if(/\b(?:soirs?|diners?|souper)\b/.test(s)&&!/\b(?:sans|pas de) (?:les? |des )?(?:diners?|soir)\b/.test(s))k.push('diner');
- if(/\b(?:tous les repas|les trois repas|les trois moments|matin midi et soir|matin midi soir)\b/.test(s))return [...planKinds];
- return k;
-}
 const planScopeKinds=()=>mealPlan.scope?planKinds.filter(t=>mealPlan.scope.counts[t]>0):mealPlan.mealType==='mixte'?[...planKinds]:mealPlan.mealType==='midiSoir'?['dejeuner','diner']:mealPlan.mealType==='matinMidi'?['matin','dejeuner']:mealPlan.mealType==='matinSoir'?['matin','diner']:[mealPlan.mealType];
 const planRoom=t=>mealPlan.scope?mealPlan.scope.counts[t]||0:mealPlan.target;
 function planScopeSet(days,kinds,total=null){
@@ -1889,161 +1889,282 @@ function planScopeText(){
  if(!mealPlan.scope)return mealPlan.target+' repas pour '+mealPlan.people+' personne'+(mealPlan.people>1?'s':'');
  const {days,counts}=mealPlan.scope;return days+' jour'+(days>1?'s':'')+' · '+planKinds.filter(t=>counts[t]).map(t=>counts[t]+' '+(counts[t]===1?planKindLabels[t]:planKindPlural[t])).join(' + ')+' · '+mealPlan.people+' personne'+(mealPlan.people>1?'s':'')
 }
-function planDialogue(){return mealPlan.chat||(mealPlan.chat={stage:'idle',days:null,kinds:[],people:null,total:null,pendingId:null})}
-function planQuick(options=[]){const root=$('planQuickReplies');root.replaceChildren();for(const txt of options)root.append(planButton(txt,()=>chefAsk(txt),'chef-suggestion'))}
-function planSay(message,options=[]){chefAppend('assistant',message);planQuick(options)}
-function planPending(stage,opts={},msg='',quick=[]){Object.assign(planDialogue(),{stage,...opts});planUpdate();planSay(msg,quick)}
-function planWelcome(){
- const d=planDialogue();
- if(d.stage!=='idle'&&d.stage!=='done'){planSay('On reprend ton menu en cours. '+(mealPlan.scope?planScopeText()+'. ':''));planNext();return}
- planSay('On prépare tes menus ensemble. Dis-moi ce que tu veux manger, sur combien de jours, pour combien de personnes. Veux-tu prévoir le midi, le soir, les deux, ou aussi le petit-déjeuner ?',['Préparer mes menus','Repartir de zéro'])
+/* V22.5.2 — questions guidées, une seule réponse attendue à la fois. */
+const guideTypes=['dejeuner','diner','matin','collation','dessert'];
+const guideLabels={dejeuner:'déjeuner',diner:'dîner',matin:'petit-déjeuner',collation:'collation',dessert:'dessert'};
+const guidePlurals={dejeuner:'déjeuners',diner:'dîners',matin:'petits-déjeuners',collation:'collations',dessert:'desserts'};
+const guideLabel=t=>guideLabels[t]||'préparation';
+const guidePlural=t=>guidePlurals[t]||'préparations';
+const guideIsExtra=t=>t==='collation'||t==='dessert';
+const guideIsMain=t=>t==='dejeuner'||t==='diner'||!t;
+const guideFoodCats={matin:['Petits-déjeuners'],collation:['Collations'],dessert:['Desserts']};
+const guideMax=t=>guideIsExtra(t)?14:7;
+const guideNum='(?:[0-9]+|quatorze|treize|douze|onze|dix|neuf|huit|sept|six|cinq|quatre|trois|deux|une|un)';
+const guideYes=n=>/^(?:oui|oui (?:bien sur|volontiers|ca me va|parfait)|ok|d accord|parfait|ca me va|c est bon|tres bien|valid[ee]|je valide|garde(?: tout| les| ces recettes)?|je garde tout|valide(?: tout| les| les propositions)?|continue|allons y)$/.test(n);
+const guideNo=n=>/^(?:non|non merci|pas maintenant|pas besoin|aucun|aucune|rien|terminer|termine|c est tout|pas de complement|sans complement|non c est bon)$/.test(n);
+const guideFree=n=>/^(?:je te laisse choisir|je te laisse faire|je te laisse decider|a toi de voir|tu choisis|choisis(?: pour moi)?|au choix|comme tu veux|surprise|surprends moi|libre|aucune envie|pas de preference|pas d envie particuliere|rien de particulier|sans preference|non|non merci|peu importe|propose moi(?: des recettes)?|fais au mieux|a toi de choisir)$/.test(n);
+function guideNumber(n,units){
+ // A number is accepted only when the current question expects a number.
+ // Other numbers in a long sentence are not guessed or inserted into a food search.
+ n=chefNormalize(n).trim();
+ const m=n.match(new RegExp('^(?:(?:oui|non|alors|finalement|plutot|en fait|je veux|je voudrais|j aimerais|je souhaiterais|je dirais|je pense|disons|on part sur|pour|nous sommes|on est|nous serons|on sera|ce sera|il en faut|mets en|fais en|je vais en faire|je prefere|au moins|environ|a peu pres|minimum|les|le|la) +)*('+guideNum+')(?: +(?:'+units+'))?(?: +(?:pour la semaine|dans la semaine|s il te plait|merci|ca suffit|minimum|en tout|au total|differents?|differentes?))?$'));
+ if(m)return /^\d+$/.test(m[1])?Number(m[1]):chefNumberWords(m[1]);
+ return null
 }
-function planCleanWish(s){
- return s.replace(/\b(?:cette semaine|la semaine prochaine|pour la semaine|sur la semaine|pour cette semaine|chaque semaine)\b/g,' ')
- .replace(/\b(?:ca c est|ce sera|c est|il s agit) pour (?:les? )?(?:repas du )?(?:midi|soir|matin|diner|dejeuner|petit dejeuner)\b/g,' ')
- .replace(/\b(?:prepare|calcule|adapte|donne|fais) (?:moi )?(?:les |des |mes )?(?:quantites|portions|menus?|planning|repas)\b.*$/g,' ')
- .replace(new RegExp('\\b(?:pour )?(?:les |ces )?'+planNumPattern+' personnes?\\b','g'),' ')
- .replace(new RegExp('\\b(?:pendant|sur|pour) '+planNumPattern+' jours?\\b','g'),' ')
- .replace(/\b(?:pour les? repas du |pour le |pour les |au |a |du |le |les )(?:midi|diners?|dejeuners?|petits? dejeuners?|matin|soir)\b/g,' ')
- .replace(/\b(?:s il te plait|merci|en fait|voila|aussi|ensuite|alors)\b/g,' ').replace(/\s+/g,' ').trim()
- .replace(/^(?:et |puis |avec |aussi )+|(?: et| puis| aussi)$/g,'').trim()
+function guideTypeReply(n){
+ const no=/^(?:non|aucun|aucune|rien|terminer|termine)$/.test(n);if(no)return [];
+ if(/^(?:les deux|deux|midi et soir|midi soir|dejeuner et diner|les repas principaux|tous les repas principaux)$/.test(n))return ['dejeuner','diner'];
+ if(/^(?:les trois|tout|tous les repas|matin midi soir|matin midi et soir)$/.test(n))return ['dejeuner','diner','matin'];
+ if(/^(?:complements? seuls?|seulement les complements?|preparations complementaires|complements?)$/.test(n))return ['extra'];
+ // Parse meal moments, never send these words to the recipe engine.
+ const k=[];if(/\b(?:petits? dejeuners?|petit dej|le matin|les matins|matin)\b/.test(n))k.push('matin');
+ if(/\b(?:midi|midis|dejeuners?)\b/.test(n.replace(/\bpetits? dejeuners?\b/g,'')))k.push('dejeuner');
+ if(/\b(?:soirs?|diners?|souper)\b/.test(n))k.push('diner');
+ if(/\b(?:collations?|gouters?|encas|snacks?)\b/.test(n))k.push('collation');
+ if(/\b(?:desserts?|gateaux?|gateau|patisseries?)\b/.test(n))k.push('dessert');
+ return guideTypes.filter(t=>k.includes(t))
 }
-function planExtract(q){
- const raw=chefNormalize(String(q).replace(/[,;\n]+/g,' zzsepzz '));let n=raw;
- const p=n.match(new RegExp('\\b('+planNumPattern+') personnes?\\b'));let people=p?planReadNumber(p[1]):null;
- const day=n.match(new RegExp('\\b(?:pendant |sur |pour |les )?('+planNumPattern+') jours?\\b'));
- const weekMention=/\b(?:cette semaine|semaine prochaine|pour la semaine|de la semaine|hebdomadaire|toute la semaine)\b/.test(n);
- let days=day?planReadNumber(day[1]):/\b(?:du lundi au vendredi|lundi a vendredi|jours ouvrables|semaine de travail)\b/.test(n)?5:weekMention?7:null;
- const explicitFrame=n.match(new RegExp('\\b(?:sur|pendant) ('+planNumPattern+') jours?\\b'))||n.match(new RegExp('\\b(?:pour )?('+planNumPattern+') jours? (?:de repas|de menus|midi|le midi|le soir|matin|pour '+planNumPattern+' personnes?)\\b'));
- if(explicitFrame){days=planReadNumber(explicitFrame[1]);n=n.replace(explicitFrame[0],explicitFrame[0].replace(new RegExp('(?:sur |pendant |pour )?'+planNumPattern+' jours?'),' ').replace(/^ de (?:repas|menus)/,' '))}
- else if(weekMention)days=7;
- let kinds=planTypes(raw),total=null;
- // Only an explicit overall meal count is a global target. Counts attached to dishes stay with their dish.
- const targetRx=new RegExp('\\b(?:(?:prepare|calcule|adapte|donne|fais|prevois|planifie|propose|veux) (?:moi )?(?:(?:les |des |mes )?(?:quantites|portions) pour )?(?:les |ces |mes )?|(?:pour|sur) (?:les|ces) )('+planNumPattern+') repas\\b');
- const target=n.match(targetRx);if(target){const after=n.slice(target.index+target[0].length);if(/^ (?:de |du |d |avec )(?!(?:la semaine|la journee|midi|soir)\b)/.test(after)){n=n.replace(target[0],target[0])}else {total=planReadNumber(target[1]);n=n.replace(target[0],' ')}}
- if(days==null&&total!=null&&kinds.length===1&&total<=7)days=total;
- const fullRequest=/\b(?:je veux|je voudrais|j aimerais|je souhaite|j ai envie|je souhaiterais|prevois|ajoute|inclu[st])\b/.test(n);
- const marker=/\b(?:je veux|je voudrais|j aimerais|je souhaite|j ai envie|je souhaiterais)(?: bien)?(?: aussi)?(?: de)?(?: manger| cuisiner| preparer)?(?: aussi)?\b|\b(?:ajoute|mets|inclu[st]|prevois)(?: moi)?\b/g;
- let fragments=[];
- if(fullRequest){const parts=n.split(marker);if(parts.length>1)fragments=parts.slice(1);else fragments=[n]}
- else if(/\b(?:avec|par exemple)\b/.test(n)&&/\b(?:menus?|repas|planning)\b/.test(n))fragments=[n.replace(/^.*?\b(?:avec|par exemple)\b/,'')];
- else if(!/\b(?:repas|menus?|planning|jours?|personnes?|semaine)\b/.test(n)&&!kinds.length)fragments=[n];
- // If a user supplies a dish and a number of repeated meals without an introductory verb.
- else if(/^(?:du |de la |des |une? |soupe|pizza|pates|poulet|quiche|couscous)/.test(n))fragments=[n];
- const wishes=[];
- for(let f of fragments){
-  // Separate explicit dish lists, but keep "avec une sauce à la crème" within the dish.
-  for(let part of f.split(/\bzzsepzz\b|\b et (?:aussi |puis )?(?=(?:du |de la |des |un |une |deux |trois |soupe|pizza|pates|quiche|lentilles))/)){
-   const localTypes=planTypes(part);let count=null,min=false;
-   // Clean global information before looking for repetitions. "3 jours" of a dish is also a repetition.
-   part=part.replace(/\b(?:ca c est|ce sera|c est) pour .*?(?=\b(?:prepare|calcule|adapte|donne|fais|prevois)\b|$)/g,' ');
-   let m=part.match(new RegExp('\\b(?:(?:pour|pendant) )?(?:(au moins|minimum|environ) )?('+planNumPattern+') (?:repas|soirs?|jours?|fois|midis?|diners?|dejeuners?)\\b'));
-   if(m){count=planReadNumber(m[2]);min=/au moins|minimum/.test(m[1]||'');part=part.replace(m[0],' ')}
-   part=planCleanWish(part);
-   if(/^(?:(?:faire|avoir|preparer|cuisiner|manger) )?(?:des |les |mes |un |une )?(?:menus?|repas|planning|semaine|quantites|portions|midi|soir|matin|dejeuners?|diners?|petits? dejeuners?|les deux|les trois|tout)$/.test(part))continue;
-   if(/^(?:pour |sur )?$/.test(part))continue;
-   if(count==null){const m=part.match(new RegExp('^('+planNumPattern+') (.+)$'));if(m){count=planReadNumber(m[1]);part=m[2]}}
-   part=part.replace(/^(?:de la |du |des |de |d |les |la |le |l |un |une )/,'').trim();
-   if(!part||/^(?:repas|jours|personnes|pour|les|mes|oui|non|merci|un peu|le reste|reste|au choix)$/.test(part)||/^(?:\d+|vingt|sept|six|cinq|quatre|trois|deux|un)(?: |$)/.test(part))continue;
-   wishes.push({query:part.slice(0,120),count:count==null?null:count,min,type:localTypes.length===1?localTypes[0]:null});
-  }
+function guideNew(){return {version:2,stage:'start',queue:[],current:null,lastPeople:null,completed:[],started:false}}
+function guideState(){if(mealPlan.guide?.version!==2||!Array.isArray(mealPlan.guide.queue))mealPlan.guide=guideNew();return mealPlan.guide}
+function guideCurrent(){return guideState().current}
+function guideBlock(){const b=guideCurrent();return b?mealPlan.groups.filter(g=>g.guideBlock===b.id):[]}
+function guideCount(t){return mealPlan.groups.filter(g=>g.type===t).reduce((a,b)=>a+b.repeat,0)}
+function guideTotals(){
+ const entries=guideTypes.map(t=>[t,mealPlan.groups.filter(g=>g.type===t&&g.approved).reduce((a,b)=>a+b.repeat,0)]).filter(([,n])=>n>0);
+ return entries.map(([t,n])=>n+' '+(n===1?guideLabel(t):guidePlural(t))).join(' · ')
+}
+function guideSyncScope(){
+ // Only meals that have a day/time slot contribute to the calendar target.
+ const counts={matin:guideCount('matin'),dejeuner:guideCount('dejeuner')+mealPlan.groups.filter(g=>!g.type).reduce((a,b)=>a+b.repeat,0),diner:guideCount('diner')};
+ for(const t of planKinds)counts[t]=Math.min(7,counts[t]);
+ const kinds=planKinds.filter(t=>counts[t]);
+ if(kinds.length){mealPlan.scope={days:7,counts};mealPlan.target=Object.values(counts).reduce((a,b)=>a+b,0);mealPlan.mealType=kinds.length===1?kinds[0]:kinds.length===2?(kinds.includes('matin')?(kinds.includes('dejeuner')?'matinMidi':'matinSoir'):'midiSoir'):'mixte'}
+ else{mealPlan.scope=null;mealPlan.target=0;mealPlan.mealType='diner'}
+}
+function guideQuick(options=[]){
+ guideState().quick=options;try{localStorage.setItem(planKey,JSON.stringify(mealPlan))}catch{}const root=$('planQuickReplies');root.replaceChildren();
+ for(const opt of options){const [label,reply]=Array.isArray(opt)?opt:[opt,opt];const b=planButton(label,()=>chefAsk(reply),'chef-suggestion');root.append(b)}
+ const stage=guideState().stage;$('planChatBack').hidden=!['count','people','variety','prefs','combine','allocation','custom','review','replace','few','replaceExisting'].includes(stage);
+ $('planChatPropose').hidden=stage!=='start'&&stage!=='done';
+ $('chefQuestion').placeholder=stage==='prefs'?'Une envie ou une liste de plats…':stage==='start'?'Réponds au choix des repas…':stage==='done'?'Que souhaites-tu faire ensuite ?':'Réponds à la question…';
+}
+function guideRestoreControls(){const d=guideState();if(Array.isArray(d.quick)&&d.quick.length)guideQuick(d.quick);else guidePrompt()}
+function guideSay(msg,opts=[]){chefAppend('assistant',msg);guideQuick(opts)}
+function guideCommit(){planSave();planRender()}
+function guideNumbers(max,preferred=[]){return [...new Set([1,...preferred.filter(x=>x>=1&&x<=max),max])].sort((a,b)=>a-b).map(n=>String(n))}
+function guideStage(stage){guideState().stage=stage;guideCommit();guidePrompt()}
+function guidePrompt(){
+ const d=guideState(),b=d.current,t=b?.type,label=guideLabel(t),plural=guidePlural(t);
+ if(d.stage==='start'){guideSay('Quels repas veux-tu organiser cette semaine ? Commençons par le midi et le soir. Les compléments restent facultatifs.',['Déjeuners','Dîners','Les deux','Compléments seuls']);return}
+ if(d.stage==='extra'){const available=['matin','collation','dessert'].filter(t=>!mealPlan.groups.some(g=>g.type===t&&g.approved));guideSay((guideTotals()?'Tes préparations gardées : '+guideTotals()+'.\n\n':'')+'Souhaites-tu ajouter des préparations complémentaires ? Elles sont indépendantes des repas du midi et du soir.',[...available.map(t=>[({matin:'Petits-déjeuners',collation:'Collations',dessert:'Gâteaux et desserts'})[t],guidePlural(t)]),'Non, terminer']);return}
+ if(d.stage==='done'){guideSay((guideTotals()?'Tout est prêt : '+guideTotals()+'.\n\n':'Aucune préparation gardée pour le moment.\n\n')+'Tu peux consulter ton menu ou générer les courses communes.',[...(planApproved()?[['Générer mes courses','Génère mes courses']]:[]),['Voir mes menus','Voir mes menus'],'Ajouter des compléments',...['dejeuner','diner'].filter(t=>!mealPlan.groups.some(g=>g.type===t&&g.approved)).map(t=>['Ajouter les '+guidePlural(t),'Ajouter les '+guidePlural(t)])]);return}
+ if(!b){d.stage='start';guidePrompt();return}
+ if(d.stage==='replaceExisting'){guideSay('Tu as déjà des '+plural+' gardés. Veux-tu les remplacer par une nouvelle sélection ? Les autres préparations resteront intactes.',['Remplacer ces '+plural,'Garder et passer']);return}
+ if(d.stage==='count'){
+  guideSay(guideIsExtra(t)?'Combien de fois souhaites-tu prévoir '+(t==='dessert'?'un dessert ou une part de gâteau':'une collation')+' ? On calculera ensuite les portions.':'Combien de '+plural+' souhaites-tu prévoir cette semaine ?',guideNumbers(guideMax(t),[2,3,5,6,7,...(guideIsExtra(t)?[10]:[])]));return}
+ if(d.stage==='people'){guideSay('Pour combien de personnes prépares-tu '+b.count+' '+(b.count===1?label:plural)+' ?'+(d.lastPeople?' Toujours '+d.lastPeople+' ?':''),[...(d.lastPeople?[['Oui, '+d.lastPeople,'Oui']]:[]),...guideNumbers(12,[2,3,4,6]).slice(0,5)]);return}
+ if(d.stage==='variety'){guideSay('Pour '+b.count+' '+plural+', combien de recettes différentes souhaites-tu ? Tu peux préparer le même plat plusieurs fois.',[...Array.from({length:Math.min(b.count,7)},(_,i)=>String(i+1)), 'Je te laisse choisir']);return}
+ if(d.stage==='prefs'){guideSay('As-tu des envies de plats ou d’ingrédients '+(t==='dejeuner'?'pour le midi':t==='diner'?'pour le soir':'pour cette préparation')+' ? Cite-les, par exemple '+(t==='matin'?'« skyr, avoine, fruits rouges »':t==='collation'?'« chocolat, amandes »':t==='dessert'?'« gâteau aux pommes »':'« pâtes, poulet, légumes »')+'. Tu peux aussi me laisser choisir.',['Je te laisse choisir']);return}
+ if(d.stage==='combine'){guideSay('J’ai noté : '+b.terms.join(' · ')+'. Veux-tu réunir ces envies dans chaque recette, ou les répartir entre différentes recettes ?',['Tout ensemble','Répartir les envies']);return}
+ if(d.stage==='few'){guideSay(b.fewMessage||'Je n’ai pas assez de fiches correspondant à tes envies.',[...(b.available>0?[['Choisir '+b.available+' recette'+(b.available>1?'s':''),'Reduire a '+b.available]]:[]),'Modifier mes envies','Je te laisse choisir']);return}
+ if(d.stage==='allocation'){
+  const selection=b.selection.map((g,i)=>(i+1)+'. '+atlasShoppingRecipeById.get(g.recipeId).title+' — '+guideEven(b.count,b.selection.length)[i]+' '+label+(guideEven(b.count,b.selection.length)[i]>1?'s':'')).join('\n');
+  guideSay('Voici '+b.selection.length+' recette'+(b.selection.length>1?'s':'')+' de notre bibliothèque :\n\n'+selection+'\n\nCette répartition te convient-elle, ou préfères-tu choisir le nombre de repas par recette ?',['Répartition proposée','Je choisis les quantités','Autres recettes']);return}
+ if(d.stage==='custom'){
+  const i=b.alloc.length,remaining=b.count-b.alloc.reduce((a,v)=>a+v,0),max=remaining-(b.selection.length-i-1);
+  guideSay('Combien de '+plural+' pour « '+atlasShoppingRecipeById.get(b.selection[i].recipeId).title+' » ? Il reste '+remaining+' à répartir, dont au moins un pour chaque recette suivante.',guideNumbers(max,[2,3,4,5]));return}
+ if(d.stage==='review'){
+  const groups=guideBlock();if(!groups.length){d.stage='allocation';guideCommit();guidePrompt();return}
+  const total=groups.reduce((sum,g)=>sum+g.repeat,0);
+  guideSay(total+' '+(total===1?label:plural)+' · '+groups.reduce((sum,g)=>sum+g.repeat*g.people,0)+' portions au total. Ces recettes te conviennent-elles ?',['Valider ces recettes','Autres recettes','Revoir mes choix','Voir mes menus',...groups.map((_,i)=>['Remplacer '+(i+1),'Remplacer recette '+(i+1)])]);
+  guideCards(groups);return}
+}
+function guideCards(groups){
+ // Cards are rendered in the actual chat and open real fiches, just like catalog results.
+ const root=$('chefMessages'),row=planEl('div','chef-message assistant'),bubble=planEl('div','chef-bubble'),grid=planEl('div','guide-result-grid');
+ groups.forEach((g,i)=>{const r=atlasShoppingRecipeById.get(g.recipeId),card=planEl('div','guide-result-card'),img=planEl('img');img.src=thumbAssets[r.id]||photoAssets[r.id];img.alt=r.title;img.loading='lazy';const body=planEl('div');body.append(planEl('strong','',String(i+1)+'. '+r.title),planEl('p','guide-card-sub',g.repeat+' '+(g.repeat===1?guideLabel(g.type):guidePlural(g.type))+' · '+g.people*g.repeat+' portions'));const actions=planEl('div','guide-card-actions');actions.append(planButton('Voir la recette',()=>{chefCloseForNavigation();planOpenRecipe(g)},'btn secondary'),planButton('Remplacer',()=>{const d=guideState(),pos=guideBlock().findIndex(x=>x.id===g.id&&x.recipeId===r.id);if(d.stage==='review'&&d.current?.id===g.guideBlock&&pos>=0)chefAsk('Remplacer recette '+(pos+1));else{guideSay('Cette proposition n’est plus celle en cours. Utilise les choix les plus récents pour modifier ton menu.');guidePrompt()}},'btn secondary'));body.append(actions);card.append(img,body);grid.append(card)});
+ bubble.append(grid);row.append(bubble);root.append(row);chefMessageCount++;while(root.children.length>32&&root.firstElementChild)root.firstElementChild.remove();root.scrollTop=root.scrollHeight
+}
+function guideNext(){
+ const d=guideState();d.current=null;
+ if(d.queue.length){const t=d.queue.shift();d.current={id:planId(),type:t,count:null,people:null,variety:null,terms:[],mode:'all',selection:[],alloc:[],avoid:[],available:0};
+  if(mealPlan.groups.some(g=>g.type===t&&g.approved)){guideStage('replaceExisting');return}
+  // Unvalidated proposals from an old draft for the same moment are superseded.
+  mealPlan.groups=mealPlan.groups.filter(g=>g.type!==t||g.approved);mealPlan.wishes=mealPlan.wishes.filter(w=>w.type!==t&&w.type);
+  guideSyncScope();guideStage('count');return
  }
- // Never interpret negative scope answers as dish names.
- return {days,people,kinds,total,wishes}
+ guideSyncScope();guideStage('extra')
 }
-function planWishLabel(w){return '« '+w.query+' »'}
-function planRemaining(t,except=null){return planRoom(t)-mealPlan.wishes.filter(w=>w.id!==except&&w.type===t&&w.count!=null).reduce((s,w)=>s+w.count,0)}
-function planFindPending(){const d=planDialogue();return mealPlan.wishes.find(w=>w.id===d.pendingId)||null}
-function planSetWishCount(w,count,min=false){
- if(!Number.isInteger(count)||count<1||count>21)return false;
- const room=planRemaining(w.type,w.id);if(count>room){planPending('count',{pendingId:w.id},'Il reste '+Math.max(0,room)+' '+(planKindPlural[w.type]||'repas')+' à répartir, et tu viens de demander '+count+' repas pour '+planWishLabel(w)+'. Tu peux choisir un nombre inférieur ou modifier les repas déjà prévus.',room>0?[String(room),'Revoir la répartition']:['Revoir la répartition']);return false}
- w.count=count;w.min=min;return true
+function guideStart(types){
+ const d=guideState();d.started=true;d.queue=guideTypes.filter(t=>types.includes(t));if(!d.queue.length){guideStage('extra');return}guideNext()
 }
-function planCountQuestion(w){
- const room=planRemaining(w.type,w.id),label=planKindPlural[w.type]||'repas';
- if(room<=0){planPending('conflict',{pendingId:w.id},'Tous les '+label+' sont déjà prévus, mais il reste ton envie de '+planWishLabel(w)+'. Veux-tu modifier une quantité ou retirer cette envie ?',['Retirer cette envie','Revoir la répartition']);return}
- const options=room===1?['1 repas']:room<=4?Array.from({length:room},(_,i)=>(i+1)+' repas'):[ '1 repas','2 repas','3 repas',room+' repas'];
- if(room>1)options.push('Le reste');
- planPending('count',{pendingId:w.id},'Pour '+planWishLabel(w)+', il reste '+room+' '+label+' à répartir. '+(room===1?'Je peux prévoir le dernier repas pour ce plat. Ça te va ?':'Combien de repas veux-tu préparer avec ce plat ?'),options)
+function guideEven(n,k){return Array.from({length:k},(_,i)=>Math.floor(n/k)+(i<n%k?1:0))}
+function guideBase(t){
+ if(guideFoodCats[t])return recipes.filter(r=>guideFoodCats[t].includes(r.category));
+ const cats=['Plats traditionnels revisités','Volailles','Poissons et fruits de mer','Soupes et veloutés','Plats végétariens','Salades composées','Pâtes et sauces','Pizzas maison','Quiches & tartes','Cakes salés & terrines','Mijoteuse','Focaccias','Bruschettas'];
+ return recipes.filter(r=>cats.includes(r.category))
 }
-function planNext(prefix=''){
- const d=planDialogue();if(!d.days){planPending('days',{},prefix+'Sur combien de jours veux-tu prévoir les repas ?', ['5 jours','7 jours']);return}
- if(!d.kinds.length){planPending('types',{},prefix+'Quels repas veux-tu prévoir ? Tu peux choisir le midi, le soir, les deux ou ajouter les petits-déjeuners.',['Midi','Soir','Midi et soir','Matin, midi et soir']);return}
- if(!d.people){planPending('people',{},prefix+'Pour combien de personnes ?', ['1 personne','2 personnes','4 personnes']);return}
- if(!planScopeSet(d.days,d.kinds,d.total)){planPending('scope',{},'Le nombre de repas ne correspond pas au nombre de jours et aux moments choisis. Pour '+d.days+' jours, je peux prévoir au maximum '+d.days*d.kinds.length+' repas pour ces moments. Que souhaites-tu ?', ['Tous ces repas','Repartir de zéro']);return}
- planSetPeople(d.people);
- let w=mealPlan.wishes.find(w=>!w.type||!d.kinds.includes(w.type));
- if(w){if(d.kinds.length===1){w.type=d.kinds[0];return planNext(prefix)}
-   if(w.type==='matin'||/\b(?:porridge|overnight|pancakes?|petit dejeuner)\b/.test(w.query)&&d.kinds.includes('matin')){if(d.kinds.includes('matin')){w.type='matin';return planNext(prefix)}}
-   planPending('wishType',{pendingId:w.id},prefix+'Tu veux '+planWishLabel(w)+' pour quel moment ?',d.kinds.map(t=>planKindLabels[t]));return}
- // Explicit numbers are checked separately, even when there are no outstanding questions.
- for(const t of d.kinds){const sum=mealPlan.wishes.filter(w=>w.type===t&&w.count!=null).reduce((n,w)=>n+w.count,0);if(sum>planRoom(t)){const last=mealPlan.wishes.filter(w=>w.type===t&&w.count!=null).at(-1);const old=last.count;last.count=null;planCountQuestion(last);return}}
- w=mealPlan.wishes.find(w=>w.count==null);
- if(w){if(prefix)planSay(prefix);planCountQuestion(w);return}
- // Resolve a recipe before proposing anything. No silent broadening of a food requirement.
- for(const w of mealPlan.wishes){if(!planPool(w.query,w.type).length){planPending('noMatch',{pendingId:w.id},'Je n’ai pas trouvé de fiche correspondant à '+planWishLabel(w)+'. On garde tes '+w.count+' repas réservés : indique un autre plat ou ingrédient, ou dis « autre idée » pour que je choisisse.', ['Autre idée','Retirer cette envie']);return}}
- if(planPropose()){d.stage='done';d.pendingId=null;d.keepCurrent=false;planUpdate(planMessage);const lines=mealPlan.groups.map(g=>'• '+atlasShoppingRecipeById.get(g.recipeId).title+' — '+planKindLabels[g.type]+' : '+g.repeat+' repas, '+g.people*g.repeat+' portions'+(g.approved?' (gardé)':'')).join('\n');
-  planSay((prefix?prefix+'\n':'')+'Voici ma proposition pour '+planScopeText()+'.\n\n'+lines+'\n\nTe convient-elle ? Tu peux garder les repas, demander une autre proposition ou ouvrir Mes menus.'+(d.kinds.length<3?' Je peux aussi prévoir les autres moments de la journée si tu le souhaites.':''), ['Garde tout','Autres propositions','Voir mes menus',...(!d.kinds.includes('matin')?['Ajouter des petits-déjeuners']:[]),...(!d.kinds.includes('dejeuner')?['Ajouter les déjeuners']:[]),...(!d.kinds.includes('diner')?['Ajouter les dîners']:[])])
- }else{d.stage='conflict';d.keepCurrent=false;planUpdate(planMessage);planSay(planMessage+' Tu peux revoir les préparations gardées ou démarrer un menu distinct.', ['Voir mes menus','Repartir de zéro'])}
+function guidePool(t,term=''){
+ const base=guideBase(t);if(!term)return base;
+ if(/^(?:fruits? rouges?|baies)$/.test(chefNormalize(term)))return base.filter(r=>r.ingredients.some(i=>/\b(?:framboises?|fraises?|myrtilles?|cassis|groseilles?|mures?|fruits? rouges?)\b/.test(chefNormalize(i.name))));
+ const ids=new Set(planPool(term,t).map(r=>r.id));return base.filter(r=>ids.has(r.id))
 }
-function planRestartChat(){
- if(mealPlan.groups.some(g=>g.approved)&&!window.confirm('Repartir de zéro pour les menus ? Les courses déjà préparées resteront dans ta liste.'))return false;
- const old=mealPlan;mealPlan={...planNew(),mode:old.mode};planDialogue();planUpdate();planQuick();return true
+function guideTerms(raw){
+ let n=chefNormalize(raw.replace(/[,;\n]+/g,' zzsepzz '));
+ n=n.replace(/^(?:(?:je veux|je voudrais|j aimerais|je souhaite|je souhaiterais|j ai envie|avec|plutot) +)(?:manger |preparer |cuisiner |avoir )?/,'').replace(/\b(?:s il te plait|merci)\b/g,'').trim();
+ // Keep compound dishes intact. Split explicit punctuation, conjunctions and article-led lists.
+ // Suffix exclusions stay global and are passed to every candidate.
+ const neg=n.match(/\b(?:sans|eviter|pas de)\b.*$/);let exclude='';if(neg){exclude=neg[0].replace(/^pas de /,'sans ').replace(/^eviter /,'sans ');n=n.slice(0,neg.index).trim().replace(/\b(?:et|mais|zzsepzz)$/,'').trim()}
+ const parts=n.split(/\bzzsepzz\b|\b(?:et|puis) (?:aussi )?(?=(?:du |de la |des |un |une |pates\b|poulet\b|legumes\b|soupe\b|pizza\b|skyr\b|flocons\b|fruits\b|champignons\b|tomates\b|riz\b))|(?<=\S) (?=(?:du |de la |des )(?!(?:creme|sauce)\b))/).map(x=>x.trim().replace(/^(?:les |des |du |de la |de l |de |d |un |une |l |la |le )/,'').trim()).filter(Boolean);
+ // For the frequent bare list 'pâtes poulet légumes', recognize independent known tokens.
+ let items=parts;if(parts.length===1&&!/\b(?:avec|au|aux|a la|facon|style|sauce)\b/.test(parts[0]||'')){
+  const ts=chefTokens(parts[0]||''),keys=[];let ok=ts.length>1;
+  for(let i=0;i<ts.length&&ok;){if(chefFill.has(ts[i])||chefStop.has(ts[i])){i++;continue}const m=chefTermAt(ts,i,'category');if(!m){ok=false;break}keys.push(ts.slice(i,i+m.n).join(' '));i+=m.n}
+  if(ok&&keys.length>1)items=keys
+ }
+ return {terms:[...new Set(items)].slice(0,8),exclude:exclude.slice(0,160)}
+}
+function guideTermRows(t,term,exclude=''){
+ const base=guidePool(t,term);if(!exclude)return base;
+ const result=chefParse(exclude,null);if(result.kind!=='results')return [];
+ const allowed=new Set(result.rows.map(r=>r.id));return base.filter(r=>allowed.has(r.id))
+}
+function guideCandidates(t,terms,mode,exclude=''){
+ const base=guideTermRows(t,'',exclude);if(!terms.length)return base;
+ const sets=terms.map(term=>new Set(guideTermRows(t,term,exclude).map(r=>r.id)));
+ return base.filter(r=>mode==='varied'?sets.some(s=>s.has(r.id)):sets.every(s=>s.has(r.id)))
+}
+function guideSelect(){
+ const b=guideCurrent(),t=b.type,n=b.variety,pools=b.terms.map(term=>guideTermRows(t,term,b.exclude||''));
+ if(pools.some(p=>!p.length)){b.available=0;b.fewMessage='Je ne trouve pas de '+guidePlural(t)+' correspondant à « '+b.terms.filter((_,i)=>!pools[i].length).join(' », « ')+' » dans la bibliothèque. Tu peux modifier tes envies ou me laisser choisir.';guideStage('few');return false}
+ const pool=guideCandidates(t,b.terms,b.mode,b.exclude||'');if(pool.length<n){b.available=Math.min(pool.length,b.count);b.fewMessage=pool.length?'Je trouve '+pool.length+' recette'+(pool.length>1?'s':'')+' différente'+(pool.length>1?'s':'')+' avec ces critères. En veux-tu '+pool.length+', ou veux-tu modifier tes envies ?':'Je ne trouve pas de recette qui réunisse exactement tes envies. Je ne les remplace pas sans ton accord.';guideStage('few');return false}
+ const used=new Set(),chosen=[],other=new Set(mealPlan.groups.filter(g=>g.guideBlock!==b.id).map(g=>g.recipeId)),avoid=new Set(b.avoid||[]);
+ const randomOrder=arr=>arr.map(r=>({r,score:4*Number(avoid.has(r.id))+2*Number(other.has(r.id))+Math.random()})).sort((a,z)=>a.score-z.score).map(x=>x.r);
+ const add=r=>{used.add(r.id);chosen.push({recipeId:r.id,terms:b.mode==='varied'?b.terms.filter((_,j)=>pools[j].some(x=>x.id===r.id)):[...b.terms]})};
+ if(b.mode==='varied'&&b.terms.length){
+  // Greedy set coverage prioritizes all listed wishes; never silently drop one.
+  const remaining=new Set(b.terms.map((_,i)=>i));
+  while(remaining.size&&chosen.length<n){
+   const ranked=randomOrder(pool.filter(r=>!used.has(r.id))).map(r=>({r,score:[...remaining].filter(j=>pools[j].some(x=>x.id===r.id)).length})).sort((a,z)=>z.score-a.score);
+   if(!ranked.length||!ranked[0].score)break;const {r}=ranked[0];add(r);for(const j of [...remaining])if(pools[j].some(x=>x.id===r.id))remaining.delete(j)
+  }
+  if(remaining.size){b.available=0;b.fewMessage='Je ne peux pas répartir toutes ces envies dans seulement '+n+' recettes différentes. Augmente le nombre de recettes avec « Retour », ou simplifie tes envies.';guideStage('few');return false}
+ }
+ for(const r of randomOrder(pool)){if(chosen.length>=n)break;if(!used.has(r.id))add(r)}
+ if(chosen.length!==n){b.available=chosen.length;b.fewMessage='Je n’ai pas assez de recettes différentes. Modifie tes envies.';guideStage('few');return false}
+ b.selection=chosen;b.alloc=[];b.avoid=[];if(n===1||n===b.count){guidePublish(guideEven(b.count,n));return true}guideStage('allocation');return true
+}
+function guidePublish(alloc){
+ const d=guideState(),b=d.current;
+ if(alloc.length!==b.selection.length||alloc.some(n=>!Number.isInteger(n)||n<1)||alloc.reduce((a,n)=>a+n,0)!==b.count){guideSay('La répartition ne correspond pas au nombre de repas demandé. Reprenons les quantités.');guideStage('allocation');return}
+ mealPlan.groups=mealPlan.groups.filter(g=>g.guideBlock!==b.id);
+ b.selection.forEach((g,i)=>mealPlan.groups.push({id:planId(),recipeId:g.recipeId,type:b.type,people:b.people,repeat:alloc[i],approved:false,wishId:null,guideBlock:b.id,guideTerms:g.terms,guideExclude:b.exclude||'',slots:[]}));
+ b.alloc=[...alloc];guideSyncScope();guideStage('review')
+}
+function guideReplace(g){
+ const terms=Array.isArray(g.guideTerms)?g.guideTerms:[],pool=guideCandidates(g.type,terms,'all',g.guideExclude||''),used=new Set(mealPlan.groups.filter(x=>x.id!==g.id).map(x=>x.recipeId));used.add(g.recipeId);
+ const r=planPick(pool,used);if(!r)return false;g.recipeId=r.id;g.approved=false;const b=guideCurrent();if(b?.id===g.guideBlock){const pos=guideBlock().findIndex(x=>x.id===g.id);if(pos>=0&&b.selection[pos])b.selection[pos].recipeId=r.id}planUpdate('Nouvelle proposition : '+r.title);return true
+}
+function guideRemoveDraft(){const b=guideCurrent();if(b){mealPlan.groups=mealPlan.groups.filter(g=>g.guideBlock!==b.id);guideSyncScope()}}
+function guideBack(){
+ const d=guideState(),b=d.current;if(!b){guideStage('start');return}
+ if(d.stage==='replaceExisting'||d.stage==='count'){d.queue=[];d.current=null;guideStage(d.completed.length?'extra':'start');return}
+ const prev={people:'count',variety:'people',prefs:'variety',combine:'prefs',allocation:'prefs',custom:'allocation',review:(b.selection.length===1||b.selection.length===b.count)?'prefs':'allocation',few:'variety'}[d.stage];
+ if(!prev){guidePrompt();return}if(d.stage==='review')guideRemoveDraft();if(d.stage==='custom')b.alloc=[];guideStage(prev)
+}
+function guideReset(){
+ if(mealPlan.groups.length&&!window.confirm('Créer un nouveau menu ? Tes courses déjà générées restent dans leur liste.'))return false;
+ const old=mealPlan;mealPlan={...planNew(),mode:old.mode};mealPlan.guide=guideNew();guideCommit();guidePrompt();return true
+}
+function planWelcome(){
+ const d=guideState();if(d.stage!=='start'&&d.stage!=='done')guideSay('On reprend là où tu en étais.');guidePrompt()
 }
 function planChat(q){
- const n=chefNormalize(q),d=planDialogue(),w=planFindPending();
- if(/\b(allerg\w*|intoler\w*|diabet\w*|grossesse|enceinte|maladie|traitement)\b/.test(n)){planSay('Je peux chercher des recettes, mais je ne peux pas garantir leur compatibilité médicale. Vérifie les ingrédients et les étiquettes.');return}
- if(/^(?:repartir de zero|on recommence|recommence|nouveau menu|recommencons|efface mes envies)$/.test(n)){if(planRestartChat())planPending('days',{},'D’accord, reprenons. Sur combien de jours veux-tu préparer tes repas ?',['5 jours','7 jours']);return}
- if(/\b(?:genere|prepare|fais|cree)\b.*\b(?:courses|liste de courses)\b/.test(n)){if(!planApproved()){planSay('Garde d’abord les repas souhaités.',['Garde tout','Voir mes menus']);return}planGenerateShopping();return}
- if(/\b(?:planning par jours|calendrier|mode calendrier)\b/.test(n)){mealPlan.mode='calendar';planUpdate();planSay('Le planning par jours est affiché.',['Voir mes menus']);return}
- if(/\b(?:menu flexible|mode flexible)\b/.test(n)){mealPlan.mode='flex';planUpdate();planSay('Le menu flexible est affiché.',['Voir mes menus']);return}
- if(/^(?:oui|ca me va|parfait|ok|d accord|garde tout|garde les|valide tout|valide les propositions|je valide|c est bon)$/.test(n)&&(d.stage==='done'||d.stage==='idle'||/^(?:garde tout|garde les|valide tout|valide les propositions)$/.test(n))&&mealPlan.groups.length){mealPlan.groups.forEach(g=>g.approved=true);planUpdate('Tous les repas sont gardés.');planSay('Parfait, tes '+planApproved()+' repas sont gardés. Je peux préparer ta liste de courses.',['Génère mes courses','Voir mes menus']);return}
- if(/^(?:voir mes menus|afficher mes menus|revoir la repartition)$/.test(n)){openPlan();return}
- if(/^(?:retirer cette envie|supprime cette envie)$/.test(n)&&w){mealPlan.wishes=mealPlan.wishes.filter(x=>x.id!==w.id);planNext('Envie retirée. ');return}
- if(d.stage==='noMatch'&&w){if(/^(?:autre idee|au choix|choisis|choisis pour moi)$/.test(n)){mealPlan.wishes=mealPlan.wishes.filter(x=>x.id!==w.id);planNext('Je choisirai une autre préparation pour compléter. ');return}
-  const parsed=planExtract(q),replacement=parsed.wishes[0]?.query||planCleanWish(n);if(replacement&&planPool(replacement,w.type).length){w.query=replacement;planNext('D’accord, je remplace cette envie. ');return}
-  planPending('noMatch',{pendingId:w.id},'Je ne trouve pas encore de fiche précise pour cette idée. Essaie un plat plus simple, par exemple « poulet aux champignons », ou laisse-moi choisir.', ['Autre idée','Retirer cette envie']);return}
- if(d.stage==='count'&&w){
-  let ans=n.match(new RegExp('^(?:(?:oui|non|alors|plutot|je veux|je voudrais|j aimerais|je dirais|disons|faisons|on part sur|en faire|pour|je pense|ce sera|fais en|mets en|je vais en faire)\\s+)*(?:(au moins|minimum|environ|a peu pres|au maximum)\\s+)?('+planNumPattern+')(?:\\s+(?:repas|soirs?|jours?|fois|midis?|diners?|dejeuners?))?(?:\\s+(?:minimum|au moins|s il te plait|merci|ca me va|du midi|du soir|le midi|le soir))?$'));
-  let v=ans?planReadNumber(ans[2]):null,min=ans&&(/au moins|minimum/.test(n));
-  if(/^(?:le reste|tout le reste|pour le reste|les autres repas|le restant|fais le reste|mets le reste|les repas restants|tous les autres|les autres)$/.test(n))v=planRemaining(w.type,w.id);
-  if(/^(?:oui|d accord|ca me va|ok)$/.test(n)&&planRemaining(w.type,w.id)===1)v=1;
-  if(v!=null){if(!planSetWishCount(w,v,min))return;planNext('Très bien, '+(min?'au moins ':'')+v+' repas pour '+planWishLabel(w)+' ('+v*mealPlan.people+' portions'+(min?' comme base':'')+'). ');return}
-  if(/^(?:non|pas maintenant|je sais pas|je ne sais pas|choisis pour moi|au choix)$/.test(n)){const v=Math.min(1,planRemaining(w.type,w.id));if(v>0&&/choisis|au choix/.test(n)){w.count=v;planNext('Je pars sur un repas pour cette envie. ');return}planCountQuestion(w);return}
+ const n=chefNormalize(q),d=guideState(),b=d.current;
+ if(/\b(allerg\w*|intoler\w*|diabet\w*|grossesse|enceinte|maladie|traitement)\b|\bsans (?:gluten|lactose)\b/.test(n)){guideSay('Je peux filtrer les ingrédients inscrits dans les fiches mais je ne peux pas garantir leur compatibilité médicale ni l’absence de traces. Vérifie les ingrédients.');guidePrompt();return}
+ if(/^(?:repartir de zero|on recommence|recommence|nouveau menu|recommencons|efface mes envies)$/.test(n)){guideReset();return}
+ if(/^(?:retour|question precedente|etape precedente|reviens en arriere|corriger la reponse|precedent)$/.test(n)){guideBack();return}
+ if(/^(?:voir mes menus|afficher mes menus|ouvre mes menus|mes menus)$/.test(n)){openPlan();return}
+ if(/\b(?:genere|prepare|fais|cree)\b.*\b(?:courses|liste de courses)\b/.test(n)){if(!planApproved()){guideSay('Valide d’abord les recettes que tu veux garder.');guidePrompt();return}planGenerateShopping();return}
+ if(/^(?:planning par jours|calendrier|mode calendrier)$/.test(n)){mealPlan.mode='calendar';planUpdate();guideSay('Le planning par jours est affiché.',['Voir mes menus']);return}
+ if(/^(?:menu flexible|mode flexible)$/.test(n)){mealPlan.mode='flex';planUpdate();guideSay('Le menu flexible est affiché.',['Voir mes menus']);return}
+ // No general food parsing except at the preference question.
+ if(d.stage==='start'){
+  if(/^(?:garde tout|valide tout|valide les propositions)$/.test(n)&&mealPlan.groups.length){mealPlan.groups.forEach(g=>g.approved=true);guideCommit();guideStage('extra');return}
+  let types=guideTypeReply(n);
+  if(types.includes('extra')){guideStage('extra');return}
+  if(types.length){guideStart(types);return}
+  guidePrompt();return
  }
- if(d.stage==='wishType'&&w){const kinds=planTypes(n).filter(t=>d.kinds.includes(t));if(kinds.length===1){w.type=kinds[0];planNext('D’accord, '+planKindLabels[w.type]+'. ');return}}
- if(d.stage==='scope'&&/^(?:tous ces repas|oui|tout)$/.test(n)){d.total=null;planNext();return}
- const correction=n.match(new RegExp('^(?:finalement|plutot|en fait|change|corrige|mets|je prefere) (?:pour )?(?:le |la |les )?('+planNumPattern+') (?:repas|soirs?|midis?|fois) (?:de |du |pour |avec )?(.+)$'));
- if(correction){const term=chefNormalize(correction[2]).replace(/^(?:le |la |les |du |de la |des )/,'');const hits=mealPlan.wishes.filter(x=>(' '+chefNormalize(x.query)+' ').includes(' '+term+' ')||(' '+term+' ').includes(' '+chefNormalize(x.query)+' '));if(hits.length===1){const chosen=hits[0];if(chosen.type){if(planSetWishCount(chosen,planReadNumber(correction[1])))planNext('D’accord, je rectifie '+planWishLabel(chosen)+'. ');return}}}
- const x=planExtract(q);
- // A new explicit planning request replaces only a broken/unvalidated draft, not meals already kept.
- if(d.stage==='idle'||(x.wishes.length&&/\b(?:cette semaine|semaine prochaine)\b/.test(n)&&d.stage!=='days'&&!mealPlan.groups.some(g=>g.approved))){
-  if(!mealPlan.groups.some(g=>g.approved)){mealPlan.wishes=[];mealPlan.groups=[];mealPlan.scope=null;d.days=null;d.kinds=[];d.people=null;d.total=null;}
+ if(d.stage==='extra'||d.stage==='done'){
+  if(d.stage==='extra'&&guideYes(n)){guideSay('Bien sûr. Lequel souhaites-tu préparer ?',['Petits-déjeuners','Collations','Gâteaux et desserts','Non, terminer']);return}
+  if(guideNo(n)||/^(?:non terminer|pas de complements|termine mes menus)$/.test(n)){guideStage('done');return}
+  if(/^(?:ajouter des complements|ajoute des complements|complements seuls)$/.test(n)){guideStage('extra');return}
+  const types=guideTypeReply(n).filter(t=>guideTypes.includes(t));if(types.length){guideStart(types);return}
+  if(d.stage==='done'&&/\b(?:prepare|propose|fais)\b.*\b(?:menus?|repas)\b/.test(n)){guideStage('start');return}
+  guidePrompt();return
  }
- if(d.stage==='done'&&/^(?:non|non merci|merci|pas pour l instant|juste le midi|juste le soir)$/.test(n)){planSay('D’accord, on garde cette organisation.',['Garde tout','Voir mes menus']);return}
- if(d.stage==='done'&&/^(?:autres propositions|autre proposition|propose autre chose|change les propositions)$/.test(n)){d.keepCurrent=false;planNext('Je cherche d’autres idées. ');return}
- if(d.stage==='days'&&!x.days){const m=n.match(new RegExp('^('+planNumPattern+')$'));if(m)x.days=planReadNumber(m[1])}
- if(d.stage==='people'&&!x.people){const m=n.match(new RegExp('^(?:(?:pour|nous sommes|on est|nous serons|on sera|on mange a|juste) )?('+planNumPattern+')$'));if(m)x.people=planReadNumber(m[1])}
- if(d.stage==='types'&&/^(?:les deux|midi et soir|dejeuner et diner)$/.test(n))x.kinds=['dejeuner','diner'];
- if(d.stage==='types'&&/^(?:les trois|tout|tous)$/.test(n))x.kinds=[...planKinds];
- if(d.stage==='people'&&x.people&&/^(?:(?:pour|nous sommes|on est|nous serons|on sera|on mange a|juste) )?(?:[0-9]+|un|une|deux|trois|quatre|cinq|six|sept|huit|neuf|dix|onze|douze)(?: personnes?)?$/.test(n))x.wishes=[];
- if(x.days!=null){if(x.days<1||x.days>7){planPending('days',{},'Je peux organiser de 1 à 7 jours dans une semaine. Combien de jours ?',['5 jours','7 jours']);return}if(d.days&&d.days!==x.days&&x.total==null)d.total=null;d.days=x.days}
- if(x.people!=null){if(x.people<1||x.people>12){planPending('people',{},'Pour combien de personnes, entre 1 et 12 ?',['1 personne','2 personnes','4 personnes']);return}d.people=x.people}
- if(x.total!=null)d.total=x.total;
- if(x.kinds.length){
-  if((/\b(?:ajoute|ajouter|rajoute|rajouter|aussi|en plus|egalement)\b/.test(n)||/^(?:et|oui) (?:le |les |des )?(?:matin|midi|soir|petits? dejeuners?|dejeuners?|diners?)$/.test(n))&&d.kinds.length&&d.stage==='done'){d.kinds=[...new Set([...d.kinds,...x.kinds])];d.total=null;d.keepCurrent=true}
-  else if(d.stage==='types'||!d.kinds.length||/\b(?:seulement|uniquement|juste)\b/.test(n))d.kinds=x.kinds;
-  else if(x.wishes.some(v=>v.type)&&d.stage!=='count')d.kinds=[...new Set([...d.kinds,...x.kinds])];
+ if(d.stage==='replaceExisting'){
+  if(/^(?:remplace|remplacer)\b/.test(n)||guideYes(n)){
+   mealPlan.groups=mealPlan.groups.filter(g=>g.type!==b.type);mealPlan.wishes=mealPlan.wishes.filter(w=>w.type!==b.type);guideSyncScope();guideStage('count');return
+  }
+  if(guideNo(n)||/^garder et passer$/.test(n)){guideNext();return}guidePrompt();return
  }
- // A plain count or a response to a framework question is not a new dish.
- const pureSetting=/^(?:pour )?(?:\d+|un|une|deux|trois|quatre|cinq|six|sept|huit|neuf|dix|onze|douze)(?: jours?| personnes?| repas?)?$/.test(n)||/^(?:midi|soir|matin|midi et soir|les deux|les trois|matin midi et soir|tous les repas|les trois repas|ajouter des petits dejeuners|ajoute les petits dejeuners|ajouter les petits dejeuners)$/.test(n);
- if(!pureSetting&&x.wishes.length){for(const v of x.wishes){const hit=mealPlan.wishes.find(a=>chefNormalize(a.query)===chefNormalize(v.query));if(hit){if(v.count!=null)hit.count=v.count;if(v.type)hit.type=v.type}else if(mealPlan.wishes.length<21)mealPlan.wishes.push({id:planId(),...v})}}
- if(x.wishes.length||x.days||x.people||x.kinds.length||x.total||/\b(?:menus?|repas|planning|propose|prepare|planifie)\b/.test(n)||d.stage==='idle'){
-  let recap=d.days&&d.kinds.length&&d.people?'J’ai noté '+d.days+' jour'+(d.days>1?'s':'')+', '+d.kinds.map(t=>planKindPlural[t]).join(' et ')+' pour '+d.people+' personne'+(d.people>1?'s':'')+'. '+(mealPlan.wishes.length?'Tes envies : '+mealPlan.wishes.map(z=>z.query).join(' et ')+'. ':''):'';
-  planNext(recap);return
+ if(d.stage==='count'){
+  let v=guideNumber(n,'jours?|repas|petits? dejeuners?|dejeuners?|diners?|midis?|soirs?|desserts?|collations?|portions?|fois|prises?|occasions?|jours? de repas|repas du midi|repas du soir');
+  if(v==null&&/^(?:je veux|je voudrais|j aimerais|je souhaite|prepare|prevois|pour|sur|pendant)\b/.test(n)){const match=n.match(new RegExp('(?:^|\\b)(?:pour |sur |pendant )?('+guideNum+') (?:jours?|repas|dejeuners?|diners?|petits? dejeuners?|midis?|soirs?|collations?|desserts?)\\b'));const types=guideTypeReply(n);if(match&&(!types.length||types.includes(b.type)))v=/^\d+$/.test(match[1])?Number(match[1]):chefNumberWords(match[1]);}
+  const replyTypes=guideTypeReply(n);if(replyTypes.length&&!replyTypes.includes(b.type)){guideSay('Nous sommes en train de préparer les '+guidePlural(b.type)+'. Les autres moments seront proposés séparément.');guidePrompt();return}
+  if(v!=null&&v>=1&&v<=guideMax(b.type)){b.count=v;b.variety=null;guideStage('people');return}
+  guideSay('Indique simplement un nombre de 1 à '+guideMax(b.type)+'.');guidePrompt();return
  }
- if(d.stage!=='done'&&d.stage!=='idle'){planSay('Je n’ai pas compris cette réponse. Je garde les informations déjà notées.');planNext();return}
- planSay('Tu peux préciser une envie, demander un autre menu, ajouter un moment de la journée ou ouvrir tes menus.',['Autres propositions','Voir mes menus','Repartir de zéro'])
+ if(d.stage==='people'){
+  const v=guideYes(n)&&d.lastPeople?d.lastPeople:guideNumber(n,'personnes?|convives?|adultes?');
+  if(v!=null&&v>=1&&v<=12){b.people=v;d.lastPeople=v;mealPlan.people=v;guideStage('variety');return}
+  guideSay('Indique le nombre de personnes, entre 1 et 12.');guidePrompt();return
+ }
+ if(d.stage==='variety'){
+  const v=guideFree(n)?Math.min(3,b.count):guideNumber(n,'recettes?(?: differentes?)?|plats?(?: differents?)?|preparations?(?: differentes?)?');
+  if(v!=null&&v>=1&&v<=Math.min(b.count,7)){b.variety=v;guideStage('prefs');return}
+  guideSay('Tu peux choisir de 1 à '+Math.min(b.count,7)+' recettes différentes, ou me laisser choisir.');guidePrompt();return
+ }
+ if(d.stage==='prefs'){
+  if(guideFree(n)){b.terms=[];b.exclude='';b.mode='all';guideSelect();return}
+  if(/\b(?:repas du midi|repas de midi|repas du soir|personnes?|combien|jours? de repas|propose moi des recettes pour)\b/.test(n)&&!chefParse(q,null).rows?.length){guideSay('Nous avons déjà noté le nombre de repas et de personnes. Donne-moi seulement un plat ou quelques ingrédients.');guidePrompt();return}
+  const x=guideTerms(q);if(!x.terms.length&&!x.exclude){guideSay('Donne-moi au moins une envie, ou dis « je te laisse choisir ».');guidePrompt();return}
+  const unknown=x.terms.filter(t=>!guidePool(b.type,t).length);
+  if(unknown.length){guideSay('Je ne trouve pas de fiche '+guidePlural(b.type)+' correspondant à « '+unknown.join(' », « ')+' ». Essaie un autre intitulé ou laisse-moi choisir.');guidePrompt();return}
+  b.terms=x.terms;b.exclude=x.exclude;b.mode='all';if(x.terms.length>1){guideStage('combine');return}guideSelect();return
+ }
+ if(d.stage==='combine'){
+  if(/^(?:tout ensemble|ensemble|les trois ensemble|les deux ensemble|tous ensemble|dans chaque recette|dans le meme plat|avec tout|les melanger)$/.test(n)){b.mode='all';guideSelect();return}
+  if(/^(?:repartir(?: les envies)?|repartis(?: les envies)?|separe(?: les envies)?|separement|different(?:es)? recettes|reparties|varie|varier|repartis les ingredients|plutot varies)$/.test(n)){b.mode='varied';guideSelect();return}guidePrompt();return
+ }
+ if(d.stage==='few'){
+  if(guideFree(n)){b.terms=[];b.exclude='';b.mode='all';guideSelect();return}
+  if(/^modifier mes envies$/.test(n)){guideStage('prefs');return}
+  const m=n.match(/^reduire a (\d+)$/);if(m&&Number(m[1])>=1&&Number(m[1])<=b.count){b.variety=Number(m[1]);guideSelect();return}guidePrompt();return
+ }
+ if(d.stage==='allocation'){
+  if(guideYes(n)||/^(?:repartition proposee|la repartition proposee|repartis|repartition automatique|la premiere|ca me convient)$/.test(n)){guidePublish(guideEven(b.count,b.selection.length));return}
+  if(/^(?:je choisis les quantites|je choisis|moi meme|je decide|personnaliser|personnalise|non)$/.test(n)){b.alloc=[];if(b.selection.length===1){guidePublish([b.count]);return}guideStage('custom');return}
+  if(/^(?:autres recettes|autre proposition|change|change les recettes)$/.test(n)){b.avoid=b.selection.map(x=>x.recipeId);guideSelect();return}guidePrompt();return
+ }
+ if(d.stage==='custom'){
+  const i=b.alloc.length,remaining=b.count-b.alloc.reduce((a,v)=>a+v,0),max=remaining-(b.selection.length-i-1),v=/^(?:le reste|le restant|tout le reste)$/.test(n)?max:guideNumber(n,'repas|petits? dejeuners?|dejeuners?|diners?|midis?|soirs?|collations?|desserts?|fois|jours?');
+  if(v!=null&&v>=1&&v<=max){b.alloc.push(v);if(b.alloc.length===b.selection.length-1){b.alloc.push(b.count-b.alloc.reduce((a,v)=>a+v,0));guidePublish(b.alloc);return}guideCommit();guidePrompt();return}guideSay('Il reste '+remaining+' occasions et il faut en garder une pour chaque recette suivante. Choisis de 1 à '+max+'.');guidePrompt();return
+ }
+ if(d.stage==='review'){
+  if(guideYes(n)||/^(?:valider ces recettes|valide ces recettes|je valide les recettes|garde ces recettes|garder toutes les propositions)$/.test(n)){
+   const groups=guideBlock(),total=groups.reduce((a,g)=>a+g.repeat,0);if(total!==b.count){guideSay('Le total a été modifié dans Mes menus ('+total+' au lieu de '+b.count+'). Ajuste les quantités ou reviens aux propositions.');guidePrompt();return}
+   groups.forEach(g=>g.approved=true);if(!d.completed.includes(b.type))d.completed.push(b.type);guideSay('C’est noté : '+total+' '+guidePlural(b.type)+' gardés.');guideNext();return
+  }
+  if(/^(?:autres recettes|autre proposition|change les recettes)$/.test(n)){b.avoid=guideBlock().map(g=>g.recipeId);guideRemoveDraft();guideSelect();return}
+  if(/^(?:revoir mes choix|modifier mes envies|corriger mes choix|non)$/.test(n)){guideRemoveDraft();guideStage('count');return}
+  const m=n.match(new RegExp('^(?:remplace|remplacer|change|changer) (?:la |le )?(?:recette )?(?:numero |n )?('+guideNum+')$'));
+  if(m){const i=(/^\d+$/.test(m[1])?Number(m[1]):chefNumberWords(m[1]))-1,g=guideBlock()[i];if(g&&guideReplace(g)){guidePrompt();return}guideSay('Je n’ai pas trouvé d’autre fiche pour cette recette avec les mêmes envies. Tu peux revoir tes choix.');guidePrompt();return}
+  guidePrompt();return
+ }
+ guidePrompt()
 }
 
 $('navPlan').addEventListener('click',openPlan);
@@ -2053,17 +2174,19 @@ $('planAskAssistant').addEventListener('click',chefOpen);
 $('planFlex').addEventListener('click',()=>{mealPlan.mode='flex';planUpdate()});
 $('planCalendarMode').addEventListener('click',()=>{mealPlan.mode='calendar';planUpdate()});
 $('planWeek').addEventListener('change',()=>{if($('planWeek').value)mealPlan.week=$('planWeek').value;planUpdate()});
-$('planPeople').addEventListener('change',()=>{planSetPeople($('planPeople').value);if(mealPlan.chat)mealPlan.chat.people=mealPlan.people;planUpdate()});
+$('planPeople').addEventListener('change',()=>{planSetPeople($('planPeople').value);planUpdate()});
 $('planTarget').addEventListener('change',()=>{const v=planInt($('planTarget').value,1,21,7),k=planScopeKinds(),days=Math.min(7,Math.max(mealPlan.scope?.days||7,Math.ceil(v/k.length)));if(!planScopeSet(days,k,v)){planUpdate('Ce nombre de repas ne tient pas dans les moments choisis. Ajoute un moment ou ajuste les jours.');return}mealPlan.chat=null;planUpdate()});
 $('planMealType').addEventListener('change',()=>{const v=$('planMealType').value,k=v==='mixte'?planKinds:v==='midiSoir'?['dejeuner','diner']:v==='matinMidi'?['matin','dejeuner']:v==='matinSoir'?['matin','diner']:[v];planScopeSet(mealPlan.scope?.days||7,k);mealPlan.chat=null;planUpdate()});
 $('planDaysCount').addEventListener('change',()=>{planScopeSet(planInt($('planDaysCount').value,1,7,7),planScopeKinds());mealPlan.chat=null;planUpdate()});
 $('planWishForm').addEventListener('submit',e=>{e.preventDefault();planAddWish($('planWishName').value,$('planWishCount').value.trim()===''?null:planInt($('planWishCount').value,1,21,1),$('planWishType').value||(planScopeKinds().length===1?planScopeKinds()[0]:null));$('planWishName').value='';$('planWishCount').value='';planUpdate()});
-$('planPropose').addEventListener('click',planPropose);
+$('planPropose').addEventListener('click',()=>{if(mealPlan.wishes.length&&!mealPlan.guide)planPropose();else chefOpen()});
 $('planBrowse').addEventListener('click',()=>atlasGoCatalog(true,true));
 $('planValidateAll').addEventListener('click',()=>{mealPlan.groups.forEach(g=>g.approved=true);planUpdate('Tous les repas sont gardés.')});
 $('planGenerateShopping').addEventListener('click',planGenerateShopping);
 $('planReset').addEventListener('click',()=>{if(window.confirm('Créer un nouveau menu ? Les courses déjà ajoutées restent dans ta liste.')){const old=mealPlan;mealPlan={...planNew(),people:old.people,target:old.target,mealType:old.mealType,mode:old.mode};planUpdate('Nouveau menu prêt.')}});
 $('planChatRestart').addEventListener('click',()=>chefAsk('Repartir de zéro'));
+$('planChatBack').addEventListener('click',()=>chefAsk('Question précédente'));
+$('planAskExtras').addEventListener('click',()=>{chefOpen();guideStage('extra')});
 $('planChatPropose').addEventListener('click',()=>chefAsk('Propose mes repas pour la semaine'));
 $('shopReturnPlan').addEventListener('click',()=>{atlasShoppingReturnToAssistant=false;$('shoppingDialog').close();openPlan()});
 planEnsureSlots();
