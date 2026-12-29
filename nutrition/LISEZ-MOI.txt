@@ -1,21 +1,23 @@
-ATLAS SPORT & NUTRITION — V22.4
+ATLAS SPORT & NUTRITION — V22.5
 725 recettes illustrées · 18 catégories
 
-NAVIGATION INTUITIVE
-- Trois accès permanents : Recettes, Assistant culinaire et Mes courses.
-- Dans une fiche, l'assistant reste dédié à la recette. « Autres recettes » permet de revenir directement à la recherche générale et à sa discussion. Le bouton « Dernière recette » dans l'assistant général retrouve la fiche consultée.
-- Les portions et ingrédients cochés de chaque fiche sont mémorisés pendant la session. Les favoris, avis et la liste de courses restent sauvegardés comme avant.
-- Depuis la recherche ou une fiche : le bouton Mes courses ouvre la liste. « Autres recettes » dans les courses revient à la recherche générale ; « Terminé » revient au contexte précédent. Si les courses ont été ouvertes depuis l'assistant, le bouton « Revenir à l’assistant » le retrouve.
-- Commandes à dire ou écrire : « Retour à l’accueil », « Reviens à la recherche précédente », « Affiche les résultats précédents », « Je voudrais choisir une autre recette », « Montre-moi d'autres recettes de lentilles », « Ouvre ma liste de courses », « Reviens à ma dernière recette ».
-- Les commandes de navigation sont reconnues par règles locales. Certaines formulations inhabituelles nécessiteront les raccourcis visibles. La recherche d'autres recettes depuis une fiche est transférée à l'assistant général, sans modifier la fiche.
-- Les menus hebdomadaires flexibles seront développés en V22.5.
+PLANIFICATEUR DE REPAS
+- Mes menus : menu flexible ou planning par jours. Les deux vues partagent les mêmes préparations et quantités.
+- Choisir le nombre de personnes (1 à 12), le nombre de repas (1 à 21) et le type de repas. Par défaut : 2 personnes, 7 dîners.
+- Ajouter des envies, préciser le nombre de repas par envie, ou laisser l'assistant proposer des plats du catalogue. Ex. soupe 3 repas, pizza 1, pâtes 2, quiche 1. Pour 2 personnes, la soupe représente 6 portions à préparer.
+- Garder, remplacer, retirer, ou ouvrir les recettes proposées. Le bouton Ajouter à mes menus est disponible dans les fiches. Le planning permet de déplacer chaque repas et échange les places si une case est occupée. Les quantités restent calculées par préparation.
+- Commandes de l'assistant : « Fais-moi mes menus pour la semaine », « Je veux de la soupe et une pizza », « Trois soirs », « Prépare 7 repas pour 2 personnes », « Garde tout », « Génère mes courses ». Dans le chat, Mes menus permet d'afficher le plan et ses propositions.
+- Le planificateur fonctionne par règles locales et sélection dans la bibliothèque, sans IA générative connectée. Certaines phrases peuvent nécessiter une reformulation ou les contrôles visibles. Les propositions ne sont pas un programme nutritionnel personnalisé. La sauvegarde est locale au navigateur, sans synchronisation entre appareils.
+- Nouveau menu conserve les courses déjà ajoutées.
 
-COURSES ET PARTAGE
-Le panier cumulatif, les anciennes listes migrées et les partages WhatsApp/e-mail déjà validés restent inchangés. WhatsApp prépare le message : sélectionner son propre nom ou un contact puis Envoyer. Partage via l'appareil (SMS selon disponibilité). Aucun envoi automatique ni synchronisation entre appareils.
- 
-MISE À JOUR DEPUIS V22.3
-1. Extraire cette archive dans le dossier nutrition de votre dépôt ATLAS-Sport-Nutrition.
-2. Remplacer index.html et LISEZ-MOI.txt ; conserver le dossier assets et le catalogue JSON.
-3. Saisir : ATLAS Nutrition V22.4 - Navigation intuitive
+COURSES
+- Générer mes courses ajoute uniquement les préparations gardées. Une nouvelle génération du même menu remplace ses contributions, sans effacer les contributions provenant de fiches individuelles ou de produits manuels. Si tu modifies les menus, régénère les courses pour mettre la liste à jour.
+- Cocher les produits déjà disponibles ou achetés. Bouton Stock : quantité disponible dans l'unité indiquée, déduite automatiquement du total. Seul le reste à acheter est partagé. Les unités incompatibles et les quantités non chiffrées restent distinctes.
+- Les contributions de menus et les stocks sont sauvegardés localement. WhatsApp et e-mail restent disponibles avec l'envoi confirmé par l'utilisateur.
+
+MISE À JOUR DEPUIS V22.4
+1. Extraire cette archive dans le dossier nutrition de ton dépôt ATLAS-Sport-Nutrition.
+2. Remplacer index.html et LISEZ-MOI.txt ; conserver le dossier assets et tous les catalogues JSON.
+3. Dans GitHub Desktop, saisir : ATLAS Nutrition V22.5 - Planificateur de repas
 4. Commit to main, puis Push origin. Attendre le déploiement GitHub Pages et actualiser la page.
 Cette archive est une mise à jour différentielle. Les 725 recettes et les images restent inchangées.
