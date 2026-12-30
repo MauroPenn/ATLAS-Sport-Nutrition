@@ -1,22 +1,21 @@
-ATLAS SPORT & NUTRITION — V22.5.7
-725 recettes illustrées — conversation et présentation améliorées
+ATLAS SPORT & NUTRITION — V22.5.8
+725 recettes illustrées — pizzas et focaccias en préparations entières
 
-MISE À JOUR DEPUIS V22.5.6
+MISE À JOUR DEPUIS V22.5.7
 1. Extraire cette archive dans le dossier nutrition de ton dépôt ATLAS-Sport-Nutrition.
    C:\Users\Admin\Documents\GitHub\ATLAS-Sport-Nutrition\nutrition
 2. Remplacer index.html et LISEZ-MOI.txt. Conserver assets et tous les catalogues JSON.
-3. Dans GitHub Desktop, saisir : ATLAS Nutrition V22.5.7 - Conversation et visuel des menus
+3. Dans GitHub Desktop, saisir : ATLAS Nutrition V22.5.8 - Pizzas et focaccias entieres
 4. Commit to main, puis Push origin. Attendre le déploiement GitHub Pages et actualiser la page (Ctrl+F5).
-Les 725 recettes, photos, favoris, avis, courses et menus enregistrés sont conservés lors de la mise à jour.
+Les 725 recettes, photos, favoris, avis, courses et menus enregistrés sont conservés.
 
-NOUVEAUTÉS
-- L'intitulé « Mes menus » devient « Constituer mes menus » sur les écrans et boutons de navigation.
-- Conversation, façon SMS : messages de l'assistant à gauche avec son portrait ATLAS, réponses de l'utilisateur à droite avec une couleur distincte.
-- Lorsque tu valides tes déjeuners, dîners ou préparations complémentaires, tes recettes choisies apparaissent dans le dialogue avec leur miniature et leur nom. Les miniatures sont aussi visibles dans la sélection avant validation.
-- Le bouton « Effacer la liste » est toujours visible dans le pied de la liste de courses. Il demande une confirmation ; il efface uniquement les courses (anciennes contributions, produits ajoutés à la main, coches et stock partiel), sans supprimer de recettes, de favoris ou de menus.
-- Les courses continuent de s'additionner tant que tu ne les effaces pas. Pour repartir de zéro, efface la liste avant de constituer un nouveau menu. Tu peux aussi régénérer les courses à partir du menu conservé.
-- Le parcours validé de la V22.5.6 et les calculs des quantités sont inchangés.
+CORRECTION
+- Comme les cakes et les gâteaux, les 27 recettes des Pizzas maison et les 15 recettes des Focaccias sont désormais traitées comme des préparations entières dans l'assistant, le midi comme le soir.
+- L'assistant ne demande ni le nombre de repas, ni le nombre de personnes : une sélection correspond à une préparation avec les quantités d'origine de la fiche.
+- Les courses reprennent les quantités exactes de la recette. Dans les menus, chaque préparation principale occupe par défaut un seul repas. Il reste possible d'ajuster manuellement le nombre de préparations entières.
+- La règle s'applique également à une nouvelle pizza/focaccia ajoutée directement au menu ou choisie en remplacement d'une recette. En cas de remplacement, le nombre de repas déjà prévu est conservé.
+- Les préparations déjà enregistrées ne sont pas modifiées rétroactivement. Les autres recettes conservent leurs questions et calculs habituels. Le visuel, les avatars, les miniatures et le bouton d'effacement des courses sont inchangés.
 
 TEST CONSEILLÉ
-Ouvre les courses et vérifie que le bouton Effacer la liste reste visible lors du défilement. Annule une première fois pour vérifier que les courses restent intactes, puis confirme si tu souhaites réellement les supprimer. Constitue un menu et choisis quelques recettes : repère le portrait de l'assistant à gauche et tes sélections illustrées à droite.
-Tests automatisés OK pour le nouveau dialogue, les miniatures, la confirmation et la persistance de la suppression, la conservation des menus et les fonctionnalités existantes. Le rendu visuel réel dans Chrome sur PC, tablette et téléphone reste à vérifier.
+Constituer un menu dîner, sélectionner une pizza et une focaccia, valider : l'assistant doit confirmer deux préparations entières sans poser les questions de quantités ou de personnes. Refuser les compléments si souhaité et consulter les courses. Vérifier également une sélection mixte (soupe + pizza) : seules les questions concernant la soupe doivent être posées.
+Tests automatisés OK pour les deux catégories, les quantités exactes, la sélection mixte, le calendrier, le réglage du nombre de personnes et les anciennes fonctionnalités. Le test réel sur ton appareil reste à faire.
