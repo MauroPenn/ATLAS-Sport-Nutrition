@@ -1,17 +1,62 @@
-ATLAS 2027 SPORT & NUTRITION — V22.5.14
-1 089 recettes · 1 089 illustrées · 22 catégories
+ATLAS 2027 — SPORT & NUTRITION
+V23.0 — Atelier de création culinaire
+Mise à jour différentielle depuis V22.5.14
 
-Correction ciblée : reconnaissance des listes dictées sans virgules dans « Cuisiner avec les restes de mon frigo et congélateur ».
-Exemple testé : poulet crème allégée pâte poivrons champignons -> 5 aliments reconnus.
-Les noms composés sont préservés (pommes de terre, farine de pois chiches). Les mots inconnus sont signalés sans bloquer les aliments reconnus.
-Les variantes de crème restent à vérifier selon les quantités et la nature du produit.
-Pas de modification du catalogue ni des images, du planificateur ou des courses.
-
-INSTALLATION DEPUIS V22.5.13
-1. Extraire cette archive dans le dossier nutrition du dépôt :
+INSTALLATION
+1. Dans GitHub Desktop, sélectionner le dépôt ATLAS-Sport-Nutrition (main).
+2. Extraire CE ZIP dans :
    C:\Users\Admin\Documents\GitHub\ATLAS-Sport-Nutrition\nutrition
-2. Accepter le remplacement de index.html et LISEZ-MOI.txt.
-3. Ne rien supprimer du dossier assets ni modifier le JSON des 1 089 recettes.
-4. Dans GitHub Desktop, vérifier les 2 fichiers modifiés ; saisir :
-   ATLAS 2027 Nutrition V22.5.14 - Dictee des ingredients
-5. Commit to main, puis Push origin. Attendre la publication et actualiser la page Nutrition (Ctrl+F5).
+   Remplacer les 2 fichiers existants (index.html et LISEZ-MOI.txt).
+   Ne pas supprimer le dossier assets, les illustrations ou le catalogue JSON.
+3. Vérifier les 2 fichiers modifiés dans Changes.
+4. Summary : ATLAS 2027 Nutrition V23.0 - Atelier de creation culinaire
+5. Commit 2 files to main, puis Push origin.
+6. Attendre le déploiement GitHub Pages et actualiser la page (Ctrl+F5).
+   Les 1 089 recettes officielles et leurs illustrations sont conservées.
+
+NOUVEAUTÉS
+- Créer ma recette : dialogue guidé (texte ou micro) pour les ingrédients et
+  quantités, puis les étapes, le titre, le rendement et les temps manquants.
+- La dictée reconnaît notamment les quantités écrites ou dites en français,
+  les unités courantes, les séparateurs et certaines formulations sans virgules.
+- Prévisualisation de la fiche, proposition de catégorie, correction de chaque
+  ingrédient, des quantités, des étapes, du titre, du rendement et des durées.
+- Photo facultative : importer une image, optimisée localement en WebP lorsque
+  le navigateur le permet (JPEG sinon). Possibilité de changer ou retirer la photo.
+- Enregistrer ma recette : rubrique Mes créations. Fiches personnelles accessibles
+  dans le catalogue, les recherches, les menus, les courses et l'impression.
+- Modifier une copie à partir d'une recette officielle (l'original reste intact).
+  Interprétation simple de « remplace X par Y » ou « remplace X par 100 g de Y ».
+  Vérifier la quantité et revoir les étapes adaptées : elles ne sont pas
+  réécrites automatiquement de façon fiable.
+- Modifier ou supprimer une création personnelle.
+- Export/import JSON des créations et photos pour sauvegarder ou transférer
+  la bibliothèque personnelle. Une importation ajoute les recettes absentes,
+  sans écraser celles déjà présentes.
+
+À SAVOIR
+Les créations sont enregistrées dans le stockage local du navigateur, uniquement
+après validation. Elles ne sont pas publiées dans GitHub et ne se synchronisent
+pas automatiquement entre ordinateur, tablette et téléphone. Les exportations
+permettent de les transférer et de les sauvegarder. Le stockage est limité ;
+si une photo dépasse la capacité disponible, retirer la photo ou libérer de
+l'espace et réessayer. Ne pas effacer les données du site sans sauvegarde.
+La dictée dépend du service vocal du navigateur (Chrome recommandé).
+L'assistant fonctionne par reconnaissance locale, sans IA générative connectée.
+Relire la dictée avant de valider, notamment les ingrédients/quantités et la cuisson.
+Nutrition et IG non calculés ; allergènes à vérifier pour chaque création.
+
+TEST CONSEILLÉ
+« 200 grammes de farine d'avoine deux œufs 150 grammes de skyr 2 pommes »
+puis :
+« Mélange la farine avec les œufs et le skyr puis ajoute les pommes ensuite
+enfourne trente minutes à 180 degrés. Pour six muffins. »
+Nom : Muffins aux pommes
+Temps de préparation : dix minutes
+Vérifier la fiche et ajouter une photo facultative, puis enregistrer.
+Ce scénario sert à essayer la reconnaissance, pas à valider une recette en cuisine.
+Vérifier ensuite Mes créations, l'ajout aux courses, l'impression et la copie
+d'une recette existante.
+
+V23.0 : première version fonctionnelle de l'atelier. Des formulations de dictée
+plus complexes pourront nécessiter une correction dans la fiche.
