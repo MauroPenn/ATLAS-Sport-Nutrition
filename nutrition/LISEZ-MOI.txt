@@ -1,30 +1,16 @@
-ATLAS SPORT & NUTRITION — V22.5.9
-889 recettes — enrichissement des trois livrets culinaires
+ATLAS SPORT & NUTRITION — V22.5.10
+889 recettes · 889 illustrations · 22 catégories
+164 nouvelles illustrations générées ; 725 anciennes illustrations conservées.
+Images WebP : détail 960 × 720, miniature 480 × 360. Les planches de quatre images ont été découpées et redimensionnées en fichiers indépendants.
+Les recettes, identifiants, favoris, estimations nutritionnelles et fonctionnalités de la V22.5.9 sont inchangés.
+Les valeurs nutritionnelles restent des estimations génériques, à valider avec CIQUAL et les étiquettes ; IG des plats non mesuré.
 
-MISE À JOUR DEPUIS V22.5.8
+MISE À JOUR DEPUIS V22.5.9 (GitHub Desktop)
 1. Extraire cette archive dans le dossier nutrition de ton dépôt ATLAS-Sport-Nutrition.
    C:\Users\Admin\Documents\GitHub\ATLAS-Sport-Nutrition\nutrition
-2. Remplacer index.html et LISEZ-MOI.txt. Conserver assets et tous les anciens catalogues JSON.
-   Le nouveau catalogue ATLAS_Nutrition_889_recettes.json est inclus.
-3. Dans GitHub Desktop, saisir : ATLAS Nutrition V22.5.9 - 889 recettes
-4. Commit to main, puis Push origin. Attendre le déploiement GitHub Pages et actualiser la page (Ctrl+F5).
-
-CATALOGUE
-- 725 fiches et illustrations d’origine conservées sans modification des identifiants.
-- 164 nouvelles fiches (74 du premier livret, 42 du second, 48 du troisième), soit 889 fiches au total.
-- 22 catégories, dont Sauces & condiments (13), Accompagnements (16), Sandwichs, wraps & burgers (8), Boissons & smoothies (4).
-- Les ingrédients, les quantités, étapes, indications de temps et estimations nutritionnelles figurent dans les nouvelles fiches. Ce sont des adaptations à tester en cuisine, non des résultats de mesures.
-- Pas de points Weight Watchers importés, pas de garantie IG bas. Les calculs nutritionnels sont des estimations génériques provisoires, à valider et à ajuster aux produits utilisés.
-- 22 entrées nécessitant des vérifications et 23 doublons/entrées proches ne sont pas importés à ce stade. Certaines variantes ont été différenciées volontairement.
-- Les 164 illustrations restent à créer. Les nouvelles fiches s'affichent sans photo cassée; les anciennes gardent leurs photos.
-- Les recettes au saumon et aux haricots rouges sont conservées pour diversifier le catalogue; des options sont indiquées dans les fiches concernées.
-
-ASSISTANT ET MENUS
-- Recherche locale étendue automatiquement aux ingrédients et nouvelles catégories. Les gnocchis faits maison sont reconnus comme pâtes.
-- Les sandwiches et wraps sont disponibles en repas principaux. Les sauces, boissons et accompagnements seuls sont exclus des suggestions automatiques de repas principaux. Ils restent accessibles depuis le catalogue et peuvent être ajoutés aux courses ou aux menus comme compléments.
-- Navigation, paniers, ajustement des portions et règles des préparations entières conservés. Les anciens avis, favoris, menus et courses restent enregistrés sur le même navigateur et la même adresse GitHub Pages.
-- Cette mise à jour n'ajoute pas encore le mode frigo-congélateur ou l'IA générative.
-
-TESTS
-Tests automatisés réussis : ouverture des 889 fiches, 725 photos, recherche, nouvelles catégories, fiches sans photos, mise à l'échelle des ingrédients, courses, favoris, avis, menus et navigation, dictée simulée et comportement sans micro.
-Test réel sur PC/téléphone à faire. Les 164 recettes n'ont pas été testées en cuisine.
+2. Accepter le remplacement de index.html, ATLAS_Nutrition_889_recettes.json et LISEZ-MOI.txt.
+3. Conserver intégralement le dossier assets existant et ses images WebP.
+4. Dans GitHub Desktop, vérifier les 331 fichiers ajoutés/modifiés ; saisir :
+   ATLAS Nutrition V22.5.10 - 889 recettes illustrees
+5. Commit to main, puis Push origin. Attendre le déploiement GitHub Pages et actualiser la page Nutrition (Ctrl+F5).
+Cette archive est une mise à jour différentielle, pas une application complète autonome.
