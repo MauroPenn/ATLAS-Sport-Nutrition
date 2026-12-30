@@ -1,32 +1,22 @@
-ATLAS SPORT & NUTRITION — V22.5.5
-725 recettes illustrées — parcours conversationnel simplifié
+ATLAS SPORT & NUTRITION — V22.5.6
+725 recettes illustrées — dialogue, préparations entières et courses
 
-MISE À JOUR DEPUIS V22.5.4
+MISE À JOUR DEPUIS V22.5.5
 1. Extraire cette archive dans le dossier nutrition de ton dépôt ATLAS-Sport-Nutrition.
    C:\Users\Admin\Documents\GitHub\ATLAS-Sport-Nutrition\nutrition
 2. Remplacer index.html et LISEZ-MOI.txt. Conserver assets et tous les catalogues JSON.
-3. Dans GitHub Desktop, saisir : ATLAS Nutrition V22.5.5 - Parcours simplifie et courses
+3. Dans GitHub Desktop, saisir : ATLAS Nutrition V22.5.6 - Dialogue et courses corriges
 4. Commit to main, puis Push origin. Attendre le déploiement GitHub Pages et actualiser la page (Ctrl+F5).
 Les 725 recettes, photos, favoris, avis, courses et menus enregistrés sont conservés.
-Le dialogue en cours d'une version antérieure redémarre avec le nouveau parcours ; les menus déjà validés restent disponibles.
 
-NOUVEAU PARCOURS
-1. Sélectionner les déjeuners et/ou les dîners (deux cases indépendantes ou réponse vocale/écrite).
-2. Le catalogue s'ouvre pour les déjeuners en premier si ce moment est choisi. Sélectionner librement les recettes, sans fixer leur nombre à l'avance.
-3. Après la validation du choix, l'assistant demande combien de repas puis combien de personnes pour chaque recette. Les portions sont calculées automatiquement. Les réponses peuvent être écrites, dictées ou données par les raccourcis. Le nombre de repas prévu reste compatible avec une semaine.
-4. Si les dîners sont sélectionnés, le même parcours s'enchaîne sans redémarrage.
-5. Les préparations complémentaires restent facultatives. Répondre oui pour accéder à un catalogue commun de petits-déjeuners, collations, desserts, pains et pâtes à tartiner, puis préciser les quantités. Répondre non pour terminer.
-6. La liste de courses s'ouvre automatiquement, avec toutes les recettes validées. Les contributions du menu actuel sont mises à jour sans doublon si la génération est répétée. Les autres courses existantes restent conservées.
-
-COURSES
-- Une seule zone de défilement verticale ; plus de barre horizontale dans la liste.
-- Cocher les articles déjà disponibles ou achetés.
-- Cliquer sur la quantité à droite pour indiquer le stock partiel ou retirer le produit.
-- Ajouter un produit dans la section repliable.
-- Cliquer Partager ma liste pour ouvrir les options (WhatsApp, e-mail, partage système, copie, téléchargement, impression/PDF). Seuls les articles encore nécessaires seront transmis.
-- Les options de gestion des recettes et de vidage de liste sont conservées.
+CORRECTIONS
+- La question de départ n'est plus affichée deux fois.
+- Si les déjeuners et les dîners ont été choisis, l'assistant annonce le passage aux dîners AVANT l'ouverture de leur sélection. Répondre oui, c'est parti ou utiliser le raccourci Choisir mes recettes.
+- Pour les préparations complémentaires entières (cakes, gâteaux, tartes, pains maison, pâtes à tartiner, etc.), une recette complète est prévue automatiquement. Les quantités originales sont reprises sans multiplication. Le nombre de préparations entières peut être ajusté ensuite dans Mes menus.
+- Les recettes individuelles gardent les questions sur les repas et les personnes.
+- La liste de courses conserve ses lignes compactes : ingrédient à gauche, quantité lisible à droite, sans largeur fixe de 36 px. La quantité ouvre le stock partiel et le bouton Appliquer.
+- Cocher les produits déjà disponibles ; partager uniquement les quantités restantes. Les quantités sont cumulées et les anciennes courses sont conservées.
 
 TEST CONSEILLÉ
-Cocher midi et soir. Choisir deux recettes déjeuner (3 repas pour 2 personnes chacune), une recette dîner (4 repas pour 1 personne), puis répondre oui pour les compléments et faire une sélection. Vérifier l'ouverture automatique des courses, le regroupement des quantités, la case déjà disponible, la déduction d'un stock partiel et le partage.
-J'ai conservé les modes flexible/calendrier et la recherche avec l'assistant. Le catalogue n'oblige plus à définir le nombre de recettes à l'avance.
-Les tests automatisés valident les nouvelles interactions et les anciennes fonctions ; le rendu dans Chrome sur tes appareils et la dictée réelle restent à vérifier.
+Cocher midi et soir. Choisir deux recettes déjeuner (3 repas pour 2 personnes chacune), puis vérifier le message de passage aux dîners avant de choisir les recettes du soir. Répondre oui aux compléments et sélectionner le cake marbré protéiné avoine-amande-lupin : une préparation entière est ajoutée sans question de quantité ou de personnes. Vérifier la liste de courses, notamment les quantités en g, kg et gousses et le stock partiel.
+Les tests automatisés valident le parcours, la quantité d'un cake entier, les courses et les autres fonctions. Le rendu visuel sur Chrome et la dictée réelle restent à vérifier.
