@@ -2777,7 +2777,7 @@ $('planChatPropose').addEventListener('click',()=>chefAsk('Propose mes repas pou
 $('shopReturnPlan').addEventListener('click',()=>{atlasShoppingReturnToAssistant=false;$('shoppingDialog').close();openPlan()});
 planEnsureSlots();
 
-/* V22.5.13 — Cuisiner avec les restes : recherche locale, sans supposer les quantités. */
+/* V22.5.14 — Cuisiner avec les restes : recherche locale, sans supposer les quantités. */
 let atlasPantryActive=false,atlasPantryItems=[],atlasPantryUnknown=[],atlasPantryBasics=false,atlasPantrySelected=null;
 const atlasPantryBaseList=['huile d’olive','sel','poivre','eau'];
 function atlasPantryKey(value){
@@ -2785,11 +2785,15 @@ function atlasPantryKey(value){
   .replace(/\b\d+(?: \d+)?\s*(?:kg|g|grammes?|ml|cl|litres?|l|pieces?|tranches?|c a soupe|c a cafe)\b/g,' ')
   .replace(/\b(?:surgeles?|surgelees?|congeles?|congelees?|decongeles?|decongelees?)\b/g,' ')
   .trim().replace(/^(?:du|des|de la|de l|de|un peu de|un reste de|une boite de|une|un|quelques)\s+/,'')
-  .replace(/^\d+(?: \d+)?\s+/,'')
+  .replace(/^(?:\d+(?: \d+)?|zero|un|une|deux|trois|quatre|cinq|six|sept|huit|neuf|dix|onze|douze)\s+/,'')
   .replace(/\s+/g,' ').trim();
  const key=n.split(' ').filter(Boolean).map(atlasCatalogWord).join(' ');
  // Variantes orthographiques et libellés équivalents, sans assimiler des aliments dérivés.
  if(/^(?:skyr|skyr nature)$/.test(key))return 'skyr';
+ // En dictée, « allégée » et « légère » désignent la même famille de crème.
+ if(/^(?:creme (?:fraiche |liquide |epaisse )?(?:allegee|legere)|creme (?:allegee|legere) (?:fraiche|liquide|epaisse))$/.test(key))return 'creme legere';
+ if(/^creme allegee /.test(key))return key.replace(/^creme allegee /,'creme legere ');
+ if(/^(?:pate alimentaire|pasta)$/.test(key))return 'pate';
  if(/^(?:oeuf|oeuf entier|oeuf frais)$/.test(key))return 'oeuf';
  if(/^(?:sel fin|sel de mer|sel)$/.test(key))return 'sel';
  if(/^(?:poivre noir|poivre moulu|poivre)$/.test(key))return 'poivre';
@@ -2810,6 +2814,7 @@ function atlasPantryKey(value){
  return key;
 }
 function atlasPantryFamily(k){
+ if(/^(?:creme|creme fraiche|creme liquide|creme epaisse|creme legere(?: (?:a )?\d+(?: \d+)?(?: mg)?)?)$/.test(k))return 'creme';
  if(/^(?:(?:petit|petite|grand|grande|gros|grosse) )?courgette(?: .*)?$/.test(k))return 'courgette';
  if(/^(?:(?:petit|petite|grand|grande|gros|grosse) )?carotte(?: .*)?$/.test(k))return 'carotte';
  if(/^(?:oeuf|oeuf entier|oeuf blanc et jaune separe|oeuf blanc et jaune separee|oeuf dur|oeuf cuit|oeuf frais)$/.test(k))return 'oeuf';
@@ -2835,36 +2840,66 @@ function atlasPantryFamilies(k){
 }
 const atlasPantryKnown=new Map();
 for(const r of recipes)for(const i of r.ingredients){const k=atlasPantryKey(i.name);if(k&&!atlasPantryKnown.has(k))atlasPantryKnown.set(k,i.name)}
-const atlasPantryGenericLabels={'poulet':'Poulet','dinde':'Dinde','boeuf':'Bœuf','champignon':'Champignons','pate':'Pâtes','riz':'Riz','lentille':'Lentilles','pois chiche':'Pois chiches','tomate':'Tomates','lait':'Lait','poivron':'Poivrons','fromage':'Fromage','oeuf':'Œufs','courgette':'Courgettes','carotte':'Carottes','pomme de terre':'Pommes de terre','skyr':'Skyr','epinard':'Épinards','oignon':'Oignons','eau':'Eau','sel':'Sel','poivre':'Poivre','huile d olive':'Huile d’olive'};
-const atlasPantryGenerics=new Set(['poulet','dinde','boeuf','champignon','pate','riz','lentille','pois chiche','tomate','lait','poivron','fromage','courgette','carotte','oeuf']);
+const atlasPantryGenericLabels={'poulet':'Poulet','dinde':'Dinde','boeuf':'Bœuf','champignon':'Champignons','pate':'Pâtes','creme':'Crème','creme legere':'Crème légère','riz':'Riz','lentille':'Lentilles','pois chiche':'Pois chiches','tomate':'Tomates','lait':'Lait','poivron':'Poivrons','fromage':'Fromage','oeuf':'Œufs','courgette':'Courgettes','carotte':'Carottes','pomme de terre':'Pommes de terre','skyr':'Skyr','epinard':'Épinards','oignon':'Oignons','eau':'Eau','sel':'Sel','poivre':'Poivre','huile d olive':'Huile d’olive'};
+const atlasPantryGenerics=new Set(['poulet','dinde','boeuf','champignon','pate','creme','creme legere','riz','lentille','pois chiche','tomate','lait','poivron','fromage','courgette','carotte','oeuf']);
+// Recognition of dictated stock is deliberately stricter than recipe-family matching.
+// Do not consume a whole sentence as "courgette ...", "riz ...", or another broad family.
+const atlasPantryStockVariants=new Map(Object.entries({
+ 'poulet cuit':'Poulet cuit','poulet cru':'Poulet cru','poulet roti':'Poulet rôti',
+ 'dinde cuite':'Dinde cuite','dinde crue':'Dinde crue','oeuf dur':'Œufs durs',
+ 'oeuf cuit':'Œufs cuits','lait entier':'Lait entier','lait ecreme':'Lait écrémé',
+ 'lait demi ecreme':'Lait demi-écrémé','creme fraiche':'Crème fraîche',
+ 'creme liquide':'Crème liquide','creme epaisse':'Crème épaisse',
+ 'poivron rouge':'Poivrons rouges','poivron jaune':'Poivrons jaunes','poivron vert':'Poivrons verts',
+ 'champignon de paris':'Champignons de Paris','pate complete':'Pâtes complètes',
+ 'riz basmati':'Riz basmati','riz complet':'Riz complet','pois chiche sec':'Pois chiches secs',
+ 'pois chiche cuit':'Pois chiches cuits','lentille verte':'Lentilles vertes',
+ 'lentille corail':'Lentilles corail'
+}));
 function atlasPantryResolve(k){
  if(!k)return null;
- if(atlasPantryKnown.has(k)||Object.hasOwn(atlasPantryGenericLabels,k)||atlasPantryGenerics.has(k)||atlasPantryFamilies(k).length)
-  return {key:k,label:atlasPantryGenericLabels[k]||atlasPantryKnown.get(k)||k};
+ if(atlasPantryKnown.has(k)||Object.hasOwn(atlasPantryGenericLabels,k)||atlasPantryStockVariants.has(k))
+  return {key:k,label:atlasPantryGenericLabels[k]||atlasPantryStockVariants.get(k)||atlasPantryKnown.get(k)};
+ // A specific light-cream fat percentage may be dictated; don't infer a different preparation.
+ if(/^creme legere (?:a )?\d+(?: \d+)?(?: mg)?$/.test(k))return {key:k,label:'Crème légère '+k.replace(/^creme legere (?:a )?/,'').replace(/ mg$/,'')+' %'};
  return null;
 }
 function atlasPantryParse(text){
- // Garder les groupes nominaux (« pommes de terre », « farine de pois chiches »).
- // Les virgules, les articles répétés et « et » permettent une dictée naturelle.
+ // Keep multiword foods intact. Dictation has no obligation to insert punctuation.
  let n=String(text??'').toLowerCase().replace(/œ/g,'oe').replace(/æ/g,'ae').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[’']/g,' ').replace(/[,;\n/]+/g,'|').replace(/[^a-z0-9| ]+/g,' ').replace(/\s+/g,' ').trim();
  if(/\b(?:sans|pas de|plus de|ou bien|je n ai pas|allerg\w*|intoler\w*|contre indication)\b/.test(n))return {items:[],unknown:[],clarify:true};
  n=n.replace(/\b(?:dans (?:mon|ma|le|la|mes) (?:frigo|refrigerateur|congelateur|placard|placards)|au (?:frigo|congelateur|refrigerateur)|du (?:frigo|congelateur)|mon (?:frigo|congelateur)|il me reste|j ai(?: aussi)?|je dispose(?: de)?|je possede|je voudrais cuisiner avec|je veux cuisiner avec|cuisiner avec|mes restes|ajoute(?: aussi)?|en plus|j ai encore)\b/g,'|')
     .replace(/\b(?:et|ainsi que|aussi|du|des|de la|de l|un peu de|quelques)\b/g,'|');
  const items=[],unknown=[];
  const add=item=>{if(!items.some(x=>x.key===item.key))items.push(item)};
+ const ignored=/^(?:mon|le|la|frigo|congelateur|placard|refrigerateur|restes?|recettes?|ingredients?|rien|non|oui)$/;
+ const linkWords=new Set(['de','d','a','au','aux','en']);
  for(let part of n.split('|')){
-  part=part.trim().replace(/^(?:un|une|deux|trois|quatre|cinq|six|sept|huit|neuf|dix)\s+(?=[a-z])/,'').replace(/\b(?:s il te plait|merci)\b/g,'').trim();
-  const key=atlasPantryKey(part);
-  if(!key||/^(?:mon|le|la|frigo|congelateur|placard|refrigerateur|restes?|recettes?|ingredients?|rien|non|oui)$/.test(key))continue;
-  const exact=atlasPantryResolve(key);if(exact){add(exact);continue}
-  // Pas d'inférence hasardeuse sur des préparations complexes inconnues.
-  // Une liste dictée sans virgules peut être séparée seulement si tous les mots forment des aliments connus.
-  const ws=key.split(' '),parsed=[];
+  part=part.trim().replace(/\b(?:s il te plait|merci)\b/g,'').trim();
+  if(!part)continue;
+  const full=atlasPantryKey(part);
+  if(!full||ignored.test(full))continue;
+  const exact=atlasPantryResolve(full);if(exact){add(exact);continue}
+  const ws=part.split(/\s+/).filter(Boolean);
+  let missed=[];
+  const flush=()=>{const phrase=missed.join(' ').trim();if(phrase&&!ignored.test(phrase))unknown.push(phrase);missed=[]};
   for(let i=0;i<ws.length;){
-   let best=null,step=0;for(let j=Math.min(ws.length,i+7);j>i;j--){const a=atlasPantryResolve(ws.slice(i,j).join(' '));if(a){best=a;step=j-i;break}}
-   if(!best){parsed.length=0;break}parsed.push(best);i+=step;
+   let best=null,step=0;
+   // Longest valid ingredient name first; this preserves "farine de pois chiches",
+   // "pommes de terre", "crème allégée", etc.
+   for(let j=Math.min(ws.length,i+15);j>i;j--){
+    const span=ws.slice(i,j).join(' '),k=atlasPantryKey(span),a=atlasPantryResolve(k);
+    if(!a)continue;
+    // Do not turn an unknown compound ("farine de ...") into its bare component.
+    // Quantities ("200 g de ...") are handled by atlasPantryKey on the whole candidate.
+    if(j<ws.length&&linkWords.has(ws[j]))continue;
+    if(i>0&&missed.length&&(linkWords.has(ws[i-1])||linkWords.has(ws[i])))continue;
+    best=a;step=j-i;break;
+   }
+   if(best){flush();add(best);i+=step}
+   else {missed.push(ws[i]);i++}
   }
-  if(parsed.length>1)parsed.forEach(add);else unknown.push(part);
+  flush();
  }
  return {items,unknown:[...new Set(unknown)],clarify:false};
 }
@@ -2879,6 +2914,13 @@ function atlasPantryMatchIngredient(key,items,basics=false){
  }
  const direct=byKey(key);if(direct)return {kind:'exact',keys:[direct.key],basic:false};
  if(base.has(key))return {kind:'exact',keys:[],basic:true};
+ // A light dairy cream of unspecified fat percentage is a possible match, not a stock guarantee.
+ if(/^creme legere(?: |$)/.test(key)){
+  const light=byKey('creme legere');if(light)return {kind:'verify',keys:[light.key],basic:false};
+ }
+ if(key==='creme legere'){
+  const light=items.find(x=>/^creme legere(?: |$)/.test(x.key));if(light)return {kind:'verify',keys:[light.key],basic:false};
+ }
  const families=atlasPantryFamilies(key);
  // Les formes différentes restent à vérifier, jamais marquées comme déjà possédées.
  if(families.length){
@@ -2903,7 +2945,7 @@ function atlasPantryRows(items=atlasPantryItems,basics=atlasPantryBasics){
 function atlasPantryWelcome(){
  atlasPantryItems=[];atlasPantryUnknown=[];atlasPantryBasics=false;atlasPantrySelected=null;
  $('pantryBasics').checked=false;
- chefAppend('assistant','Dis-moi ce que tu as dans ton frigo, ton congélateur ou ton placard. Tu peux tout me dicter d’un coup.\nPar exemple : poulet, skyr, champignons et courgettes.\nJe te proposerai les recettes de la bibliothèque qui utilisent le mieux ces ingrédients.');
+ chefAppend('assistant','Dis-moi ce que tu as dans ton frigo, ton congélateur ou ton placard. Tu peux dicter toute ta liste naturellement, sans dire « virgule ».\nPar exemple : poulet crème allégée pâtes poivrons champignons.\nJe te proposerai les recettes de la bibliothèque qui utilisent le mieux ces ingrédients.');
 }
 function atlasPantryButton(row){
  const r=row.r,b=chefNode('button','chef-result pantry-result');b.type='button';
@@ -2919,11 +2961,11 @@ function atlasPantryButton(row){
 }
 function atlasPantryResults(){
  const rows=atlasPantryRows();
- const unknown=atlasPantryUnknown.length?'\nJe n’ai pas identifié : '+atlasPantryUnknown.join(', ')+'. Tu peux corriger ou compléter ta liste.':'';
- if(!atlasPantryItems.length){chefAppend('assistant','Je n’ai pas encore reconnu d’ingrédient. Indique-moi des aliments séparés par des virgules ou « et ».'+unknown);return}
+ const unknown=atlasPantryUnknown.length?'\nJe n’ai pas identifié : '+atlasPantryUnknown.join(', ')+'. Je garde les autres aliments ; tu peux corriger ou compléter ta liste.':'';
+ if(!atlasPantryItems.length){chefAppend('assistant','Je n’ai pas encore reconnu d’ingrédient. Tu peux dicter les aliments à la suite ou les écrire.'+unknown);return}
  const list=atlasPantryItems.map(x=>x.label).join(', ');
  const complete=rows.filter(x=>x.complete).length;
- let msg='J’ai noté : '+list+'.'+unknown;
+ let msg='J’ai reconnu '+atlasPantryItems.length+' aliment'+(atlasPantryItems.length>1?'s':'')+' : '+list+'.'+unknown;
  if(atlasPantryBasics)msg+='\nJ’inclus aussi l’huile d’olive, le sel, le poivre et l’eau.';
  if(!rows.length){chefAppend('assistant',msg+'\nJe n’ai pas de fiche correspondante. Essaie d’ajouter un autre aliment ou de préciser le nom.');return}
  msg+='\n'+(complete?complete+' fiche'+(complete>1?'s':'')+' dont tous les ingrédients sont repérés.': 'Voici les fiches les plus proches de ce que tu as.')+'\nVérifie les quantités, la variété et l’état cru, cuit ou décongelé avant de cuisiner.';
@@ -2942,8 +2984,8 @@ function atlasPantryAsk(input){
  if(/^(?:repartir de zero|nouvelle liste|efface(?: ma liste)?|effacer(?: ma liste)?)$/.test(n)){chefWelcome();return}
  chefVoiceCancel();$('chefQuestion').value='';chefAppend('user',q);
  const result=atlasPantryParse(q);
- if(result.clarify){chefAppend('assistant','Pour éviter de confondre ce que tu as avec ce que tu veux éviter, indique seulement les aliments disponibles, séparés par des virgules.');return}
- if(!result.items.length){atlasPantryUnknown=result.unknown;chefAppend('assistant','Je n’ai pas reconnu d’aliment dans cette réponse. Essaie par exemple « poulet, champignons, riz ».'+(result.unknown.length?' Non reconnu : '+result.unknown.join(', ')+'.':''));return}
+ if(result.clarify){chefAppend('assistant','Pour éviter de confondre ce que tu as avec ce que tu veux éviter, indique seulement les aliments disponibles. Tu peux les dicter à la suite.');return}
+ if(!result.items.length){atlasPantryUnknown=result.unknown;chefAppend('assistant','Je n’ai pas reconnu d’aliment dans cette réponse. Essaie par exemple « poulet champignons riz ».'+(result.unknown.length?' Non reconnu : '+result.unknown.join(', ')+'.':''));return}
  const add=/^(?:ajoute|j ai aussi|j ai encore|et |en plus)/.test(n);
  atlasPantryItems=add?[...new Map([...atlasPantryItems,...result.items].map(x=>[x.key,x])).values()]:result.items;
  atlasPantryUnknown=add?[...new Set([...atlasPantryUnknown,...result.unknown])]:result.unknown;
@@ -2971,7 +3013,7 @@ function atlasPantryIngredientBadge(r,index){
 $('pantryOpen').addEventListener('click',()=>atlasPantryOpen());
 $('chefSuggestPantry').addEventListener('click',()=>atlasPantryOpen());
 $('pantryExit').addEventListener('click',atlasPantryExit);
-$('pantryEdit').addEventListener('click',()=>{if(!atlasPantryItems.length)return;$('chefQuestion').value=atlasPantryItems.map(x=>x.label).join(', ')+ (atlasPantryUnknown.length?', '+atlasPantryUnknown.join(', '):'');$('chefQuestion').focus?.()});
+$('pantryEdit').addEventListener('click',()=>{if(!atlasPantryItems.length&&!atlasPantryUnknown.length)return;$('chefQuestion').value=[...atlasPantryItems.map(x=>x.label),...atlasPantryUnknown].join(', ');$('chefQuestion').focus?.()});
 $('pantryBasics').addEventListener('change',()=>{atlasPantryBasics=$('pantryBasics').checked;atlasPantrySelected=null;if(atlasPantryItems.length)atlasPantryResults()});
 $('pantryReturnIdeas').addEventListener('click',()=>atlasPantryOpen());
 

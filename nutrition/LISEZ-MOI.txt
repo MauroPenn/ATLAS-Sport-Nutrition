@@ -1,17 +1,17 @@
-ATLAS 2027 SPORT & NUTRITION — V22.5.13
+ATLAS 2027 SPORT & NUTRITION — V22.5.14
 1 089 recettes · 1 089 illustrées · 22 catégories
 
-Nouveau : Cuisiner avec les restes de mon frigo et congélateur.
-Depuis l’accueil ou l’assistant culinaire, indique les aliments disponibles en français, au clavier ou au micro.
-Les propositions utilisent le catalogue local et précisent les ingrédients à compléter et à vérifier. Les quantités, états et formes doivent être contrôlés avant de cocher les ingrédients. Option volontaire pour inclure huile d’olive, sel, poivre et eau.
-La recherche d’accueil repart désormais de toutes les catégories à chaque nouvelle saisie. « pain » / « pains » : les 21 pains maison ; « avec du pain » : recherche dans les ingrédients. Les filtres Favoris et Avis restent actifs si choisis.
-La création libre de nouvelles fiches et les substitutions automatiques ne sont pas incluses dans cette version.
+Correction ciblée : reconnaissance des listes dictées sans virgules dans « Cuisiner avec les restes de mon frigo et congélateur ».
+Exemple testé : poulet crème allégée pâte poivrons champignons -> 5 aliments reconnus.
+Les noms composés sont préservés (pommes de terre, farine de pois chiches). Les mots inconnus sont signalés sans bloquer les aliments reconnus.
+Les variantes de crème restent à vérifier selon les quantités et la nature du produit.
+Pas de modification du catalogue ni des images, du planificateur ou des courses.
 
-INSTALLATION DEPUIS V22.5.12
+INSTALLATION DEPUIS V22.5.13
 1. Extraire cette archive dans le dossier nutrition du dépôt :
    C:\Users\Admin\Documents\GitHub\ATLAS-Sport-Nutrition\nutrition
 2. Accepter le remplacement de index.html et LISEZ-MOI.txt.
 3. Ne rien supprimer du dossier assets ni modifier le JSON des 1 089 recettes.
 4. Dans GitHub Desktop, vérifier les 2 fichiers modifiés ; saisir :
-   ATLAS 2027 Nutrition V22.5.13 - Mes restes et recherche globale
+   ATLAS 2027 Nutrition V22.5.14 - Dictee des ingredients
 5. Commit to main, puis Push origin. Attendre la publication et actualiser la page Nutrition (Ctrl+F5).
