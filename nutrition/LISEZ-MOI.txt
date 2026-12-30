@@ -1,15 +1,16 @@
-ATLAS 2027 SPORT & NUTRITION — V22.5.11
-1 089 recettes · 889 illustrées · 200 nouvelles fiches · 22 catégories
-Mise à jour des recettes seulement. Les 200 photos seront ajoutées dans un prochain lot.
-Les recettes sont des créations ATLAS inspirées des familles de plats observées sur CuisineAZ, sans reprise de fiches ou d’images. Recettes à tester; valeurs nutritionnelles estimées, non validées CIQUAL; IG des plats non mesuré.
-Les 889 fiches précédentes, leurs identifiants, leurs photos et les fonctions existantes sont conservés.
-Le nom ATLAS 2027 est affiché dans l’espace Nutrition sans modifier l’adresse de publication.
- 
-INSTALLATION DEPUIS V22.5.10
+ATLAS 2027 SPORT & NUTRITION — V22.5.12
+1 089 recettes · 1 089 illustrées · 22 catégories
+200 nouvelles illustrations originales générées et optimisées WebP (960 × 720 et 480 × 360).
+Recherche catalogue : accents, œ/oe, æ/ae, singulier/pluriel, catégories, titres et ingrédients.
+Les catégories directement recherchées sont prioritaires. Exemple : pain/pains → les 21 pains maison en premier.
+Les 889 illustrations précédentes et les 1 089 recettes, identifiants, favoris, avis, menus et courses sont conservés.
+Les valeurs nutritionnelles demeurent indicatives ; recettes à tester en cuisine.
+
+INSTALLATION DEPUIS V22.5.11
 1. Extraire cette archive dans le dossier nutrition du dépôt :
    C:\Users\Admin\Documents\GitHub\ATLAS-Sport-Nutrition\nutrition
-2. Accepter le remplacement de index.html et LISEZ-MOI.txt. Nouveau fichier ATLAS_Nutrition_1089_recettes.json.
-3. Ne rien supprimer du dossier assets ni modifier ses photos. L’ancien JSON peut rester en sauvegarde.
-4. Dans GitHub Desktop, vérifier les 3 fichiers ajoutés/modifiés ; saisir :
-   ATLAS 2027 Nutrition V22.5.11 - 1089 recettes
+2. Accepter le remplacement de index.html, ATLAS_Nutrition_1089_recettes.json et LISEZ-MOI.txt.
+3. Ne rien supprimer du dossier assets ni modifier ses photos.
+4. Dans GitHub Desktop, vérifier les 403 fichiers ajoutés/modifiés ; saisir :
+   ATLAS 2027 Nutrition V22.5.12 - 1089 recettes illustrees et recherche
 5. Commit to main, puis Push origin. Attendre la publication et actualiser la page Nutrition (Ctrl+F5).
