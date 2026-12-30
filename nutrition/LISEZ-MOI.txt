@@ -1,62 +1,52 @@
 ATLAS 2027 — SPORT & NUTRITION
-V23.0 — Atelier de création culinaire
-Mise à jour différentielle depuis V22.5.14
+V23.1 — Classement des créations et rendement facultatif
+Mise à jour différentielle depuis V23.0
 
 INSTALLATION
-1. Dans GitHub Desktop, sélectionner le dépôt ATLAS-Sport-Nutrition (main).
-2. Extraire CE ZIP dans :
+1. Avant la mise à jour, si tu le souhaites, exporte tes créations personnelles
+   depuis Mes créations > Exporter mes créations (sauvegarde JSON).
+2. Dans GitHub Desktop, sélectionner ATLAS-Sport-Nutrition (main).
+3. Extraire CE ZIP dans :
    C:\Users\Admin\Documents\GitHub\ATLAS-Sport-Nutrition\nutrition
-   Remplacer les 2 fichiers existants (index.html et LISEZ-MOI.txt).
+   Remplacer uniquement index.html et LISEZ-MOI.txt.
    Ne pas supprimer le dossier assets, les illustrations ou le catalogue JSON.
-3. Vérifier les 2 fichiers modifiés dans Changes.
-4. Summary : ATLAS 2027 Nutrition V23.0 - Atelier de creation culinaire
-5. Commit 2 files to main, puis Push origin.
-6. Attendre le déploiement GitHub Pages et actualiser la page (Ctrl+F5).
-   Les 1 089 recettes officielles et leurs illustrations sont conservées.
+4. Vérifier les 2 fichiers modifiés.
+5. Summary : ATLAS 2027 Nutrition V23.1 - Categories et rendement facultatif
+6. Commit 2 files to main, puis Push origin. Attendre le déploiement et actualiser
+   la page (Ctrl+F5).
 
 NOUVEAUTÉS
-- Créer ma recette : dialogue guidé (texte ou micro) pour les ingrédients et
-  quantités, puis les étapes, le titre, le rendement et les temps manquants.
-- La dictée reconnaît notamment les quantités écrites ou dites en français,
-  les unités courantes, les séparateurs et certaines formulations sans virgules.
-- Prévisualisation de la fiche, proposition de catégorie, correction de chaque
-  ingrédient, des quantités, des étapes, du titre, du rendement et des durées.
-- Photo facultative : importer une image, optimisée localement en WebP lorsque
-  le navigateur le permet (JPEG sinon). Possibilité de changer ou retirer la photo.
-- Enregistrer ma recette : rubrique Mes créations. Fiches personnelles accessibles
-  dans le catalogue, les recherches, les menus, les courses et l'impression.
-- Modifier une copie à partir d'une recette officielle (l'original reste intact).
-  Interprétation simple de « remplace X par Y » ou « remplace X par 100 g de Y ».
-  Vérifier la quantité et revoir les étapes adaptées : elles ne sont pas
-  réécrites automatiquement de façon fiable.
-- Modifier ou supprimer une création personnelle.
-- Export/import JSON des créations et photos pour sauvegarder ou transférer
-  la bibliothèque personnelle. Une importation ajoute les recettes absentes,
-  sans écraser celles déjà présentes.
+- Une création est intégrée directement dans une catégorie existante du catalogue,
+  y compris dans le total général. Le sélecteur de catégorie est visible dans
+  l'aperçu, sans ouvrir la correction détaillée.
+- La catégorie existante Pâtes à tartiner est affichée sous le nom
+  Pâtes à tartiner & confitures. Elle conserve son identifiant interne ;
+  aucune recette officielle n'est déplacée ni modifiée.
+- Une confiture est proposée dans cette catégorie. Les créations récentes
+  apparaissent en tête de leur catégorie. Mes créations reste un raccourci de
+  recherche, d'export et d'import, pas un catalogue séparé.
+- Le rendement est facultatif. On peut le laisser vide, dire "passer" ou saisir
+  librement une indication, par exemple "1 pot de 500 g" ou "environ 500 g".
+  Pour les confitures et autres recettes à préparer en entier, l'assistant
+  ne pose pas la question. Le champ reste disponible dans la prévisualisation.
+- Si aucun rendement n'est donné, les quantités saisies correspondent à une
+  préparation complète ; aucun nombre de personnes n'est imposé. La fiche
+  peut toujours être ajoutée aux courses et ses quantités ajustées.
+- Les annotations sur les ingrédients et l'import d'images restent disponibles.
+
+POUR TA CONFITURE DÉJÀ CRÉÉE
+Ouvre la confiture (recherche ou Mes créations), puis Modifier ma recette.
+Dans la prévisualisation, sélectionne Pâtes à tartiner & confitures.
+Supprime le rendement s'il ne te convient pas, ou écris 1 pot de 500 g.
+Ajouter / changer la photo : choisis ta photo de confiture fraise-myrtille.
+Enregistre les modifications. La même fiche, ses ingrédients et annotations
+sont conservés ; la recette rejoint la catégorie choisie.
 
 À SAVOIR
-Les créations sont enregistrées dans le stockage local du navigateur, uniquement
-après validation. Elles ne sont pas publiées dans GitHub et ne se synchronisent
-pas automatiquement entre ordinateur, tablette et téléphone. Les exportations
-permettent de les transférer et de les sauvegarder. Le stockage est limité ;
-si une photo dépasse la capacité disponible, retirer la photo ou libérer de
-l'espace et réessayer. Ne pas effacer les données du site sans sauvegarde.
-La dictée dépend du service vocal du navigateur (Chrome recommandé).
-L'assistant fonctionne par reconnaissance locale, sans IA générative connectée.
-Relire la dictée avant de valider, notamment les ingrédients/quantités et la cuisson.
-Nutrition et IG non calculés ; allergènes à vérifier pour chaque création.
-
-TEST CONSEILLÉ
-« 200 grammes de farine d'avoine deux œufs 150 grammes de skyr 2 pommes »
-puis :
-« Mélange la farine avec les œufs et le skyr puis ajoute les pommes ensuite
-enfourne trente minutes à 180 degrés. Pour six muffins. »
-Nom : Muffins aux pommes
-Temps de préparation : dix minutes
-Vérifier la fiche et ajouter une photo facultative, puis enregistrer.
-Ce scénario sert à essayer la reconnaissance, pas à valider une recette en cuisine.
-Vérifier ensuite Mes créations, l'ajout aux courses, l'impression et la copie
-d'une recette existante.
-
-V23.0 : première version fonctionnelle de l'atelier. Des formulations de dictée
-plus complexes pourront nécessiter une correction dans la fiche.
+Cette mise à jour garde les clés du stockage local de la V23.0. Les créations
+restent enregistrées dans le navigateur sur le même appareil et à la même adresse
+de l'application. Elles ne sont pas publiées dans GitHub et ne se synchronisent
+pas automatiquement entre appareils. Sauvegarde-les régulièrement par export JSON.
+Les 1 089 recettes officielles et leurs illustrations sont inchangées.
+Les valeurs nutritionnelles des créations ne sont pas calculées automatiquement.
+La photo importée est optimisée localement dans le navigateur.
