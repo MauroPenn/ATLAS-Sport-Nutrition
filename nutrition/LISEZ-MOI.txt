@@ -1,21 +1,30 @@
-ATLAS SPORT & NUTRITION — V22.5.8
-725 recettes illustrées — pizzas et focaccias en préparations entières
+ATLAS SPORT & NUTRITION — V22.5.9
+889 recettes — enrichissement des trois livrets culinaires
 
-MISE À JOUR DEPUIS V22.5.7
+MISE À JOUR DEPUIS V22.5.8
 1. Extraire cette archive dans le dossier nutrition de ton dépôt ATLAS-Sport-Nutrition.
    C:\Users\Admin\Documents\GitHub\ATLAS-Sport-Nutrition\nutrition
-2. Remplacer index.html et LISEZ-MOI.txt. Conserver assets et tous les catalogues JSON.
-3. Dans GitHub Desktop, saisir : ATLAS Nutrition V22.5.8 - Pizzas et focaccias entieres
+2. Remplacer index.html et LISEZ-MOI.txt. Conserver assets et tous les anciens catalogues JSON.
+   Le nouveau catalogue ATLAS_Nutrition_889_recettes.json est inclus.
+3. Dans GitHub Desktop, saisir : ATLAS Nutrition V22.5.9 - 889 recettes
 4. Commit to main, puis Push origin. Attendre le déploiement GitHub Pages et actualiser la page (Ctrl+F5).
-Les 725 recettes, photos, favoris, avis, courses et menus enregistrés sont conservés.
 
-CORRECTION
-- Comme les cakes et les gâteaux, les 27 recettes des Pizzas maison et les 15 recettes des Focaccias sont désormais traitées comme des préparations entières dans l'assistant, le midi comme le soir.
-- L'assistant ne demande ni le nombre de repas, ni le nombre de personnes : une sélection correspond à une préparation avec les quantités d'origine de la fiche.
-- Les courses reprennent les quantités exactes de la recette. Dans les menus, chaque préparation principale occupe par défaut un seul repas. Il reste possible d'ajuster manuellement le nombre de préparations entières.
-- La règle s'applique également à une nouvelle pizza/focaccia ajoutée directement au menu ou choisie en remplacement d'une recette. En cas de remplacement, le nombre de repas déjà prévu est conservé.
-- Les préparations déjà enregistrées ne sont pas modifiées rétroactivement. Les autres recettes conservent leurs questions et calculs habituels. Le visuel, les avatars, les miniatures et le bouton d'effacement des courses sont inchangés.
+CATALOGUE
+- 725 fiches et illustrations d’origine conservées sans modification des identifiants.
+- 164 nouvelles fiches (74 du premier livret, 42 du second, 48 du troisième), soit 889 fiches au total.
+- 22 catégories, dont Sauces & condiments (13), Accompagnements (16), Sandwichs, wraps & burgers (8), Boissons & smoothies (4).
+- Les ingrédients, les quantités, étapes, indications de temps et estimations nutritionnelles figurent dans les nouvelles fiches. Ce sont des adaptations à tester en cuisine, non des résultats de mesures.
+- Pas de points Weight Watchers importés, pas de garantie IG bas. Les calculs nutritionnels sont des estimations génériques provisoires, à valider et à ajuster aux produits utilisés.
+- 22 entrées nécessitant des vérifications et 23 doublons/entrées proches ne sont pas importés à ce stade. Certaines variantes ont été différenciées volontairement.
+- Les 164 illustrations restent à créer. Les nouvelles fiches s'affichent sans photo cassée; les anciennes gardent leurs photos.
+- Les recettes au saumon et aux haricots rouges sont conservées pour diversifier le catalogue; des options sont indiquées dans les fiches concernées.
 
-TEST CONSEILLÉ
-Constituer un menu dîner, sélectionner une pizza et une focaccia, valider : l'assistant doit confirmer deux préparations entières sans poser les questions de quantités ou de personnes. Refuser les compléments si souhaité et consulter les courses. Vérifier également une sélection mixte (soupe + pizza) : seules les questions concernant la soupe doivent être posées.
-Tests automatisés OK pour les deux catégories, les quantités exactes, la sélection mixte, le calendrier, le réglage du nombre de personnes et les anciennes fonctionnalités. Le test réel sur ton appareil reste à faire.
+ASSISTANT ET MENUS
+- Recherche locale étendue automatiquement aux ingrédients et nouvelles catégories. Les gnocchis faits maison sont reconnus comme pâtes.
+- Les sandwiches et wraps sont disponibles en repas principaux. Les sauces, boissons et accompagnements seuls sont exclus des suggestions automatiques de repas principaux. Ils restent accessibles depuis le catalogue et peuvent être ajoutés aux courses ou aux menus comme compléments.
+- Navigation, paniers, ajustement des portions et règles des préparations entières conservés. Les anciens avis, favoris, menus et courses restent enregistrés sur le même navigateur et la même adresse GitHub Pages.
+- Cette mise à jour n'ajoute pas encore le mode frigo-congélateur ou l'IA générative.
+
+TESTS
+Tests automatisés réussis : ouverture des 889 fiches, 725 photos, recherche, nouvelles catégories, fiches sans photos, mise à l'échelle des ingrédients, courses, favoris, avis, menus et navigation, dictée simulée et comportement sans micro.
+Test réel sur PC/téléphone à faire. Les 164 recettes n'ont pas été testées en cuisine.
