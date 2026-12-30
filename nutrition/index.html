@@ -502,6 +502,51 @@ button.review-badge:hover{border-color:var(--accent)}
  #shoppingDialog #shoppingList .shop-stock-form .btn{min-width:88px;padding:8px 9px}
 }
 
+
+/* V22.5.7 — clear left/right conversation with the original ATLAS chef. */
+#chefMessages{--chat-avatar:40px;--chat-gap:10px;background:#141719;scrollbar-color:#485054 transparent;padding:20px 24px}
+#chefMessages .chef-message{display:flex;align-items:flex-end;gap:var(--chat-gap);margin:0 0 15px;min-width:0}
+#chefMessages .chef-message.assistant{justify-content:flex-start}
+#chefMessages .chef-message.user{justify-content:flex-end}
+#chefMessages .chef-message-avatar{order:-1;width:var(--chat-avatar);height:var(--chat-avatar);flex:0 0 var(--chat-avatar);border-radius:50%;object-fit:cover;object-position:70% 30%;border:1px solid #806044;background:#242729;align-self:flex-end}
+#chefMessages .chef-message .chef-bubble{box-sizing:border-box;min-width:0;max-width:calc(100% - var(--chat-avatar) - var(--chat-gap));flex:0 1 auto;padding:12px 15px;border-radius:16px 16px 16px 4px;background:#242b2e;border:1px solid #354044}
+#chefMessages .chef-message.user .chef-bubble{max-width:82%;background:#492e20;border-color:#97623b;color:#fff4e9;border-radius:16px 16px 4px 16px}
+#chefMessages .chef-bubble-text{margin:0;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}
+#chefMessages .guide-selection-panel{padding-left:calc(var(--chat-avatar) + var(--chat-gap));box-sizing:border-box}
+#chefMessages .guide-selection-panel[hidden]{display:none!important}
+#chefMessages .guide-selection-panel .guide-selection-bubble{max-width:100%!important;width:100%;margin-top:-6px}
+#chefMessages .chef-selected-recipes{display:grid;grid-template-columns:minmax(0,1fr);gap:7px;margin-top:10px;min-width:0}
+#chefMessages .chef-selected-recipe{display:flex;align-items:center;gap:9px;min-width:0;background:#211f1e;border:1px solid #70503a;padding:6px;border-radius:9px}
+#chefMessages .chef-selected-thumb{width:56px;height:42px;border-radius:6px;object-fit:cover;flex:none}
+#chefMessages .chef-selected-title{font-size:13px;font-weight:650;line-height:1.35;min-width:0;overflow-wrap:anywhere;color:#f7e7d8}
+.guide-catalog-chip{display:inline-flex;align-items:center;gap:6px;min-width:0;max-width:100%;padding:4px 8px 4px 4px}
+.guide-chip-thumb{width:32px;height:25px;object-fit:cover;border-radius:4px;flex:none}
+.guide-chip-label{min-width:0;overflow-wrap:anywhere}
+.guide-chip-remove{flex:none;padding:0 2px;color:#c7efcf;font-size:16px}
+.assistant-nav .btn{min-width:0;white-space:normal;overflow-wrap:normal;line-height:1.2}
+#shoppingDialog .shop-footer{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.82fr) minmax(0,1.08fr);align-items:stretch;gap:8px}
+#shoppingDialog .shop-footer>.btn{min-width:0;white-space:normal;line-height:1.2}
+#shoppingDialog .shop-footer>.shop-clear{color:#f3b2a1;border-color:#89594e;background:#2c2424}
+#shoppingDialog .shop-footer>.shop-clear:not(:disabled):hover{background:#462b25;border-color:#e19b8b}
+#shoppingDialog .shop-footer>.shop-clear:disabled{opacity:.42}
+#shoppingDialog .shop-other-actions{grid-column:1/-1}
+#chefDialog.recipe-assistant #chefMessages{--chat-avatar:30px;--chat-gap:7px;padding:12px}
+#chefDialog.recipe-assistant #chefMessages .chef-message.user .chef-bubble{max-width:90%}
+@media(max-width:680px){
+ #chefMessages{--chat-avatar:32px;--chat-gap:7px;padding:12px}
+ #chefMessages .chef-message{margin-bottom:12px}
+ #chefMessages .chef-message .chef-bubble{padding:10px 11px}
+ #chefMessages .chef-message.user .chef-bubble{max-width:88%}
+ #chefMessages .chef-selected-thumb{width:47px;height:38px}
+ #chefMessages .chef-selected-title{font-size:12px}
+}
+@media(max-width:480px){
+ #shoppingDialog .shop-footer{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:7px}
+ #shoppingDialog #shopShareMain{grid-column:1/-1}
+ #shoppingDialog .shop-footer>.btn{font-size:12px;padding:8px}
+ #chefDialog.recipe-assistant #chefMessages{--chat-avatar:28px;--chat-gap:6px;padding:8px}
+}
+
 </style>
 </head>
 <body>
@@ -509,7 +554,7 @@ button.review-badge:hover{border-color:var(--accent)}
  <div class="brand"><div class="brandmark" aria-hidden="true"></div><div class="brandtext"><div class="brandname">ATLAS</div><small>SPORT &amp; NUTRITION</small></div></div>
  <div class="head-actions" id="recipeActions" hidden><button type="button" class="btn secondary favorite" id="favorite" aria-pressed="false" aria-label="Ajouter aux favoris"><span class="symbol" id="favIcon" aria-hidden="true">♡</span><span class="favorite-label" id="favText">Favoris</span></button></div>
 </header>
-<nav class="wrap atlas-nav" aria-label="Navigation Nutrition"><button type="button" class="btn secondary" id="navCatalog" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h6a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H4zM20 5h-6a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h6z"/></svg> Recettes</button><button type="button" class="btn secondary" id="navAssistant" aria-pressed="false">Assistant culinaire</button><button type="button" class="btn secondary" id="navPlan" aria-current="false">Mes menus</button><button type="button" class="btn secondary" id="catalogShopping" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h3l3 13h12l2-9H6M9 21h.1M19 21h.1"/></svg> Mes courses <span class="atlas-nav-count" id="catalogShopCount">0</span></button></nav>
+<nav class="wrap atlas-nav" aria-label="Navigation Nutrition"><button type="button" class="btn secondary" id="navCatalog" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h6a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H4zM20 5h-6a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h6z"/></svg> Recettes</button><button type="button" class="btn secondary" id="navAssistant" aria-pressed="false">Assistant culinaire</button><button type="button" class="btn secondary" id="navPlan" aria-current="false">Constituer mes menus</button><button type="button" class="btn secondary" id="catalogShopping" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h3l3 13h12l2-9H6M9 21h.1M19 21h.1"/></svg> Mes courses <span class="atlas-nav-count" id="catalogShopCount">0</span></button></nav>
 <main class="wrap catalog" id="catalog">
 <section class="catalog-hero"><div class="catalog-hero-copy"><h1>Les recettes ATLAS</h1><p>725 recettes maison, dont 100 nouvelles recettes de pâtes, pizzas et focaccias.</p><div class="catalog-stats"><strong>725</strong><span>recettes</span><strong>18</strong><span>catégories</span><strong>725</strong><span>illustrées</span></div><div class="chef-entry"><button type="button" class="btn primary" id="chefOpen">Parler à l’assistant culinaire ATLAS</button><small>Que puis-je cuisiner pour toi ?</small></div></div><div class="catalog-visual"><img id="catalogChef" alt="Assistant culinaire ATLAS Sport et Nutrition"></div></section>
 <div class="catalog-tools"><label class="sr-only" for="recipeSearch">Rechercher une recette</label><input id="recipeSearch" type="search" placeholder="Rechercher une recette, un ingrédient…" autocomplete="off"><button type="button" class="btn secondary" id="favoriteFilter" aria-pressed="false">♡ Favoris</button></div>
@@ -526,7 +571,7 @@ button.review-badge:hover{border-color:var(--accent)}
 <p class="catalog-note">725 recettes · 725 illustrations intégrées · catalogue entièrement illustré. Valeurs nutritionnelles provisoires à valider avec CIQUAL. Temps hors repos, sauf indication.</p>
 </main>
 <main class="wrap" id="planPage" hidden>
- <section class="panel plan-panel"><div class="plan-head"><div><h1>Mes menus</h1><p>Prépare tes déjeuners et dîners, puis ajoute des compléments si tu le souhaites.</p></div><button class="btn secondary" type="button" id="planAskAssistant">Préparer avec l’assistant</button></div>
+ <section class="panel plan-panel"><div class="plan-head"><div><h1>Constituer mes menus</h1><p>Prépare tes déjeuners et dîners, puis ajoute des compléments si tu le souhaites.</p></div><button class="btn secondary" type="button" id="planAskAssistant">Préparer avec l’assistant</button></div>
  <div class="plan-switch"><button type="button" class="btn secondary" id="planFlex">Menu flexible</button><button type="button" class="btn secondary" id="planCalendarMode">Planning par jours</button></div>
  <details class="plan-manual-settings"><summary>Réglages manuels du planning</summary><div class="plan-settings"><label>Semaine du<input type="date" id="planWeek"></label><label>Jours à prévoir<input id="planDaysCount" type="number" min="1" max="7" value="7"></label><label>Personnes<input type="number" id="planPeople" min="1" max="12" value="2"></label><label>Nombre de repas<input type="number" id="planTarget" min="1" max="21" value="7"></label><label>Type de repas<select id="planMealType"><option value="diner">Dîners</option><option value="dejeuner">Déjeuners</option><option value="matin">Petits-déjeuners</option><option value="matinMidi">Petits-déjeuners + déjeuners</option><option value="matinSoir">Petits-déjeuners + dîners</option><option value="midiSoir">Déjeuners + dîners</option><option value="mixte">Tous les repas</option></select></label></div>
  </details><div id="planScopeSummary" class="plan-muted"></div><div class="plan-summary" id="planSummary" aria-live="polite"></div></section>
@@ -607,7 +652,7 @@ button.review-badge:hover{border-color:var(--accent)}
  <details class="shop-add-detail"><summary>+ Ajouter un produit</summary><form id="shoppingManualForm" class="shop-manual"><div class="shop-manual-fields"><label class="sr-only" for="shopManualName">Produit</label><input id="shopManualName" placeholder="Nom du produit" required maxlength="200"><label class="sr-only" for="shopManualQty">Quantité</label><input id="shopManualQty" type="number" step="any" min="0.01" placeholder="Qté"><label class="sr-only" for="shopManualUnit">Unité</label><select id="shopManualUnit"><option value="pièce">pièce(s)</option><option value="g">g</option><option value="kg">kg</option><option value="ml">ml</option><option value="l">l</option><option value="boîte">boîte</option><option value="sachet">sachet</option><option value="pot">pot</option><option value="c. à soupe">c. à soupe</option><option value="c. à café">c. à café</option></select><button class="btn secondary" type="submit">Ajouter</button></div><small>Quantité facultative : le produit sera noté « Au besoin ».</small></form></details>
  <details class="shop-share" id="shopShareDetails" hidden><summary>Choisir un mode de partage</summary><div class="shop-share-grid"><button type="button" class="btn primary" id="whatsAppShopping">WhatsApp</button><button type="button" class="btn secondary" id="mailShopping">E-mail</button><button type="button" class="btn secondary" id="shareShopping">Partager via l’appareil</button><button type="button" class="btn secondary" id="copyShopping">Copier</button><button type="button" class="btn secondary" id="downloadShopping">Télécharger (.txt)</button><button type="button" class="btn secondary" id="printShopping">Imprimer / PDF</button></div><p class="shop-share-help">Choisis ton contact dans WhatsApp et confirme l’envoi. Le partage système dépend de l’appareil.</p></details>
  </div>
- <div class="dialog-foot shop-footer"><button type="button" class="btn secondary" id="shopReturnPlan">Mes menus</button><button type="button" class="btn primary" id="shopShareMain">Partager ma liste</button><details class="shop-other-actions"><summary>Autres options</summary><div><button type="button" class="btn secondary" id="shopContinueRecipes">Autres recettes</button><button type="button" class="btn secondary" id="clearShopping">Vider la liste</button><button type="button" class="btn secondary" id="closeShopping2"><span id="shopReturnButton">Terminé</span></button></div></details></div>
+ <div class="dialog-foot shop-footer"><button type="button" class="btn secondary" id="shopReturnPlan">Constituer mes menus</button><button type="button" class="btn secondary shop-clear" id="clearShopping">Effacer la liste</button><button type="button" class="btn primary" id="shopShareMain">Partager ma liste</button><details class="shop-other-actions"><summary>Autres options</summary><div><button type="button" class="btn secondary" id="shopContinueRecipes">Autres recettes</button><button type="button" class="btn secondary" id="closeShopping2"><span id="shopReturnButton">Terminé</span></button></div></details></div>
 </dialog>
 
 <dialog id="reviewDialog" aria-labelledby="reviewTitle">
@@ -658,7 +703,7 @@ button.review-badge:hover{border-color:var(--accent)}
   <div class="chef-chat-head-actions"><button type="button" class="btn secondary" id="chefNewChat">Nouveau</button><button type="button" class="x" id="chefClose" aria-label="Fermer l’assistant culinaire ATLAS">×</button></div>
  </div>
  <div id="chefRecipeContext" hidden><div><strong>RECETTE CONSULTÉE</strong><span id="chefContextTitle"></span></div></div>
- <div class="assistant-nav"><button type="button" class="btn secondary" id="assistantOtherRecipes">Autres recettes</button><button type="button" class="btn secondary" id="assistantLastRecipe" hidden>Dernière recette</button><button type="button" class="btn secondary" id="assistantShopping">Mes courses</button><button type="button" class="btn secondary" id="assistantPlan">Mes menus</button></div>
+ <div class="assistant-nav"><button type="button" class="btn secondary" id="assistantOtherRecipes">Autres recettes</button><button type="button" class="btn secondary" id="assistantLastRecipe" hidden>Dernière recette</button><button type="button" class="btn secondary" id="assistantShopping">Mes courses</button><button type="button" class="btn secondary" id="assistantPlan">Constituer mes menus</button></div>
 <section id="guideCatalogPicker" aria-label="Sélection des recettes du menu" hidden></section><div class="chef-chat-body" id="chefMessages" role="log" aria-live="polite" aria-label="Conversation avec l’assistant culinaire"></div>
  <div class="chef-composer">
   <div id="chefRecipeSuggestions" hidden><button type="button" class="chef-suggestion" id="chefRecipeIngredients">Ingrédients de cette recette</button><button type="button" class="chef-suggestion" id="chefRecipeVariants">Variantes possibles</button><button type="button" class="chef-suggestion" id="chefRecipeTip">Conseil culinaire</button></div>
@@ -1074,7 +1119,7 @@ $('addShopping').addEventListener('click',atlasShopAddRecipe);
 
 $('catalogShopping').addEventListener('click',atlasShopOpen);
 for(const id of ['closeShopping','closeShopping2'])$(id).addEventListener('click',()=>$('shoppingDialog').close());
-$('clearShopping').addEventListener('click',()=>{if(!window.confirm('Vider toute la liste générale de courses ?'))return;atlasShopping.sources=[];atlasShopping.manual=[];atlasShopping.checked={};atlasShopping.deductions={};atlasShopCommit()});
+$('clearShopping').addEventListener('click',()=>{if(!window.confirm('Effacer toute ta liste de courses, y compris les anciennes courses et les produits ajoutés à la main ? Tes menus et tes recettes seront conservés.'))return;atlasShopping.sources=[];atlasShopping.manual=[];atlasShopping.checked={};atlasShopping.deductions={};$('shopShareDetails').open=false;$('shopShareDetails').hidden=true;atlasShopCommit();$('shoppingInfo').textContent='Liste effacée. Tes menus et recettes sont conservés.'});
 $('shoppingManualForm').addEventListener('submit',e=>{
  e.preventDefault();const name=$('shopManualName').value.trim(),raw=$('shopManualQty').value.trim(),qty=raw===''?null:Number(raw.replace(',','.'));
  if(!name||qty!=null&&(!Number.isFinite(qty)||qty<=0))return;
@@ -1425,6 +1470,12 @@ function chefResultButton(r){
  b.addEventListener('click',()=>{$('chefDialog').close();openRecipe(r)});
  return b;
 }
+function chefChatAvatar(){
+ const img=chefNode('img','chef-message-avatar');img.src='assets/ui/atlas-chef.webp';img.alt='';img.width=40;img.height=40;img.loading='lazy';img.decoding='async';return img
+}
+function chefRecipeThumb(r,cls='chef-selected-thumb'){
+ const img=chefNode('img',cls);img.src=thumbAssets[r.id]||photoAssets[r.id];img.alt='';img.width=56;img.height=42;img.loading='lazy';img.decoding='async';return img
+}
 function chefAppend(role,message,result=null){
  const root=$('chefMessages'),row=chefNode('div','chef-message '+role),bubble=chefNode('div','chef-bubble');
  bubble.append(chefNode('p','chef-bubble-text',message));
@@ -1440,9 +1491,21 @@ function chefAppend(role,message,result=null){
    button.addEventListener('click',()=>chefShowResults(result));bubble.append(button);
   }
  }
- row.append(bubble);root.append(row);chefMessageCount++;
- while(root.children.length>32&&root.firstElementChild)root.firstElementChild.remove();
- root.scrollTop=0;root.scrollTop=root.scrollHeight;
+ row.append(bubble);if(role==='assistant')row.append(chefChatAvatar());root.append(row);chefMessageCount++;
+ while(root.children.length>(chefContextPlan?160:32)&&root.firstElementChild)root.firstElementChild.remove();
+ root.scrollTop=0;root.scrollTop=root.scrollHeight;return bubble
+}
+function chefSelectedRecipes(selection){
+ const chosen=selection.map(x=>atlasShoppingRecipeById.get(x.recipeId)).filter(Boolean);if(!chosen.length)return;
+ const root=$('chefMessages'),last=Array.from(root.children).filter(el=>!el.hidden&&!el.classList.contains('guide-selection-panel')).at(-1);
+ const msg=chosen.length===1?'Je choisis cette recette :':'Je choisis ces '+chosen.length+' recettes :';
+ let bubble;
+ if(last?.classList.contains('user')&&/^(?:valider ma selection|valide ma selection)$/.test(chefNormalize(last.children[0]?.children[0]?.textContent||''))){
+  bubble=last.children[0];bubble.replaceChildren(chefNode('p','chef-bubble-text',msg))
+ }else bubble=chefAppend('user',msg);
+ const list=chefNode('div','chef-selected-recipes');
+ for(const r of chosen){const item=chefNode('div','chef-selected-recipe');item.append(chefRecipeThumb(r),chefNode('span','chef-selected-title',r.title));list.append(item)}
+ bubble.append(list);root.scrollTop=root.scrollHeight
 }
 function chefWelcome(){
  chefVoiceCancel();
@@ -1810,7 +1873,7 @@ function atlasNavIntent(q){
    !/\b(?:ingredients?|preparation|variantes?|nutrition|conseil|quantite|photos?)\b/.test(n))return {type:'lastRecipe'};
  if(/^(?:retour (?:a la |sur la )?(?:fiche|recette)|reviens a la fiche|retour a la recette|retourne (?:a|sur|dans) la recette|reviens (?:a|sur|dans) la recette)$/.test(n))return {type:'lastRecipe'};
  if(inRecipe&&/\b(?:ajoute|ajouter|mets|mettre|garde|inclure)\b/.test(n)&&/\b(?:mes menus|mon menu|mon planning|ma semaine)\b/.test(n))return {type:'planAdd'};
- if(/^(?:(?:ouvre|affiche|montre|retour a|reviens a)(?: moi)? )?(?:mes menus|mon menu|mon planning|le planning|planning|planificateur)$/.test(n))return {type:'planOpen'};
+ if(/^(?:(?:ouvre|affiche|montre|retour a|reviens a)(?: moi)? )?(?:mes menus|constituer mes menus|mon menu|mon planning|le planning|planning|planificateur)$/.test(n))return {type:'planOpen'};
  if(!chefContextPlan&&(/\b(?:menu|menus|planning|planification|repas)\b/.test(n)&&/\b(?:semaine|hebdomadaire)\b/.test(n)||/\b(?:cette semaine|pour la semaine)\b/.test(n)&&/\b(?:je veux|je voudrais|j aimerais|je souhaite)\b/.test(n)||/\b(?:fais|prepare|propose|planifie|cree)\b.*\b(?:mes menus|mon menu|mon planning)\b/.test(n)))return {type:'planRequest'};
  if(/\b(?:recherche precedente|recherche initiale|premiere recherche|premier assistant|assistant initial|assistant du catalogue|assistant de recherche|assistant principal|assistant general|conversation precedente|conversation initiale|discussion precedente|discussion initiale)\b/.test(n)&&(go||/^(?:recherche precedente|premier assistant)$/.test(n)))return {type:'assistant'};
  // A request from a recipe to find a different recipe routes to the global search,
@@ -1967,7 +2030,7 @@ function planProposeLegacy(){
 function planPropose(){
  if(!mealPlan.scope)return planProposeLegacy();
  const supplements=mealPlan.groups.filter(g=>guideIsExtra(g.type)),kinds=planScopeKinds(),draft=mealPlan.groups.filter(g=>(g.approved||mealPlan.chat?.keepCurrent)&&!guideIsExtra(g.type)).map(g=>({...g,slots:[...g.slots]})),used=new Set(draft.map(g=>g.recipeId)),usedByType=Object.fromEntries(planKinds.map(t=>[t,0])),credited=new Set();
- for(const g of draft){if(!g.type)g.type=kinds.find(t=>g.slots.some(s=>s%3===planKinds.indexOf(t)))||kinds.find(t=>usedByType[t]+g.repeat<=planRoom(t))||kinds[0];usedByType[g.type]+=g.repeat;if(!kinds.includes(g.type)||usedByType[g.type]>planRoom(g.type)){planUpdate('Des repas déjà gardés dépassent le cadre choisi. Ajuste-les dans Mes menus avant de refaire les propositions.');return false}}
+ for(const g of draft){if(!g.type)g.type=kinds.find(t=>g.slots.some(s=>s%3===planKinds.indexOf(t)))||kinds.find(t=>usedByType[t]+g.repeat<=planRoom(t))||kinds[0];usedByType[g.type]+=g.repeat;if(!kinds.includes(g.type)||usedByType[g.type]>planRoom(g.type)){planUpdate('Des repas déjà gardés dépassent le cadre choisi. Ajuste-les dans Constituer mes menus avant de refaire les propositions.');return false}}
  for(const w of mealPlan.wishes){
   if(w.count==null){planUpdate('Combien de repas pour « '+w.query+' » ?');return false}
   const t=w.type||((kinds.length===1)?kinds[0]:null);if(!t||!kinds.includes(t)){planUpdate('Choisis le moment de « '+w.query+' » avec l’assistant.');return false}
@@ -2205,7 +2268,7 @@ function guideOpenCatalogPicker(){
  b.selection=(b.selection||[]).filter((x,i,a)=>atlasShoppingRecipeById.has(x.recipeId)&&a.findIndex(y=>y.recipeId===x.recipeId)===i).slice(0,35);
  root.replaceChildren();
  const header=planEl('div','guide-catalog-header'),topline=planEl('div','guide-catalog-topline'),title=planEl('h3','',b.type==='extras'?'Choisis tes préparations complémentaires':b.type==='dejeuner'?'Commençons par les déjeuners':'Passons aux dîners'),context=planEl('p','guide-catalog-context',b.suggested?'Voici mes suggestions. Tu peux modifier la sélection.':'Sélectionne les recettes que tu veux cuisiner. On verra les quantités juste après.');
- const help=planButton('Demander à l’assistant',()=>guideCatalogSuggestions(),'btn secondary');
+ const help=planButton('Demander à l’assistant',()=>guideCatalogSuggestions(true),'btn secondary');
  const back=planButton('← Retour',()=>guideBack(),'btn secondary');
  const tools=planEl('div','guide-catalog-tools'),query=planEl('input','guide-picker-input'),cat=planEl('select','guide-picker-category'),scope=planEl('select','guide-picker-category'),fav=planButton('♡ Favoris',()=>{p.favorites=!p.favorites;p.page=0;render()},'btn secondary');
  query.type='search';query.value=p.query||'';query.placeholder='Rechercher une recette, un ingrédient…';query.setAttribute('aria-label','Rechercher une recette');
@@ -2231,7 +2294,7 @@ function guideOpenCatalogPicker(){
   counter.textContent=b.selection.length+' recette'+(b.selection.length===1?'':'s')+' sélectionnée'+(b.selection.length===1?'':'s');
   validation.disabled=!b.selection.length;chosenRow.replaceChildren();
   if(!b.selection.length)chosenRow.append(planEl('span','guide-catalog-empty','Sélectionne les recettes qui te plaisent.'));
-  for(const x of b.selection){const r=atlasShoppingRecipeById.get(x.recipeId);const tag=planButton(r.title+' ×',()=>toggle(r.id),'guide-catalog-chip');tag.setAttribute('aria-label','Retirer '+r.title);chosenRow.append(tag)}
+  for(const x of b.selection){const r=atlasShoppingRecipeById.get(x.recipeId);const tag=planButton('',()=>toggle(r.id),'guide-catalog-chip');tag.append(chefRecipeThumb(r,'guide-chip-thumb'),planEl('span','guide-chip-label',r.title),planEl('span','guide-chip-remove','×'));tag.setAttribute('aria-label','Retirer '+r.title);chosenRow.append(tag)}
  }
  function toggle(id){
   if(!guideCatalogActive()||guideCurrent()!==b||b.picker!==p)return;
@@ -2266,13 +2329,13 @@ function guideOpenCatalogPicker(){
 }
 function guideCatalogConfirm(){
  if(!guideCatalogActive())return;
- const b=guideCurrent();if(!b.selection.length)return;guideStartQuantities()
+ const b=guideCurrent();if(!b.selection.length)return;chefSelectedRecipes(b.selection);guideStartQuantities()
 }
-function guideCatalogSuggestions(){
+function guideCatalogSuggestions(recordReply=false){
  const b=guideCurrent();if(!b)return;
  // Explicitly choosing assistant recommendations replaces any unconfirmed manual selection.
  if(b.selection.length&&!window.confirm('Passer aux suggestions de l’assistant ? Ta sélection non validée sera effacée.'))return;
- b.picker=null;b.selection=[];b.manual=false;guideStage('suggestCount')
+ if(recordReply)chefAppend('user','Propose-moi des recettes.');b.picker=null;b.selection=[];b.manual=false;guideStage('suggestCount')
 }
 function guideResumeCatalog(){
  if(!guideCatalogActive())return;
@@ -2365,7 +2428,7 @@ function guideMealChoice(){
   const label=planEl('label','guide-meal-choice'),input=planEl('input');input.type='checkbox';input.checked=d.mealChoice.includes(type);
   label.append(input,planEl('span','',txt));input.addEventListener('change',()=>{d.mealChoice=input.checked?[...new Set([...d.mealChoice,type])]:d.mealChoice.filter(x=>x!==type);validate.disabled=!d.mealChoice.length;guideCommit()});row.append(label)
  }
- const validate=planButton('Valider mon choix',()=>{if(d.mealChoice.length)guideStart(d.mealChoice)},'btn primary');validate.disabled=!d.mealChoice.length;bubble.append(row,validate)
+ const validate=planButton('Valider mon choix',()=>{if(d.mealChoice.length){chefAppend('user',guideTypes.filter(t=>d.mealChoice.includes(t)).map(t=>guidePlurals[t]).map((t,i)=>i===0?t.charAt(0).toUpperCase()+t.slice(1):t).join(' et '));guideStart(d.mealChoice)}},'btn primary');validate.disabled=!d.mealChoice.length;bubble.append(row,validate)
 }
 function guideRecipeType(b,r){return b.type==='extras'?r.category==='Collations'?'collation':r.category==='Desserts'?'dessert':guideWholeBatch(b,r)?'collation':'matin':b.type}
 // Whole recipes are recognized by their category, yield or preparation title, not an incidental ingredient.

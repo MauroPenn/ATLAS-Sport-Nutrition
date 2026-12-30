@@ -1,22 +1,22 @@
-ATLAS SPORT & NUTRITION — V22.5.6
-725 recettes illustrées — dialogue, préparations entières et courses
+ATLAS SPORT & NUTRITION — V22.5.7
+725 recettes illustrées — conversation et présentation améliorées
 
-MISE À JOUR DEPUIS V22.5.5
+MISE À JOUR DEPUIS V22.5.6
 1. Extraire cette archive dans le dossier nutrition de ton dépôt ATLAS-Sport-Nutrition.
    C:\Users\Admin\Documents\GitHub\ATLAS-Sport-Nutrition\nutrition
 2. Remplacer index.html et LISEZ-MOI.txt. Conserver assets et tous les catalogues JSON.
-3. Dans GitHub Desktop, saisir : ATLAS Nutrition V22.5.6 - Dialogue et courses corriges
+3. Dans GitHub Desktop, saisir : ATLAS Nutrition V22.5.7 - Conversation et visuel des menus
 4. Commit to main, puis Push origin. Attendre le déploiement GitHub Pages et actualiser la page (Ctrl+F5).
-Les 725 recettes, photos, favoris, avis, courses et menus enregistrés sont conservés.
+Les 725 recettes, photos, favoris, avis, courses et menus enregistrés sont conservés lors de la mise à jour.
 
-CORRECTIONS
-- La question de départ n'est plus affichée deux fois.
-- Si les déjeuners et les dîners ont été choisis, l'assistant annonce le passage aux dîners AVANT l'ouverture de leur sélection. Répondre oui, c'est parti ou utiliser le raccourci Choisir mes recettes.
-- Pour les préparations complémentaires entières (cakes, gâteaux, tartes, pains maison, pâtes à tartiner, etc.), une recette complète est prévue automatiquement. Les quantités originales sont reprises sans multiplication. Le nombre de préparations entières peut être ajusté ensuite dans Mes menus.
-- Les recettes individuelles gardent les questions sur les repas et les personnes.
-- La liste de courses conserve ses lignes compactes : ingrédient à gauche, quantité lisible à droite, sans largeur fixe de 36 px. La quantité ouvre le stock partiel et le bouton Appliquer.
-- Cocher les produits déjà disponibles ; partager uniquement les quantités restantes. Les quantités sont cumulées et les anciennes courses sont conservées.
+NOUVEAUTÉS
+- L'intitulé « Mes menus » devient « Constituer mes menus » sur les écrans et boutons de navigation.
+- Conversation, façon SMS : messages de l'assistant à gauche avec son portrait ATLAS, réponses de l'utilisateur à droite avec une couleur distincte.
+- Lorsque tu valides tes déjeuners, dîners ou préparations complémentaires, tes recettes choisies apparaissent dans le dialogue avec leur miniature et leur nom. Les miniatures sont aussi visibles dans la sélection avant validation.
+- Le bouton « Effacer la liste » est toujours visible dans le pied de la liste de courses. Il demande une confirmation ; il efface uniquement les courses (anciennes contributions, produits ajoutés à la main, coches et stock partiel), sans supprimer de recettes, de favoris ou de menus.
+- Les courses continuent de s'additionner tant que tu ne les effaces pas. Pour repartir de zéro, efface la liste avant de constituer un nouveau menu. Tu peux aussi régénérer les courses à partir du menu conservé.
+- Le parcours validé de la V22.5.6 et les calculs des quantités sont inchangés.
 
 TEST CONSEILLÉ
-Cocher midi et soir. Choisir deux recettes déjeuner (3 repas pour 2 personnes chacune), puis vérifier le message de passage aux dîners avant de choisir les recettes du soir. Répondre oui aux compléments et sélectionner le cake marbré protéiné avoine-amande-lupin : une préparation entière est ajoutée sans question de quantité ou de personnes. Vérifier la liste de courses, notamment les quantités en g, kg et gousses et le stock partiel.
-Les tests automatisés valident le parcours, la quantité d'un cake entier, les courses et les autres fonctions. Le rendu visuel sur Chrome et la dictée réelle restent à vérifier.
+Ouvre les courses et vérifie que le bouton Effacer la liste reste visible lors du défilement. Annule une première fois pour vérifier que les courses restent intactes, puis confirme si tu souhaites réellement les supprimer. Constitue un menu et choisis quelques recettes : repère le portrait de l'assistant à gauche et tes sélections illustrées à droite.
+Tests automatisés OK pour le nouveau dialogue, les miniatures, la confirmation et la persistance de la suppression, la conservation des menus et les fonctionnalités existantes. Le rendu visuel réel dans Chrome sur PC, tablette et téléphone reste à vérifier.
