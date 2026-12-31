@@ -1,52 +1,76 @@
 ATLAS 2027 — SPORT & NUTRITION
-V23.1 — Classement des créations et rendement facultatif
-Mise à jour différentielle depuis V23.0
+V23.2 — Calcul nutritionnel CIQUAL 2025, avis et compteurs
+Mise à jour différentielle depuis V23.1
 
 INSTALLATION
-1. Avant la mise à jour, si tu le souhaites, exporte tes créations personnelles
-   depuis Mes créations > Exporter mes créations (sauvegarde JSON).
+1. Avant la mise à jour, sauvegarde tes créations depuis Mes créations >
+   Exporter mes créations (JSON). Ne supprime pas les données du navigateur.
 2. Dans GitHub Desktop, sélectionner ATLAS-Sport-Nutrition (main).
 3. Extraire CE ZIP dans :
    C:\Users\Admin\Documents\GitHub\ATLAS-Sport-Nutrition\nutrition
    Remplacer uniquement index.html et LISEZ-MOI.txt.
    Ne pas supprimer le dossier assets, les illustrations ou le catalogue JSON.
 4. Vérifier les 2 fichiers modifiés.
-5. Summary : ATLAS 2027 Nutrition V23.1 - Categories et rendement facultatif
+5. Summary : ATLAS 2027 Nutrition V23.2 - Calcul nutritionnel CIQUAL
 6. Commit 2 files to main, puis Push origin. Attendre le déploiement et actualiser
-   la page (Ctrl+F5).
+   la page (Ctrl+F5). Pour retrouver les créations locales, ouvrir la même
+   adresse GitHub Pages et le même navigateur qu'avant.
 
 NOUVEAUTÉS
-- Une création est intégrée directement dans une catégorie existante du catalogue,
-  y compris dans le total général. Le sélecteur de catégorie est visible dans
-  l'aperçu, sans ouvrir la correction détaillée.
-- La catégorie existante Pâtes à tartiner est affichée sous le nom
-  Pâtes à tartiner & confitures. Elle conserve son identifiant interne ;
-  aucune recette officielle n'est déplacée ni modifiée.
-- Une confiture est proposée dans cette catégorie. Les créations récentes
-  apparaissent en tête de leur catégorie. Mes créations reste un raccourci de
-  recherche, d'export et d'import, pas un catalogue séparé.
-- Le rendement est facultatif. On peut le laisser vide, dire "passer" ou saisir
-  librement une indication, par exemple "1 pot de 500 g" ou "environ 500 g".
-  Pour les confitures et autres recettes à préparer en entier, l'assistant
-  ne pose pas la question. Le champ reste disponible dans la prévisualisation.
-- Si aucun rendement n'est donné, les quantités saisies correspondent à une
-  préparation complète ; aucun nombre de personnes n'est imposé. La fiche
-  peut toujours être ajoutée aux courses et ses quantités ajustées.
-- Les annotations sur les ingrédients et l'import d'images restent disponibles.
+- Calcul automatique des calories, protéines, glucides, lipides, sucres
+  et fibres des créations personnelles et adaptations (y compris les
+  créations déjà enregistrées, sans les recréer).
+- Recette entière, par portion/unité si rendement renseigné et pour 100 g
+  si le poids final de la préparation est effectivement renseigné.
+- Dans une fiche personnelle : Préciser le calcul. Dans l'atelier :
+  Calcul nutritionnel. Une ligne à préciser permet de rechercher une
+  référence CIQUAL, renseigner un poids en grammes ou les valeurs par 100 g
+  d'une étiquette. Les valeurs d'étiquette restent locales.
+- Un aliment non identifié, une mesure domestique sans poids ou une valeur
+  absente ne sont pas assimilés à zéro. Un sous-total est marqué partiel ;
+  il ne représente pas les valeurs de toute la recette. Les filtres du
+  catalogue n'utilisent pas ces sous-totaux.
+- Le calcul se met à jour quand les ingrédients ou quantités changent.
+  Le poids final est à confirmer de nouveau si la composition change.
+- Les avis (statut, étoiles et/ou commentaire) apparaissent en orange
+  dans les fiches et le catalogue. Si l'avis est entièrement effacé, le
+  bouton redevient neutre.
+- Les compteurs du bandeau, de la page, des illustrations et du titre
+  de l'onglet suivent le catalogue, y compris les créations personnelles.
 
-POUR TA CONFITURE DÉJÀ CRÉÉE
-Ouvre la confiture (recherche ou Mes créations), puis Modifier ma recette.
-Dans la prévisualisation, sélectionne Pâtes à tartiner & confitures.
-Supprime le rendement s'il ne te convient pas, ou écris 1 pot de 500 g.
-Ajouter / changer la photo : choisis ta photo de confiture fraise-myrtille.
-Enregistre les modifications. La même fiche, ses ingrédients et annotations
-sont conservés ; la recette rejoint la catégorie choisie.
+TEST DE LA CONFITURE
+1. Ouvre ta confiture existante, elle affiche déjà ses estimations.
+2. 250 g de fraises crues + 250 g de myrtilles crues : environ 232 kcal
+   pour les deux fruits, avant l'édulcorant. Celui-ci n'est pas forcément
+   sans calories : précise sa référence, sa quantité ou son étiquette.
+3. Pour 100 g, saisis le poids final réel obtenu (par exemple 500 g dans
+   Préciser le calcul). Le rendement en texte reste facultatif et libre.
+4. Enregistre les modifications. L'identifiant de la fiche et ses avis,
+   favoris, ingrédients, annotations et photo sont conservés.
+
+SOURCE NUTRITIONNELLE
+Anses, Table de composition nutritionnelle des aliments Ciqual 2025.
+DOI : https://doi.org/10.57745/RDMHWY
+Licence Ouverte Etalab 2.0 : https://www.etalab.gouv.fr/licence-ouverte-open-licence/
+Les 3 484 aliments et six constituants sélectionnés (20 904 cellules) ont
+été comparés entre deux copies publiques de l'édition 2025, celle du CSV
+et celle du JSON :
+https://github.com/EstebanDubois12/GlucoZen/blob/main/data/Table%20Ciqual%202025_FR_2025_11_03.csv
+https://github.com/OlivierFitter/ciqual_2025_complete/blob/main/ciqual_2025_complete.json.zip
+Le dépôt éditeur était en maintenance lors de la récupération. Les valeurs
+des deux exports concordent intégralement sur les champs utilisés. Les
+valeurs de référence sont conservées ; les calculs effectués par ATLAS
+constituent des estimations spécifiques à la recette. Les traces (0 dans
+le calcul) et valeurs inférieures à un seuil (moitié du seuil) sont signalées.
+Les valeurs CIQUAL sont exprimées pour 100 g d'aliment. Les calculs ne
+modélisent pas les pertes ou transformations dues à la cuisson, ne
+mesurent pas l'IG et ne déterminent pas les allergènes.
 
 À SAVOIR
-Cette mise à jour garde les clés du stockage local de la V23.0. Les créations
-restent enregistrées dans le navigateur sur le même appareil et à la même adresse
-de l'application. Elles ne sont pas publiées dans GitHub et ne se synchronisent
-pas automatiquement entre appareils. Sauvegarde-les régulièrement par export JSON.
-Les 1 089 recettes officielles et leurs illustrations sont inchangées.
-Les valeurs nutritionnelles des créations ne sont pas calculées automatiquement.
-La photo importée est optimisée localement dans le navigateur.
+Les 1 089 recettes officielles et leurs associations de photos restent
+inchangées. Leurs anciennes estimations ne sont pas recalculées en masse.
+Les clés du stockage local de la V23.1 restent inchangées. Les créations
+ne sont pas publiées dans GitHub et ne se synchronisent pas automatiquement
+entre appareils. Conserve régulièrement une sauvegarde JSON.
+Le catalogue de référence est inclus dans index.html : aucun service
+d'IA ni appel à un site externe n'est nécessaire pour le calcul.
