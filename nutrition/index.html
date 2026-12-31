@@ -928,6 +928,191 @@ for(const [id,names] of [
 ]){
  const row=atlasCiqualByCode.get(id);if(row)for(const name of names)atlasNutriAliases.set(atlasNutriSingular(name),row);
 }
+/* V23.5 — Référentiel lexical partagé ATLAS. Les codes sont ceux des
+   lignes CIQUAL déjà embarquées ; une reconnaissance lexicale ne suffit
+   pas à garantir une substitution, ni une composition nutritionnelle. */
+const atlasFoodDefinitions=[
+ // Famille, libellé, code cru (ou null si non univoque), alias, os/peau à préciser.
+ ['poulet','Poulet',null,[],true],
+ ['poulet','Blanc de poulet','36017',['Filet de poulet','Escalope de poulet','Filet poulet','Blanc poulet','Escalope poulet'],false],
+ ['poulet','Cuisse de poulet',null,['Cuisse poulet'],true],
+ ['poulet','Haut de cuisse de poulet',null,['Haut de cuisse poulet','Hauts de cuisses de poulet'],true],
+ ['poulet','Pilon de poulet','36022',['Pilon poulet'],true],
+ ['poulet','Aile de poulet',null,['Aile poulet'],true],
+ ['poulet','Aiguillette de poulet','36017',['Aiguillette poulet'],false],
+ ['poulet','Poulet entier',null,[],true],
+ ['dinde','Dinde',null,[],true],
+ ['dinde','Filet de dinde','36304',['Blanc de dinde','Escalope de dinde','Filet dinde','Blanc dinde','Escalope dinde'],false],
+ ['dinde','Cuisse de dinde',null,['Cuisse dinde'],true],
+ ['dinde','Haut de cuisse de dinde','36311',['Haut de cuisse dinde'],true],
+ ['dinde','Aile de dinde','36310',[],true],
+ ['dinde','Dinde hachée',null,['Haché de dinde','Dinde hachée maigre'],false],
+ ['canard','Canard',null,[],true],
+ ['canard','Magret de canard','36206',['Magret','Magret canard'],false],
+ ['canard','Cuisse de canard',null,['Cuisse canard'],true],
+ ['canard','Filet de canard',null,[],false],
+ ['canard','Aiguillette de canard',null,['Aiguillette canard'],false],
+ ['pintade','Pintade',null,[],true],
+ ['pintade','Cuisse de pintade','36703',[],true],
+ ['pintade','Filet de pintade',null,['Blanc de pintade'],false],
+ ['lapin','Lapin',null,[],true],['lapin','Filet de lapin',null,[],false],
+ ['lapin','Râble de lapin',null,['Râble'],true],['lapin','Cuisse de lapin',null,[],true],
+ ['porc','Porc',null,['Viande de porc'],true],
+ ['porc','Côte de porc','28100',['Côtelette de porc','Côte porc','Côtelette porc'],true],
+ ['porc','Filet mignon de porc','28204',['Filet mignon porc'],false],
+ ['porc','Échine de porc','28302',['Échine porc'],true],
+ ['porc','Rôti de porc','28300',['Rôti porc'],false],
+ ['porc','Épaule de porc','28001',['Épaule porc'],true],
+ ['porc','Rôti d’épaule de porc',null,[],false],
+ ['porc','Palette de porc','28009',['Palette porc'],true],
+ ['porc','Travers de porc','28400',['Travers porc','Ribs de porc'],true],
+ ['porc','Poitrine de porc','28002',['Poitrine porc'],false],
+ ['porc','Longe de porc',null,['Longe porc'],true],
+ ['porc','Sauté de porc',null,['Porc à mijoter'],false],
+ ['porc','Escalope de porc',null,['Escalope porc'],false],
+ ['porc','Rouelle de porc','28102',['Rouelle de jambon'],true],
+ ['porc','Jarret de porc',null,['Jambonneau'],true],
+ ['porc','Porc haché',null,['Haché de porc'],false],
+ ['boeuf','Bœuf',null,['Viande de bœuf'],true],
+ ['boeuf','Bavette de bœuf',null,['Bavette'],false],
+ ['boeuf','Bavette d’aloyau','6212',['Bavette d’aloyau de bœuf'],false],
+ ['boeuf','Rumsteck de bœuf','6206',['Rumsteck','Rumpsteak'],false],
+ ['boeuf','Entrecôte de bœuf','6103',['Entrecôte'],false],
+ ['boeuf','Faux-filet de bœuf','6111',['Faux-filet'],false],
+ ['boeuf','Filet de bœuf','6116',['Filet boeuf'],false],
+ ['boeuf','Paleron de bœuf','6270',['Paleron','Paleron boeuf'],false],
+ ['boeuf','Joue de bœuf','6140',['Joue boeuf'],false],
+ ['boeuf','Onglet de bœuf','6204',['Onglet'],false],
+ ['boeuf','Hampe de bœuf','6130',['Hampe'],false],
+ ['boeuf','Jarret de bœuf','6150',['Jarret boeuf'],true],
+ ['boeuf','Côte de bœuf','6001',['Côte boeuf'],true],
+ ['boeuf','Basse-côte de bœuf','6003',['Basse-côte'],true],
+ ['boeuf','Plat de côtes de bœuf','6122',['Plat de côtes'],true],
+ ['boeuf','Queue de bœuf','6311',[],true],
+ ['boeuf','Collier de bœuf','6240',[],true],
+ ['boeuf','Macreuse de bœuf',null,['Macreuse'],false],
+ ['boeuf','Steak de bœuf','6201',['Bifteck de bœuf','Bifteck','Steak boeuf','Bœuf steak maigre'],false],
+ ['boeuf','Pavé de bœuf',null,['Pavé boeuf'],false],
+ ['boeuf','Bœuf à mijoter','6231',['Bœuf à bourguignon','Bœuf pour bourguignon','Bœuf pour pot-au-feu','Bœuf à mijoter en cubes','Bœuf à mijoter dégraissé'],false],
+ ['boeuf','Bœuf haché',null,['Steak haché de bœuf','Viande hachée de bœuf','Haché de boeuf'],false],
+ ...[5,10,15,20].map((p,j)=>['boeuf','Bœuf haché '+p+' % MG',['6250','6252','6254','6256'][j],['Steak haché de bœuf '+p+' % MG','Bœuf haché '+p+' %'],false]),
+ ['veau','Veau',null,['Viande de veau'],true],
+ ['veau','Escalope de veau','6521',['Escalope veau','Escalope de veau maigre'],false],
+ ['veau','Noix de veau','6522',[],false],
+ ['veau','Filet de veau','6530',[],false],
+ ['veau','Jarret de veau','6583',['Jarret veau','Osso buco de veau'],true],
+ ['veau','Côte de veau','6510',['Côtelette de veau'],true],
+ ['veau','Poitrine de veau','6540',[],true],
+ ['veau','Épaule de veau','6560',[],true],
+ ['veau','Rôti de veau','6550',[],false],
+ ['veau','Veau à mijoter',null,['Sauté de veau','Veau à mijoter dégraissé'],false],
+ ['veau','Veau haché',null,['Haché de veau','Veau haché maigre'],false],
+ ['agneau','Agneau',null,['Viande d’agneau'],true],
+ ['agneau','Gigot d’agneau','21502',['Gigot agneau','Gigot'],true],
+ ['agneau','Épaule d’agneau','21504',['Épaule agneau'],true],
+ ['agneau','Côtelette d’agneau','21500',['Côte d’agneau','Côtelette agneau'],true],
+ ['agneau','Souris d’agneau',null,['Souris agneau'],true],
+ ['agneau','Collier d’agneau','21514',[],true],
+ ['agneau','Selle d’agneau','21515',[],true],
+ ['agneau','Agneau à mijoter',null,['Sauté d’agneau','Agneau à mijoter dégraissé'],false],
+ // Ne pas assimiler un poisson transformé à un filet frais, ni une espèce ambiguë à une autre.
+ ['poisson','Cabillaud','26043',['Filet de cabillaud','Pavé de cabillaud','Dos de cabillaud'],false],
+ ['poisson','Merlu','26044',['Filet de merlu'],false],
+ ['poisson','Lieu noir','26134',['Filet de lieu noir'],false],
+ ['poisson','Lieu jaune','26129',['Filet de lieu jaune'],false],
+ ['poisson','Colin',null,['Filet de colin'],false],
+ ['poisson','Dorade',null,['Daurade','Filet de dorade','Filet de daurade'],false],
+ ['poisson','Bar','26072',['Loup de mer','Filet de bar'],false],
+ ['poisson','Églefin','26122',['Aiglefin','Filet d’églefin'],false],
+ ['poisson','Sole','26058',['Filet de sole'],false],
+ ['poisson','Lotte','26018',['Baudroie','Filet de lotte'],false],
+ ['poisson','Saumon',null,['Filet de saumon','Pavé de saumon'],false],
+ ['poisson','Truite',null,['Filet de truite'],false],
+ ['poisson','Thon frais','26053',['Steak de thon frais','Pavé de thon frais','Filet de thon frais'],false],
+ ['poisson','Saumon fumé',null,[],false],['poisson','Thon au naturel',null,[],false],
+ ['fruits de mer','Calamar','10001',['Calmar','Encornet'],false],
+ ['fruits de mer','Poulpe','10018',['Pieuvre'],false],
+ ['fruits de mer','Seiche','10016',[],false],
+ ['fruits de mer','Crevette','10021',[],true],
+ ['fruits de mer','Noix de Saint-Jacques','10045',['Noix de coquille Saint-Jacques'],false],
+ // Quelques synonymes courants, hors transformations incompatibles.
+ ['legume','Pomme de terre','4008',['Patate'],false],
+ ['legume','Poivron','20041',[],false],['legume','Courgette','20020',[],false],
+ ['legume','Carotte','20009',[],false],['legume','Oignon','20034',['Oignon jaune'],false],
+ ['legume','Échalote','20097',[],false],
+ ['legume','Champignon de Paris','20056',['Champignon Paris'],false],
+ ['legume','Betterave',null,[],false],
+ ['legumineuse','Pois chiche cuit','20507',[],false],['legumineuse','Pois chiche sec','20516',[],false],
+ ['legumineuse','Lentille corail sèche','20535',['Lentille corail crue'],false],
+ ['legumineuse','Lentille verte sèche','20585',['Lentille verte crue'],false],
+ ['fruit','Pomme','13039',[],false],['fruit','Banane','13005',[],false],
+ ['fruit','Mangue','13025',[],false],['fruit','Ananas','13002',[],false],
+ ['fruit','Fraise','13014',[],false],['fruit','Myrtille','13028',[],false],
+ ['laitage','Yaourt nature','19593',['Yogourt nature'],false],
+ ['laitage','Skyr',null,['Skyr nature'],false],
+ ['laitage','Fromage cottage',null,['Cottage cheese','Cottage'],false],
+ ['laitage','Crème légère',null,['Crème allégée','Crème fraîche allégée','Crème liquide allégée'],false],
+ ['farine','Farine de pois chiches','9580',[],false],['farine','Farine de seigle T130','9533',[],false],
+ ['aromate','Bouquet garni',null,['Bouquet d’herbes garni'],false],
+ ['aromate','Cannelle','11025',['Cannelle moulue','Cannelle en poudre','Poudre de cannelle'],false],
+ ['aromate','Herbes de Provence','11060',[],false],['aromate','Persil','11014',['Persil frais'],false],
+ ['aromate','Basilic','11033',['Basilic frais'],false],['aromate','Thym',null,[],false],
+ ['aromate','Romarin',null,[],false],['aromate','Laurier',null,['Feuille de laurier'],false],
+ ['aromate','Muscade',null,['Noix de muscade'],false],['aromate','Menthe','11027',['Menthe fraîche'],false],
+ ['aromate','Ciboulette',null,[],false],['aromate','Coriandre fraîche',null,[],false],
+ ['aromate','Estragon',null,[],false],['aromate','Cumin','11042',['Cumin moulu','Cumin en poudre'],false],
+ ['aromate','Paprika','11049',['Paprika moulu','Paprika en poudre'],false],['aromate','Curcuma','11089',['Curcuma moulu','Curcuma en poudre'],false]
+];
+const atlasFoodByAlias=new Map(),atlasFoodByKey=new Map();
+for(const [family,label,code,aliases,bone] of atlasFoodDefinitions){
+ const key=atlasNutriSingular(label),entry={family,label,key,code,aliases:[label,...aliases],bone,meat:['poulet','dinde','canard','pintade','lapin','porc','boeuf','veau','agneau'].includes(family),generic:key===family&&['poulet','dinde','canard','pintade','lapin','porc','boeuf','veau','agneau'].includes(family)};
+ if(code&&!atlasCiqualByCode.has(code))entry.code=null;
+ atlasFoodByKey.set(key,entry);
+ for(const a of entry.aliases){const k=atlasNutriSingular(a);if(!atlasFoodByAlias.has(k))atlasFoodByAlias.set(k,entry)}
+}
+function atlasFoodLookup(name){
+ const n=atlasNutriSingular(name),direct=atlasFoodByAlias.get(n);
+ if(direct)return {entry:direct,key:direct.key,label:direct.label,state:'',prep:''};
+ // Strict, known suffixes only. Preserve skin/bone and the raw/cooked distinction.
+ if(!n)return null;
+ const shape=n.replace(/ (?:en (?:morceaux|morceau|cube|de|des|lamelle)|coupe en (?:morceaux|morceau|cube|de|des|lamelle))$/,'');
+ const m=shape.match(/^(.*?)((?: (?:sans peau|avec peau|sans os|sans arete|desosse|desossee|cru|crue|cuit|cuite|roti|rotie|grille|grillee|poele|poelee|fume|fumee))+)$/);
+ const e=atlasFoodByAlias.get(m?m[1]:shape);
+ if(!e)return null;
+ const suffix=m?.[2]?.trim()||'';
+ const state=/\b(?:cuit|cuite|roti|rotie|grille|grillee|poele|poelee|fume|fumee)\b/.test(suffix)?'cuit':/\b(?:cru|crue)\b/.test(suffix)?'cru':'';
+ const prep=suffix.replace(/\b(?:cru|crue|cuit|cuite|roti|rotie|grille|grillee|poele|poelee|fume|fumee)\b/g,'').replace(/\s+/g,' ').trim();
+ // Keep preparation text as a separate key, and never conflate cooked and raw.
+ const key=e.key+(suffix?' '+suffix:'');
+ return {entry:e,key,label:e.label+(suffix?' '+suffix.replace(/\bdesosse(e)?\b/g,(_,f)=>f?'désossée':'désossé').replace(/\brote?\b/g,'rôti').replace(/\broti(e)?\b/g,(_,f)=>f?'rôtie':'rôti').replace(/\bgrille(e)?\b/g,(_,f)=>f?'grillée':'grillé').replace(/\bpoele(e)?\b/g,(_,f)=>f?'poêlée':'poêlé').replace(/\bfume(e)?\b/g,(_,f)=>f?'fumée':'fumé').replace(/\barete\b/g,'arête'):''),state,prep};
+}
+function atlasFoodNutritionRef(i){
+ const food=atlasFoodLookup(i.name);if(!food)return undefined;
+ const {entry:e}=food,detail=atlasNutriNorm(i.detail||''),whole=atlasNutriNorm(i.name+' '+detail);
+ // Keep the existing rules for non-meat (e.g. frozen fruit, dairy, spices).
+ if(!e.meat&&e.family!=='poisson'&&e.family!=='fruits de mer')return undefined;
+ if(/\b(?:fume|fumee|sale|salee|marine|marinee|surgeles?|surgelees?|congeles?|congelees?)\b/.test(whole))return undefined;
+ if(/\b(?:cuit|cuite|cuits|cuites|roti|rotie|rotis|roties|grille|grillee|poele|poelee)\b/.test(whole)){
+  const cooked={'filet mignon de porc':'28203','escalope de veau':'6520'}[e.key];return cooked?atlasCiqualByCode.get(cooked):null
+ }
+ let code=e.code;
+ if(e.key==='cuisse de poulet')code=/sans peau/.test(whole)?'36024':/avec peau/.test(whole)?'36002':null;
+ if(e.key==='haut de cuisse de poulet')code=/sans peau/.test(whole)?'36019':null;
+ if(e.key==='cuisse de dinde')code=/sans peau/.test(whole)?'36307':null;
+ if(e.key==='cuisse de canard')code=/avec peau/.test(whole)?'36203':null;
+ if(e.key==='magret de canard'&&/sans peau/.test(whole))code=null;
+ if(e.key==='blanc de poulet'&&/avec peau/.test(whole))code=null;
+ if(e.key==='filet de canard')code=null;
+ // Different degrees of trimming or fat content must be selected by the user.
+ if(/\b(?:maigre|degraisse|degraissee)\b/.test(whole)&&!e.key.includes(' hache '))code=null;
+ return code?atlasCiqualByCode.get(code):null
+}
+function atlasFoodSearchMatch(q,ingredient){
+ const f=atlasFoodLookup(ingredient);if(!f)return false;
+ return q.entry.generic?f.entry.family===q.entry.family:
+  (q.entry.key===f.entry.key||q.entry.key==='boeuf hache'&&f.entry.key.startsWith('boeuf hache '))&&(!q.state||q.state===f.state)&&(!q.prep||q.prep===f.prep)
+}
+
 /* V23.4 — Repères de masse modifiables. Ce ne sont pas des masses CIQUAL ni des pesées. */
 const atlasNutriPieceWeights=new Map([
  ['20034',100],['20097',25],['20009',80],['20020',200],['4008',150],
@@ -972,6 +1157,7 @@ function atlasNutriIsBouquet(i){return /^(?:bouquet garni|bouquet d herbes garni
 function atlasNutriExcludedAromate(i){return atlasNutriIsBouquet(i)&&i.nutriAromateConsumed!==true&&!i.nutriCode&&!atlasNutriManualValid(i.nutriManual)&&!(atlasNutriNumber(i.nutriGrams)>0)&&! /\b(?:consomme|mange|incorpore|mixe)\b/.test(atlasNutriNorm(i.detail||''))}
 
 function atlasNutriAutoRef(i){
+ const shared=atlasFoodNutritionRef(i);if(shared!==undefined)return shared;
  const key=atlasNutriSingular(i.name),detail=atlasNutriNorm(i.detail||'');
  if(/\b(?:batons?|batonnet)\b/.test(atlasNutriNorm(i.name+' '+detail))&&/\bcannelle\b/.test(key))return null;
  // If the preparation detail unambiguously specifies a state, prefer that state.
@@ -1020,6 +1206,8 @@ function atlasNutriProfile(i){
 function atlasNutriGrams(i,profile){
  const override=atlasNutriNumber(i.nutriGrams);
  if(override!==null&&override>0&&override<=10000000)return {grams:override,approx:false,label:'Poids renseigné'};
+ const food=atlasFoodLookup(i.name);
+ if(food?.entry.bone&&!/\b(?:sans os|desosse|desossee|desosses|desossees|sans arete|sans aretes|decortique|decortiquee|decortiques|decortiquees|poids comestible|poids net comestible)\b/.test(atlasNutriNorm(i.name+' '+(i.detail||''))))return {grams:null,approx:false,label:'Poids comestible à préciser (sans os, arêtes ou carapace)'};
  const q=atlasNutriNumber(i.qty);
  if(q===null||q<=0||i.qtyMax!=null&&i.qtyMax!==i.qty)return atlasNutriMassGuess(i,profile)||{grams:null,approx:false,label:'Poids à préciser'};
  const u=atlasNutriNorm(i.unit);
@@ -1594,6 +1782,8 @@ function atlasCatalogIntent(value){
  const ingredient=/^(?:(?:recettes?|plats?)\s+)?(?:avec|contenant|qui contient|qui contiennent|a base de)\s+/.test(normalized);
  const query=normalized.replace(/^(?:(?:recettes?|plats?)\s+)?(?:avec|contenant|qui contient|qui contiennent|a base de)\s+/,'').replace(/^(?:recettes? (?:de |du |d |pour )?)/,'');
  const terms=atlasCatalogTokens(query);
+ const shared=atlasFoodLookup(query);
+ if(shared&&!shared.entry.generic&&(shared.entry.meat||['poisson','fruits de mer'].includes(shared.entry.family)))return {terms,category:null,ingredientsOnly:true,titleTerm:null,food:shared};
  const match=ingredient?null:atlasCatalogCategorySearch.get(terms.join(' '));
  return {terms,category:match?.cat||null,ingredientsOnly:ingredient,titleTerm:match?.titleTerm||null};
 }
@@ -1643,6 +1833,7 @@ function renderCatalog(){
  const terms=intent.terms;
  const eligible=recipes.filter(r=>(!atlasPersonalOnly||r.personal)&&inCategory(r,visibleCategory)&&(chefSelection===null||chefSelection.has(r.id))&&matchReview(r.id,reviewFilter)&&(!favoritesOnly||getFor(r.id,'favorite',false))).sort((a,b)=>Number(!!b.personal)-Number(!!a.personal)||(a.personal&&b.personal?String(b.personalUpdatedAt||'').localeCompare(String(a.personalUpdatedAt||'')):0));
  if(intent.category)matchingRecipes=intent.titleTerm?eligible.filter(r=>atlasCatalogWordScore(atlasCatalogIndex.get(r.id).title,intent.titleTerm)>0):eligible;
+ else if(intent.food)matchingRecipes=eligible.filter(r=>r.ingredients.some(i=>atlasFoodSearchMatch(intent.food,i.name)));
  else if(intent.ingredientsOnly)matchingRecipes=eligible.filter(r=>terms.every(t=>atlasCatalogWordScore(atlasCatalogIndex.get(r.id).ingredients,t)>0));
  else matchingRecipes=terms.length?eligible.map(r=>({r,score:atlasCatalogScore(r,terms)})).filter(x=>x.score>=0).sort((a,b)=>b.score-a.score).map(x=>x.r):eligible;
  renderedCount=0;
@@ -1692,6 +1883,7 @@ const chefKey=s=>chefTokens(s).join(' ');
 const chefStop=new Set(('a au aux de d du des le la les l un une en et ou avec sans ni pour par sur sous dans au from nature frais fraiche cuit cuite cuits cuites sec seche egoutte prepare complet complete integral integrale moulu doux fin entier entiere ajoute sucre non environ g ml mg kg bol grand petit frais moulin bien choix necessaire option facultatif ou type version morceau tranche dose').split(' ').map(chefSingular));
 const chefFill=new Set(('je j tu toi moi me m mon ma mes tes nos on nous vous il elle y quel quels quelle quelles ce ces cet cette ca c que quoi qui qu est sont soit etre avoir ai as peux peut pourrais pourrais-tu peux-tu pourrais tu veux voudrais aimerais cherche recherch rechercher montre montre-moi propose propose-moi ressort ressors sort donne donne-moi affiche trouve trouver selectionne selectionner liste lister recette recettes plat plats repas idee idees manger cuisiner cuisine cuisinerais faire prepare preparer cuisiner base contenant contient contiennent contenant avec dans dedans comme a au aux de d du des le la les l un une en et ou sans ni pour par sur sous parmi celle celles ceux ceux-ci celui toutes tous tout seulement uniquement plutot donc alors mais aussi encore stp s il te plait merci bonjour salut chef atlas aujourd hui ce soir midi demain rapide rapides facilement facile faciles simple simples gourmand gourmande gourmandes gourmandes bon bonne bonnes bien meilleur meilleures possible disponibles bibliotheque catalogue filtre filtrer recherche desormais finalement juste et etant tres plus moins petit grand petite part portion personnes personne temps maximum minimum max min minutes heure heures g gramme grammes kcal calorie calories proteine proteines riche riches note notes etoile etoiles au moins au plus environ').split(' ').map(chefSingular));
 for(const w of 'sort sors sorte sortes sortez sortent sortir ressort ressors ressorte ressortes ressortir retrouves retrouve retrouver retrouvons retrouvez recens recense recenser recenses presenter presente presentes presentez proposer propose proposes proposez donnes donnez montrer montres montrez afficher affiches affichez trouver trouves trouvez cherches cherchez cherchais cherchees lister listes listez selectionnes selectionnez selectionner selection toutes differente differentes different differents divers diverses ensemble plusieurs choix suggestions suggestion possibilite possibilites selection selectionne comporte comportent comportant utilise utilisent utilisant compren comprenant comprennent present presente presentes presents dedans ingredient ingredients contenant contiennent contient incorporant incorpore incorpores retrouve retrouvant retrouvees possede possedes possedent dispose disposes disposons repertorie repertoriees catalogue repertoire bibliotheque appartenant souhait souhaite souhaites souhaiterais souhaiter voudrai voudrait aimerai aimerait souhaiterais voudriez pourriez veux veut veux-tu peux pourra pourrai puis saurais sais sais-tu saurait deja actuellement exactement particulier particulierement concretement eventuellement envoie envoies envoyez obtenir obtenirais voit vois voir montreux lesquels lesquelles lequel laquelle auquel auxquelles auquel auxquels lesquelles auquel duquel desquels desquelles seraient sont avons avez avez-vous avez avoir aurais aurai auraient seraient puisse puisses pourriez pourrait pourrait-on quelque quelques types genre sortes sorte maniere facon vraiment sors-moi ressortir moi-meme'.split(' '))chefFill.add(chefSingular(w));
+for(const w of 'dit dites dis pourrais pourraisje possible pourrais tu indique indiques indiquer indiques moi enumere enumerer repertorie repertoire reste restent restants disponibles disposer possession pourraisje je me demandais aurais aurions vais voir fais faisais ferais voudrais souhaite aimerais j aimerais ben bah bon eh voila voili hop ecoute justement eventuellement tiens affiche affichage retrouve retrouvees consulter consulte parcourir parcours repertorier liste moi chaque chacun chacune differemment differents differentes divers diversifiees'.split(' '))chefFill.add(chefSingular(w));
 /* V22.2 : normalisation des formulations orales et des quantités dites en français. */
 const chefSpokenUnits={zero:0,un:1,une:1,deux:2,trois:3,quatre:4,cinq:5,six:6,sept:7,huit:8,neuf:9,dix:10,onze:11,douze:12,treize:13,quatorze:14,quinze:15,seize:16};
 const chefTens={vingt:20,trente:30,quarante:40,cinquante:50,soixante:60};
@@ -1717,6 +1909,7 @@ function chefQueryNormalize(question){
  // Phrases d'introduction, pas les ingrédients ou conditions : conservez les mots négatifs et ET/OU.
  s=s.replace(/\b(?:est ce que|qu est ce que|s il te plait|s il vous plait|je te remercie|serais tu capable de|aurais tu la possibilite de|as tu la possibilite de|j aimerais bien|j aimerais|je souhaiterais|je souhaite|je voudrais|j ai envie de|j ai besoin de|je suis a la recherche de|je recherche|je cherche|peux tu|pourrais tu|tu peux|tu pourrais|me donner|me sortir|me ressortir|me montrer|me proposer|me trouver|me lister|me selectionner|me recenser|me presenter|me faire voir|faire apparaitre|fais moi la liste|faire la liste|quels sont|quelles sont|qu est ce qu il y a|dans lesquelles il y a|dans lesquels il y a|dans lesquelles on trouve|dans lesquels on trouve)\b/g,' ');
  s=s.replace(/\b(?:a base de|qui comportent|qui contiennent|qui utilisent|avec comme ingredient)\b/g,'avec');
+ s=s.replace(/\b(?:dis moi|dit moi|dis moi voir|j aurais envie de|j aurais besoin de|fais ressortir|il y aurait|tu aurais|tu aurais quoi|je me demandais|si tu pouvais|a tout hasard|dans ton repertoire|dans ta bibliotheque|dans notre bibliotheque|qu est ce que tu as comme|qu est ce que tu me proposes|pourrais je avoir|peux tu m afficher|tu peux m afficher|m afficher|m indiquer|m enumerer|tu pourrais m indiquer|saurais tu)\b/g,' ');
  return s.trim();
 }
 
@@ -1771,6 +1964,24 @@ chefNamedGroup(['légumineuses','legumineuse'],/\b(?:lentilles?|pois chiches?|ha
 chefNamedGroup(['yaourt','yogourt'],/\b(?:yaourt|yaourts|yogourt|yogourts)\b/);
 chefNamedGroup(['poulet'],/\bpoulet\b/);
 chefNamedGroup(['boeuf','bœuf'],/\bboeuf\b/);
+// Build the shared food index in one pass, so opening the catalogue stays fast.
+const atlasFoodRecipeIndex=new Map(),atlasFoodFamilyIndex=new Map();
+for(const r of recipes)for(const i of r.ingredients){
+ const f=atlasFoodLookup(i.name);if(!f)continue;
+ chefAddIndex(atlasFoodRecipeIndex,f.entry.key,r.id);chefAddIndex(atlasFoodFamilyIndex,f.entry.family,r.id);
+ if(f.entry.key.startsWith('boeuf hache '))chefAddIndex(atlasFoodRecipeIndex,'boeuf hache',r.id);
+}
+for(const e of atlasFoodByKey.values()){
+ const ids=new Set((e.generic?atlasFoodFamilyIndex:atlasFoodRecipeIndex).get(e.generic?e.family:e.key)||[]);
+ // Exact meat cuts do not inherit loose word matches; generic species and
+ // non-meat aliases retain existing catalogue coverage.
+ if(e.generic||!e.meat&&!['poisson','fruits de mer'].includes(e.family))for(const a of e.aliases){
+  const previous=chefIngredientIndex.get(chefKey(a));if(previous)for(const id of previous)ids.add(id)
+ }
+ for(const a of e.aliases){
+  const k=chefKey(a);chefIngredientIndex.set(k,ids);chefIngredientLabels.set(k,e.label);
+ }
+}
 const chefCategoryAliases=new Map();
 const chefCategory=(cat,aliases)=>{for(const a of aliases)chefCategoryAliases.set(chefKey(a),{cat,label:cat})};
 chefCategory('Pizzas maison',['pizza','pizzas','pizzas maison']);
@@ -1804,7 +2015,7 @@ function chefTermAt(tokens,i,mode){
   // Never consume a Boolean connector inside an ingredient phrase except an exact category phrase.
   const cat=chefCategoryAliases.get(key);
   if(cat&&(mode==='category'||!chefIngredientIndex.has(key)||n>1)&&!['sans','ni'].some(a=>key.split(' ').includes(a)))return {n,term:{type:'category',key:cat.cat,label:cat.label}};
-  if(chefIngredientIndex.has(key)&&!key.split(' ').some(x=>['et','ou','sans','ni','avec'].includes(x)))return {n,term:{type:'ingredient',key,label:chefDisplayLabels[key]||key}};
+  if(chefIngredientIndex.has(key)&&!key.split(' ').some(x=>['et','ou','sans','ni','avec'].includes(x)))return {n,term:{type:'ingredient',key,label:chefDisplayLabels[key]||atlasFoodLookup(key)?.entry.label||key}};
  }
  return null;
 }
@@ -3129,6 +3340,7 @@ function atlasPantryKey(value){
   .trim().replace(/^(?:du|des|de la|de l|de|un peu de|un reste de|une boite de|une|un|quelques)\s+/,'')
   .replace(/^(?:\d+(?: \d+)?|zero|un|une|deux|trois|quatre|cinq|six|sept|huit|neuf|dix|onze|douze)\s+/,'')
   .replace(/\s+/g,' ').trim();
+ const shared=atlasFoodLookup(n);if(shared)return shared.key;
  const key=n.split(' ').filter(Boolean).map(atlasCatalogWord).join(' ');
  // Variantes orthographiques et libellés équivalents, sans assimiler des aliments dérivés.
  if(/^(?:skyr|skyr nature)$/.test(key))return 'skyr';
@@ -3156,6 +3368,7 @@ function atlasPantryKey(value){
  return key;
 }
 function atlasPantryFamily(k){
+ const shared=atlasFoodLookup(k);if(shared&&(shared.entry.meat||['poisson','fruits de mer'].includes(shared.entry.family)))return shared.entry.family;
  if(/^(?:creme|creme fraiche|creme liquide|creme epaisse|creme legere(?: (?:a )?\d+(?: \d+)?(?: mg)?)?)$/.test(k))return 'creme';
  if(/^(?:(?:petit|petite|grand|grande|gros|grosse) )?courgette(?: .*)?$/.test(k))return 'courgette';
  if(/^(?:(?:petit|petite|grand|grande|gros|grosse) )?carotte(?: .*)?$/.test(k))return 'carotte';
@@ -3202,6 +3415,10 @@ function atlasPantryResolve(k){
  if(!k)return null;
  if(atlasPantryKnown.has(k)||Object.hasOwn(atlasPantryGenericLabels,k)||atlasPantryStockVariants.has(k))
   return {key:k,label:atlasPantryGenericLabels[k]||atlasPantryStockVariants.get(k)||atlasPantryKnown.get(k)};
+ const food=atlasFoodLookup(k);
+ if(food)return {key:food.key,label:food.label};
+ // Réutiliser les correspondances alimentaires certaines de CIQUAL.
+ if(atlasNutriAliases.has(atlasNutriSingular(k))||atlasCiqualExact.get(atlasNutriSingular(k)))return {key:k,label:k.charAt(0).toUpperCase()+k.slice(1)};
  // A specific light-cream fat percentage may be dictated; don't infer a different preparation.
  if(/^creme legere (?:a )?\d+(?: \d+)?(?: mg)?$/.test(k))return {key:k,label:'Crème légère '+k.replace(/^creme legere (?:a )?/,'').replace(/ mg$/,'')+' %'};
  return null;
@@ -3209,7 +3426,8 @@ function atlasPantryResolve(k){
 function atlasPantryParse(text){
  // Keep multiword foods intact. Dictation has no obligation to insert punctuation.
  let n=String(text??'').toLowerCase().replace(/œ/g,'oe').replace(/æ/g,'ae').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[’']/g,' ').replace(/[,;\n/]+/g,'|').replace(/[^a-z0-9| ]+/g,' ').replace(/\s+/g,' ').trim();
- if(/\b(?:sans|pas de|plus de|ou bien|je n ai pas|allerg\w*|intoler\w*|contre indication)\b/.test(n))return {items:[],unknown:[],clarify:true};
+ if(/\b(?:sans|pas de|plus de|ou bien|je n ai pas|allerg\w*|intoler\w*|contre indication)\b/.test(n.replace(/\bsans (?:peau|os|aretes?)\b/g,'')))return {items:[],unknown:[],clarify:true};
+ n=n.replace(/\b(?:bon alors|alors|bonjour|salut|coucou|donc|eh bien|ben|bah|voila|tiens|dis moi|dit moi|ecoute|aujourd hui|a la maison|il me reste encore|il me reste aussi|je viens de retrouver|je viens de trouver|j ai retrouve|j ai achete|j ai sorti|j ai decongele|j ai dans|j ai sous la main|il y a encore|il y a aussi|il y a|je dispose de|je voudrais utiliser|qu est ce que je peux faire avec ca|qu est ce que je peux cuisiner avec ca|que puis je faire avec ca|que puis je cuisiner avec ca|tu peux me proposer quelque chose|tu me proposes quoi|qu est ce que je peux faire avec|qu est ce que je peux cuisiner avec|que puis je cuisiner avec|que puis je faire avec|est ce que tu peux me proposer des recettes)\b/g,'|');
  n=n.replace(/\b(?:dans (?:mon|ma|le|la|mes) (?:frigo|refrigerateur|congelateur|placard|placards)|au (?:frigo|congelateur|refrigerateur)|du (?:frigo|congelateur)|mon (?:frigo|congelateur)|il me reste|j ai(?: aussi)?|je dispose(?: de)?|je possede|je voudrais cuisiner avec|je veux cuisiner avec|cuisiner avec|mes restes|ajoute(?: aussi)?|en plus|j ai encore)\b/g,'|')
     .replace(/\b(?:et|ainsi que|aussi|du|des|de la|de l|un peu de|quelques)\b/g,'|');
  const items=[],unknown=[];
@@ -3263,6 +3481,13 @@ function atlasPantryMatchIngredient(key,items,basics=false){
  if(key==='creme legere'){
   const light=items.find(x=>/^creme legere(?: |$)/.test(x.key));if(light)return {kind:'verify',keys:[light.key],basic:false};
  }
+ const requested=atlasFoodLookup(key);
+ if(requested){
+  const similar=items.find(x=>{const have=atlasFoodLookup(x.key);return have&&have.entry.key===requested.entry.key&&have.key!==requested.key&&have.state!=='cuit'&&requested.state!=='cuit'});
+  if(similar)return {kind:'verify',keys:[similar.key],basic:false};
+  const minced=items.find(x=>{const have=atlasFoodLookup(x.key);return have&&have.state!=='cuit'&&requested.state!=='cuit'&&((requested.entry.key==='boeuf hache'&&have.entry.key.startsWith('boeuf hache '))||(have.entry.key==='boeuf hache'&&requested.entry.key.startsWith('boeuf hache ')))});
+  if(minced)return {kind:'verify',keys:[minced.key],basic:false};
+ }
  const families=atlasPantryFamilies(key);
  // Les formes différentes restent à vérifier, jamais marquées comme déjà possédées.
  if(families.length){
@@ -3303,7 +3528,8 @@ function atlasPantryButton(row){
 }
 function atlasPantryResults(){
  const rows=atlasPantryRows();
- const unknown=atlasPantryUnknown.length?'\nJe n’ai pas identifié : '+atlasPantryUnknown.join(', ')+'. Je garde les autres aliments ; tu peux corriger ou compléter ta liste.':'';
+ const ambiguity=atlasPantryUnknown.some(x=>/^(?:filets? mignons?|steaks? haches?|viande hachee)$/.test(x))?' Précise aussi l’espèce de la viande, par exemple « filet mignon de porc » ou « steak haché de bœuf ».':'';
+ const unknown=atlasPantryUnknown.length?'\nJe n’ai pas identifié : '+atlasPantryUnknown.join(', ')+'.'+ambiguity+' Je garde les autres aliments ; tu peux corriger ou compléter ta liste.':'';
  if(!atlasPantryItems.length){chefAppend('assistant','Je n’ai pas encore reconnu d’ingrédient. Tu peux dicter les aliments à la suite ou les écrire.'+unknown);return}
  const list=atlasPantryItems.map(x=>x.label).join(', ');
  const complete=rows.filter(x=>x.complete).length;
@@ -3327,7 +3553,7 @@ function atlasPantryAsk(input){
  chefVoiceCancel();$('chefQuestion').value='';chefAppend('user',q);
  const result=atlasPantryParse(q);
  if(result.clarify){chefAppend('assistant','Pour éviter de confondre ce que tu as avec ce que tu veux éviter, indique seulement les aliments disponibles. Tu peux les dicter à la suite.');return}
- if(!result.items.length){atlasPantryUnknown=result.unknown;chefAppend('assistant','Je n’ai pas reconnu d’aliment dans cette réponse. Essaie par exemple « poulet champignons riz ».'+(result.unknown.length?' Non reconnu : '+result.unknown.join(', ')+'.':''));return}
+ if(!result.items.length){atlasPantryUnknown=result.unknown;chefAppend('assistant','Je n’ai pas reconnu d’aliment dans cette réponse. Essaie par exemple « poulet champignons riz ».'+(result.unknown.length?' Non reconnu : '+result.unknown.join(', ')+'.':'')+(result.unknown.some(x=>/^(?:filets? mignons?|steaks? haches?|viande hachee)$/.test(x))?' Précise l’espèce : par exemple « filet mignon de porc » ou « steak haché de bœuf ».':''));return}
  const add=/^(?:ajoute|j ai aussi|j ai encore|et |en plus)/.test(n);
  atlasPantryItems=add?[...new Map([...atlasPantryItems,...result.items].map(x=>[x.key,x])).values()]:result.items;
  atlasPantryUnknown=add?[...new Set([...atlasPantryUnknown,...result.unknown])]:result.unknown;
@@ -3419,7 +3645,7 @@ const atlasAtelierFoodNames=new Set([
 ]);
 function atlasAtelierFoodKnown(name){
  const key=atlasNutriSingular(name);
- return !!key&&(atlasAtelierFoodNames.has(key)||!!atlasNutriAutoRef({name})||
+ return !!key&&(!!atlasFoodLookup(name)||atlasAtelierFoodNames.has(key)||!!atlasNutriAutoRef({name})||
    !!atlasPantryResolve(atlasPantryKey(name))||atlasNutriIsBouquet({name}));
 }
 function atlasAtelierSplitNames(value){
@@ -3451,7 +3677,7 @@ function atlasAtelierSplitNames(value){
 }
 
 function atlasAtelierParseIngredients(input){
- let raw=String(input).trim().replace(/^(?:(?:alors|donc|voici|voilà|eh bien|pour les ingrédients|il me faut|j['’]ai besoin de|je mets|je prends|j['’]utilise|les ingrédients sont)\s*[:;,]?\s*)+/i,'');
+ let raw=String(input).trim().replace(/^(?:(?:alors|donc|voici|voilà|eh bien|ben|bah|bon|pour les ingrédients|dans ma recette|il me faut|j['’]ai besoin de|je vais mettre|je compte mettre|je mets|je prends|j['’]utilise|les ingrédients sont)\s*[:;,]?\s*)+/i,'');
  // Une indication de rendement n'est pas un ingrédient.
  raw=raw.replace(/\b(?:pour|donne|rendement\s*:?)\s+(?:\d+|un|une|deux|trois|quatre|cinq|six|sept|huit|neuf|dix|douze)\s+(?:personnes?|portions?|parts?|muffins?|cakes?|pizzas?|focaccias?|pains?|biscuits?)\b/gi,' ');
  const result=[];

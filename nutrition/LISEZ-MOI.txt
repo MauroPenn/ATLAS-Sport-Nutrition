@@ -1,6 +1,6 @@
 ATLAS 2027 — SPORT & NUTRITION
-V23.4.1 — Ingrédients sans virgules
-Mise à jour cumulative depuis V23.3 ou V23.4
+V23.5 — Dictionnaire culinaire et langage naturel
+Mise à jour cumulative depuis V23.4.1
 
 INSTALLATION
 1. Avant la mise à jour, sauvegarde tes créations depuis Mes créations >
@@ -11,12 +11,55 @@ INSTALLATION
    Remplacer uniquement index.html et LISEZ-MOI.txt.
    Ne pas supprimer le dossier assets, les illustrations ou le catalogue JSON.
 4. Vérifier les 2 fichiers modifiés.
-5. Summary : ATLAS 2027 Nutrition V23.4.1 - Ingredients sans virgules
+5. Summary : ATLAS 2027 Nutrition V23.5 - Dictionnaire culinaire
 6. Commit 2 files to main, puis Push origin. Attendre le déploiement et actualiser
    la page (Ctrl+F5). Pour retrouver les créations locales, ouvrir la même
    adresse GitHub Pages et le même navigateur qu'avant.
 
-NOUVEAUTÉS V23.4.1
+NOUVEAUTÉS V23.5
+- Un dictionnaire alimentaire partagé : 147 entrées, 302 libellés et alias
+  normalisés, en complément du vocabulaire des recettes et des références
+  CIQUAL existants. Les singuliers, pluriels, accents et synonymes usuels
+  sont pris en charge.
+- Reconnaît notamment les morceaux de poulet, dinde, canard, pintade,
+  lapin, porc, bœuf, veau et agneau. Exemples : filet/blanc de poulet,
+  cuisse, haut de cuisse, pilon, côte de porc, filet mignon de porc,
+  échine, magret, rumsteck, paleron, joue, gigot, jarret de veau.
+  Reconnaissance enrichie aussi pour les poissons, fruits de mer,
+  légumes, légumineuses, fruits, laitages, farines et aromates.
+- Synonymes de coupe partagés par le catalogue, l’assistant de
+  recherche, les restes du frigo et du congélateur, et l’atelier.
+  Exemple : filet de poulet = blanc de poulet, mais une cuisse n’est
+  pas identique à un blanc. Les différents morceaux d’une même espèce
+  ne sont pas déclarés automatiquement interchangeables.
+  Les coupes spécifiques recherchées sans recette correspondante
+  donnent zéro résultat, plutôt que des recettes d'un autre morceau.
+- Quelques formes génériques et préparations voisines peuvent être
+  indiquées « À vérifier » dans le mode restes. Ce mode reste une
+  recherche, et ne vérifie ni les quantités disponibles, ni les conditions
+  de conservation. Une viande cuite n’est pas assimilée à la même coupe
+  crue. Pour une expression ambigüe telle que « filet mignon » ou
+  « steak haché », précise l’espèce.
+- Formulations naturelles tolérées : « Alors dans mon congélateur j’ai
+  des filets de poulet des côtes de porc et un filet mignon de porc » ;
+  « Il me reste deux côtes de porc et des champignons » ;
+  « Bonjour j’ai du filet de poulet et de la crème allégée que puis-je
+  cuisiner avec ça ? ». Le moteur reconnaît des formulations définies
+  localement, pas l’ensemble de la langue française.
+- Calcul nutritionnel : références CIQUAL exactes pour plusieurs
+  morceaux lorsque l'état et la composition sont suffisamment précis.
+  Un filet mignon de porc, une escalope de dinde ou un blanc de poulet
+  ont une référence adaptée. Un steak haché de bœuf sans taux de MG
+  reste à préciser. Pour les morceaux avec os, le poids comestible
+  (sans os, arêtes, carapace) est demandé dans « Préciser le calcul » ;
+  pour les morceaux dont la peau change la référence, préciser avec
+  ou sans peau. Pas de valeur arbitraire pour les produits ambigus.
+- Les recettes officielles, photos, recettes personnelles et avis
+  restent inchangés. Cette version ne crée pas de recettes nouvelles,
+  ne développe pas encore le moteur de substitutions culinaires
+  et ne connecte aucun service d’IA générative.
+
+NOUVEAUTÉS V23.4.1 (incluses)
 - Dans l’atelier de création, le découpage d’une liste ne dépend plus
   systématiquement des virgules ou des quantités. Les aliments connus
   sont séparés en privilégiant les noms composés et les correspondances
