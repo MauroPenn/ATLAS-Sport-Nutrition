@@ -1,6 +1,6 @@
 ATLAS 2027 — SPORT & NUTRITION
-V23.2 — Calcul nutritionnel CIQUAL 2025, avis et compteurs
-Mise à jour différentielle depuis V23.1
+V23.3 — Atelier de création : étapes, temps, variantes et recettes similaires
+Mise à jour différentielle depuis V23.2
 
 INSTALLATION
 1. Avant la mise à jour, sauvegarde tes créations depuis Mes créations >
@@ -11,42 +11,58 @@ INSTALLATION
    Remplacer uniquement index.html et LISEZ-MOI.txt.
    Ne pas supprimer le dossier assets, les illustrations ou le catalogue JSON.
 4. Vérifier les 2 fichiers modifiés.
-5. Summary : ATLAS 2027 Nutrition V23.2 - Calcul nutritionnel CIQUAL
+5. Summary : ATLAS 2027 Nutrition V23.3 - Atelier culinaire et recettes similaires
 6. Commit 2 files to main, puis Push origin. Attendre le déploiement et actualiser
    la page (Ctrl+F5). Pour retrouver les créations locales, ouvrir la même
    adresse GitHub Pages et le même navigateur qu'avant.
 
 NOUVEAUTÉS
-- Calcul automatique des calories, protéines, glucides, lipides, sucres
-  et fibres des créations personnelles et adaptations (y compris les
-  créations déjà enregistrées, sans les recréer).
-- Recette entière, par portion/unité si rendement renseigné et pour 100 g
-  si le poids final de la préparation est effectivement renseigné.
-- Dans une fiche personnelle : Préciser le calcul. Dans l'atelier :
-  Calcul nutritionnel. Une ligne à préciser permet de rechercher une
-  référence CIQUAL, renseigner un poids en grammes ou les valeurs par 100 g
-  d'une étiquette. Les valeurs d'étiquette restent locales.
-- Un aliment non identifié, une mesure domestique sans poids ou une valeur
-  absente ne sont pas assimilés à zéro. Un sous-total est marqué partiel ;
-  il ne représente pas les valeurs de toute la recette. Les filtres du
-  catalogue n'utilisent pas ces sous-totaux.
-- Le calcul se met à jour quand les ingrédients ou quantités changent.
-  Le poids final est à confirmer de nouveau si la composition change.
-- Les avis (statut, étoiles et/ou commentaire) apparaissent en orange
-  dans les fiches et le catalogue. Si l'avis est entièrement effacé, le
-  bouton redevient neutre.
-- Les compteurs du bandeau, de la page, des illustrations et du titre
-  de l'onglet suivent le catalogue, y compris les créations personnelles.
+- Lorsque tu as envoyé les ingrédients, l'assistant cherche des fiches
+  similaires dans tout le catalogue, y compris les créations personnelles.
+  Il montre au maximum trois suggestions. Ouvre leur nom pour lire les
+  ingrédients et la préparation. Tu peux ouvrir une fiche, faire une copie
+  indépendante ou poursuivre ta création. Aucun doublon ne bloque l'enregistrement.
+  La comparaison est une heuristique : au moins deux ingrédients principaux
+  communs sont nécessaires, les quantités comparables aident au classement.
+  Après le titre et la préparation, tu peux aussi vérifier les ressemblances
+  depuis la prévisualisation. Aucun résultat n'est une preuve de doublon.
+- Dans la préparation, Entrée permet désormais d'aller à la ligne.
+  Tu peux dicter une étape, l'envoyer via Ajouter, puis dicter la suivante.
+  Tu peux aussi dicter les marqueurs « Étape 1 », « Étape 2 », etc. dans
+  un seul message. Les numéros reconnus sont automatiquement retirés du
+  texte de chaque étape. Ils ne sont affichés qu'une seule fois dans la fiche.
+  En renvoyant une étape explicitement numérotée, tu peux corriger son texte.
+- Rien ne passe au titre tant que tu ne cliques pas sur Terminer les étapes
+  (ou ne dis pas « J'ai terminé les étapes »). Si la zone contient encore
+  du texte, il est pris en compte lors de cette validation.
+- Question précédente et Corriger les étapes permettent de revenir en
+  arrière en conservant les données validées. Depuis l'aperçu, Modifier
+  les étapes rouvre directement la préparation.
+- Deux questions distinctes : temps de préparation, hors cuisson, puis
+  durée de cuisson. Tu peux répondre sans cuisson (0 min), ou je ne sais pas
+  si la durée est inconnue. Une durée détectée dans le mode opératoire
+  est proposée à confirmation. Sur la fiche, sans cuisson et durée inconnue
+  sont distincts.
+- Variantes et substitutions : champ facultatif dans l'aperçu à la création
+  et lors de la modification. Une ligne par suggestion. Tu peux dicter
+  « variante : remplacer la mangue par des pêches ». C'est une annotation,
+  pas une substitution appliquée aux ingrédients.
+- Les références CIQUAL pour la chair de mangue et d'ananas crus sont
+  reconnues automatiquement. La banane était déjà reconnue. Pour 150 g
+  de chaque fruit, environ 315,5 kcal avant ajout éventuel d'édulcorant.
+  Le calcul est partiel si des ingrédients restent inconnus ; pour 100 g,
+  renseigne le poids final réel dans Préciser le calcul.
+- Les avis orange, compteurs, calcul nutritionnel de V23.2, photos et données
+  existantes sont conservés. Les 1 089 recettes officielles restent inchangées.
 
-TEST DE LA CONFITURE
-1. Ouvre ta confiture existante, elle affiche déjà ses estimations.
-2. 250 g de fraises crues + 250 g de myrtilles crues : environ 232 kcal
-   pour les deux fruits, avant l'édulcorant. Celui-ci n'est pas forcément
-   sans calories : précise sa référence, sa quantité ou son étiquette.
-3. Pour 100 g, saisis le poids final réel obtenu (par exemple 500 g dans
-   Préciser le calcul). Le rendement en texte reste facultatif et libre.
-4. Enregistre les modifications. L'identifiant de la fiche et ses avis,
-   favoris, ingrédients, annotations et photo sont conservés.
+CONSEIL POUR TESTER TA CONFITURE
+Ouvre ta recette existante, puis Modifier ma recette. Tu peux y joindre
+la nouvelle photo avec Ajouter / changer la photo, compléter les variantes
+et enregistrer. L'identifiant de la recette, ses avis et favoris restent
+les mêmes. Si tu as déjà inscrit les numéros dans le texte des étapes,
+les préfixes « Étape 1 », « Étape 2 » etc. sont nettoyés à l'affichage.
+Les créations personnelles restent enregistrées localement dans le même
+navigateur ; pense à les exporter régulièrement.
 
 SOURCE NUTRITIONNELLE
 Anses, Table de composition nutritionnelle des aliments Ciqual 2025.
