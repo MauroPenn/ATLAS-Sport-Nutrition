@@ -1,6 +1,6 @@
 ATLAS 2027 — SPORT & NUTRITION
-V23.3 — Atelier de création : étapes, temps, variantes et recettes similaires
-Mise à jour différentielle depuis V23.2
+V23.4.1 — Ingrédients sans virgules
+Mise à jour cumulative depuis V23.3 ou V23.4
 
 INSTALLATION
 1. Avant la mise à jour, sauvegarde tes créations depuis Mes créations >
@@ -11,58 +11,73 @@ INSTALLATION
    Remplacer uniquement index.html et LISEZ-MOI.txt.
    Ne pas supprimer le dossier assets, les illustrations ou le catalogue JSON.
 4. Vérifier les 2 fichiers modifiés.
-5. Summary : ATLAS 2027 Nutrition V23.3 - Atelier culinaire et recettes similaires
+5. Summary : ATLAS 2027 Nutrition V23.4.1 - Ingredients sans virgules
 6. Commit 2 files to main, puis Push origin. Attendre le déploiement et actualiser
    la page (Ctrl+F5). Pour retrouver les créations locales, ouvrir la même
    adresse GitHub Pages et le même navigateur qu'avant.
 
-NOUVEAUTÉS
-- Lorsque tu as envoyé les ingrédients, l'assistant cherche des fiches
-  similaires dans tout le catalogue, y compris les créations personnelles.
-  Il montre au maximum trois suggestions. Ouvre leur nom pour lire les
-  ingrédients et la préparation. Tu peux ouvrir une fiche, faire une copie
-  indépendante ou poursuivre ta création. Aucun doublon ne bloque l'enregistrement.
-  La comparaison est une heuristique : au moins deux ingrédients principaux
-  communs sont nécessaires, les quantités comparables aident au classement.
-  Après le titre et la préparation, tu peux aussi vérifier les ressemblances
-  depuis la prévisualisation. Aucun résultat n'est une preuve de doublon.
-- Dans la préparation, Entrée permet désormais d'aller à la ligne.
-  Tu peux dicter une étape, l'envoyer via Ajouter, puis dicter la suivante.
-  Tu peux aussi dicter les marqueurs « Étape 1 », « Étape 2 », etc. dans
-  un seul message. Les numéros reconnus sont automatiquement retirés du
-  texte de chaque étape. Ils ne sont affichés qu'une seule fois dans la fiche.
-  En renvoyant une étape explicitement numérotée, tu peux corriger son texte.
-- Rien ne passe au titre tant que tu ne cliques pas sur Terminer les étapes
-  (ou ne dis pas « J'ai terminé les étapes »). Si la zone contient encore
-  du texte, il est pris en compte lors de cette validation.
-- Question précédente et Corriger les étapes permettent de revenir en
-  arrière en conservant les données validées. Depuis l'aperçu, Modifier
-  les étapes rouvre directement la préparation.
-- Deux questions distinctes : temps de préparation, hors cuisson, puis
-  durée de cuisson. Tu peux répondre sans cuisson (0 min), ou je ne sais pas
-  si la durée est inconnue. Une durée détectée dans le mode opératoire
-  est proposée à confirmation. Sur la fiche, sans cuisson et durée inconnue
-  sont distincts.
-- Variantes et substitutions : champ facultatif dans l'aperçu à la création
-  et lors de la modification. Une ligne par suggestion. Tu peux dicter
-  « variante : remplacer la mangue par des pêches ». C'est une annotation,
-  pas une substitution appliquée aux ingrédients.
-- Les références CIQUAL pour la chair de mangue et d'ananas crus sont
-  reconnues automatiquement. La banane était déjà reconnue. Pour 150 g
-  de chaque fruit, environ 315,5 kcal avant ajout éventuel d'édulcorant.
-  Le calcul est partiel si des ingrédients restent inconnus ; pour 100 g,
-  renseigne le poids final réel dans Préciser le calcul.
-- Les avis orange, compteurs, calcul nutritionnel de V23.2, photos et données
-  existantes sont conservés. Les 1 089 recettes officielles restent inchangées.
+NOUVEAUTÉS V23.4.1
+- Dans l’atelier de création, le découpage d’une liste ne dépend plus
+  systématiquement des virgules ou des quantités. Les aliments connus
+  sont séparés en privilégiant les noms composés et les correspondances
+  complètes du catalogue et de CIQUAL.
+- « 400 g de pommes cannelle » donne deux lignes : pommes 400 g et
+  cannelle, quantité à préciser (estimation nutritionnelle selon V23.4).
+  « pomme cannelle » donne aussi deux lignes sans quantités inventées.
+  « pomme de terre », « herbes de Provence », « bouquet garni » et
+  « huile d’olive » sont conservés comme des ingrédients distincts.
+- Les quantités écrites après les ingrédients sont également acceptées
+  dans les cas reconnus. En cas de quantité ambiguë entre deux aliments,
+  le récapitulatif indique l’attribution retenue pour que tu la vérifies.
+- Le bouton « Corriger les ingrédients » ramène à la liste préremplie.
+  Les expressions inconnues ou les produits composés ne sont pas
+  découpés arbitrairement : vérifie le récapitulatif et rectifie-les.
+  Les nouvelles règles portent sur l’atelier de création ; les
+  fonctionnalités de recherche catalogue et du frigo sont conservées.
 
-CONSEIL POUR TESTER TA CONFITURE
-Ouvre ta recette existante, puis Modifier ma recette. Tu peux y joindre
-la nouvelle photo avec Ajouter / changer la photo, compléter les variantes
-et enregistrer. L'identifiant de la recette, ses avis et favoris restent
-les mêmes. Si tu as déjà inscrit les numéros dans le texte des étapes,
-les préfixes « Étape 1 », « Étape 2 » etc. sont nettoyés à l'affichage.
-Les créations personnelles restent enregistrées localement dans le même
-navigateur ; pense à les exporter régulièrement.
+NOUVEAUTÉS V23.4 (incluses)
+- Les épices et herbes les plus courantes sont reconnues, avec les références
+  CIQUAL adaptées lorsque disponibles. Exemple : cannelle en poudre,
+  cumin, paprika, curcuma, poivre, persil, basilic et herbes aromatiques.
+  Les valeurs réellement inconnues restent signalées, jamais remplacées
+  arbitrairement par zéro.
+- Les quantités culinaires usuelles peuvent être converties en poids
+  estimés : pincée, cuillère, gousse, bouquet, aliments à la pièce.
+  Par exemple, un oignon moyen vaut environ 100 g dans ATLAS, ou un œuf
+  moyen 50 g sans coquille. Les poids sont des conventions de calcul,
+  pas des poids mesurés ni des valeurs officielles CIQUAL.
+  La taille indiquée peut modifier l'estimation pour certains aliments.
+  Le calcul indique les estimations utilisées. La quantité saisie
+  (par exemple 1 oignon) reste affichée dans la fiche et les courses.
+- Une cannelle en poudre sans quantité connue est estimée à 1 g ;
+  une pincée à 0,3 g et une cuillère à café à 2,5 g. Les quantités
+  fournies en grammes sont prioritaires. Exemple : 400 g de pommes +
+  1 g de cannelle donnent environ 218,4 kcal avant les changements de
+  cuisson, au lieu de 216 kcal pour les pommes seules.
+- « 1 bouquet garni » est accepté. Par défaut, on suppose que le
+  bouquet garni est retiré avant de servir : ses solides sont exclus,
+  mais les transferts durant l'infusion ne sont pas modélisés.
+  Si l'on mange les herbes, préciser le calcul et saisir un poids ou
+  inclure le bouquet. Les herbes fraîches consommées sont estimées
+  séparément (par exemple un bouquet de persil ≈ 15 g).
+- Dans « Préciser le calcul », chacun peut fournir le poids réel,
+  sélectionner une référence ou une étiquette, refuser une estimation
+  de poids ou indiquer que le bouquet garni est consommé.
+  Les ingrédients non identifiés et valeurs manquantes restent
+  signalés comme partiels. Le poids final réel reste nécessaire pour
+  calculer précisément par 100 g après cuisson.
+- Les durées de préparation et de cuisson acceptent les fourchettes
+  (« 15 à 20 minutes », « entre quinze et vingt minutes », « 15-20 »).
+  Les deux bornes sont conservées et affichées dans la fiche.
+  Exemple : préparation 10 à 12 min + cuisson 15 à 20 min =
+  25 à 32 min au total (hors repos). Les filtres de durée maximale
+  utilisent la borne haute connue. Les temps exacts restent possibles,
+  tout comme « sans cuisson » et « je ne sais pas ».
+- Les fonctions de l'atelier V23.3 (retour en arrière, étapes distinctes,
+  variantes, recettes similaires) restent disponibles. Les recettes
+  personnelles précédentes restent compatibles et le calcul nutritionnel
+  s'actualise à leur ouverture. Pour ajuster les temps d'une ancienne
+  recette, clique sur Modifier ma recette.
 
 SOURCE NUTRITIONNELLE
 Anses, Table de composition nutritionnelle des aliments Ciqual 2025.
