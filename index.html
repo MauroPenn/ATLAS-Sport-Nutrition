@@ -8,6 +8,7 @@
 <link rel="stylesheet" href="app.css?v=1.9.2">
 <link rel="stylesheet" href="hub.css">
 <link rel="stylesheet" href="muscles.css?v=1.10.3">
+<link rel="stylesheet" href="intro-lightning.css?v=1.10.8">
 </head>
 <body>
 <header id="top"><div class="brand"><div class="brandmark" aria-hidden="true"></div><div class="brandtext"><div class="brandname">ATLAS</div><small>SPORT &amp; NUTRITION</small></div></div><div class="intro-controls"><button type="button" class="intro-replay" id="coachReplay" aria-label="Revoir le coach" title="Revoir le coach"><span class="coach-replay-symbol" aria-hidden="true">●</span><span class="intro-replay-label coach-replay-label">Coach</span></button><button type="button" class="intro-replay" id="introReplay" title="Revoir l’introduction" aria-label="Revoir l’introduction"><span class="intro-replay-symbol" aria-hidden="true">▷</span><span class="intro-replay-label">Intro</span></button><div class="top-status"><span class="dot" id="statusDot"></span><span class="status-label" id="storageStatus">Profil local</span></div></div></header>
@@ -26,6 +27,7 @@
   <div class="intro-ambience" aria-hidden="true"></div><div class="intro-ambient-shade" aria-hidden="true"></div><div class="intro-aura" aria-hidden="true"></div>
   <div class="intro-poster">
     <img id="introArt" src="intro-atlas.webp" alt="Atlas, Titan de la mythologie portant le monde sur ses épaules. ATLAS Sport et Nutrition — Porte tes ambitions.">
+    <canvas id="introLightning" class="intro-lightning" width="941" height="1672" aria-hidden="true"></canvas>
     <div class="intro-sheen" aria-hidden="true"></div><div class="intro-vignette" aria-hidden="true"></div>
     <div class="intro-embers" aria-hidden="true"><i style="--x:9%;--y:83%;--s:2px;--delay:0.1s;--dx:19px"></i><i style="--x:21%;--y:68%;--s:3px;--delay:0.0s;--dx:-22px"></i><i style="--x:11%;--y:50%;--s:2px;--delay:0.47s;--dx:14px"></i><i style="--x:33%;--y:92%;--s:2px;--delay:0.42s;--dx:9px"></i><i style="--x:79%;--y:83%;--s:3px;--delay:0.18s;--dx:-16px"></i><i style="--x:89%;--y:58%;--s:2px;--delay:0.22s;--dx:26px"></i><i style="--x:71%;--y:43%;--s:2px;--delay:0.64s;--dx:-15px"></i><i style="--x:87%;--y:26%;--s:2px;--delay:0.1s;--dx:18px"></i><i style="--x:6%;--y:34%;--s:2px;--delay:0.55s;--dx:-8px"></i><i style="--x:46%;--y:84%;--s:3px;--delay:0.38s;--dx:16px"></i><i style="--x:55%;--y:68%;--s:2px;--delay:0.45s;--dx:-18px"></i><i style="--x:94%;--y:76%;--s:2px;--delay:0.35s;--dx:18px"></i><i style="--x:34%;--y:46%;--s:2px;--delay:0.22s;--dx:-10px"></i><i style="--x:66%;--y:91%;--s:2px;--delay:0.49s;--dx:15px"></i><i style="--x:15%;--y:19%;--s:2px;--delay:0.33s;--dx:19px"></i><i style="--x:81%;--y:16%;--s:2px;--delay:0.24s;--dx:-11px"></i></div>
   </div>
@@ -61,9 +63,10 @@
 <script src="fiches.js?v=1.10.7"></script>
 <script src="app.js?v=1.10.3"></script>
 
-<script src="intro.js"></script>
+<script src="intro.js?v=1.10.8"></script>
 
 
 <script src="coach.js"></script>
 
 </body></html>
+

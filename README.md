@@ -1,6 +1,8 @@
 # ATLAS — Sport & Nutrition
 
-Version de référence : **V1.10.7 — fiche pilote Curl marteau, six positions contrôlées**, intégrée à la V1.10.2 validée.
+Version de référence : **V1.10.8 — introduction Orage**, sur la V1.10.7 validée (fiche pilote Curl marteau, six positions contrôlées).
+
+Introduction : deux éclairs ramifiés dans les nuages, synchronisés sur le temps de lecture du tonnerre existant (impacts à 0,78 s et 2,08 s). Visuel original, bandeau, durée de 6,42 s et fonctionnement audio conservés. Le mouvement réduit désactive les éclairs. Aucun flash plein écran, aucun nouveau média. Le fichier CSS dédié se nomme `intro-lightning.css`.
 
 Bandeaux Accueil et Mon programme : photographie panoramique unique, texte HTML en surimpression et aucun effet de fusion. Titres du coach et de toutes les pages : suppression du contour de focus parasite sur les titres ciblés par la navigation ; les boutons et autres contrôles gardent leur focus visible.
 
@@ -37,3 +39,4 @@ La fidélité du mouvement prime sur la quantité de poses. Avant de réaliser u
 3. Écarter toute pose dont la trajectoire, la prise ou l'anatomie est incohérente, même si sa qualité visuelle est bonne. Ajouter des poses uniquement si elles correspondent à une phase réelle du mouvement.
 4. Lire l'animation entière dans les deux sens et valider à l'œil avec les repères avant de publier. Les images générées peuvent présenter de petites variations ; ce contrôle est visuel, pas une mesure biomécanique instrumentée.
 5. Conserver un personnage lisible et des médias optimisés ; ne pas précharger toutes les animations.
+
