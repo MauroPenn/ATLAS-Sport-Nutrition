@@ -1,6 +1,6 @@
 ATLAS 2027 — SPORT & NUTRITION
-V23.6 — Substitutions intelligentes
-Mise à jour cumulative à installer sur la V23.5.
+V23.7 — Dictionnaire culinaire international
+Mise à jour cumulative à installer sur la V23.6.
 
 INSTALLATION
 1. Avant la mise à jour, sauvegarde tes créations depuis Mes créations >
@@ -11,57 +11,59 @@ INSTALLATION
    Remplacer uniquement index.html et LISEZ-MOI.txt.
    Ne pas supprimer le dossier assets, les illustrations ou le catalogue JSON.
 4. Vérifier les 2 fichiers modifiés.
-5. Summary : ATLAS 2027 Nutrition V23.6 - Substitutions intelligentes
+5. Summary : ATLAS 2027 Nutrition V23.7 - Dictionnaire culinaire international
 6. Commit 2 files to main, puis Push origin. Attendre le déploiement et actualiser
    la page (Ctrl+F5). Pour retrouver les créations locales, ouvrir la même
    adresse GitHub Pages et le même navigateur qu'avant.
 
 NOUVEAUTÉS
-Depuis une fiche recette, ouvrir l'assistant culinaire, puis dicter ou écrire
-une demande de remplacement, ou toucher « Remplacer un ingrédient ».
-Exemples :
-- Par quoi puis-je remplacer la crème fraîche ?
-- Je voudrais remplacer le poulet par du filet de dinde.
-- Je n'ai pas de poulet mais j'ai du filet de dinde.
-- Remplace les framboises par des myrtilles.
-- Remplace le skyr par 300 g de fromage blanc.
+- Dictionnaire partagé : 898 entrées (contre 147), 1 239 noms et synonymes
+  normalisés, en complément des aliments présents dans les recettes et de
+  la base CIQUAL. Plus de 5 800 clés de recherche (incluant les expressions
+  issues du catalogue et les libellés de CIQUAL ; pas 5 800 aliments distincts).
+- 751 entrées internationales supplémentaires : charcuteries, fromages,
+  légumineuses, céréales, pâtes, farines, légumes, fruits, condiments,
+  épices, champignons, poissons et spécialités de nombreux pays.
+- 92 notions/techniques de cuisine, plus leurs formulations alternatives.
+  Exemples : « Que veut dire déglacer ? », « C'est quoi une julienne ? »,
+  « Comment cuire à blanc ? », « Que signifie émulsionner ? ».
+- Recherche des ingrédients reconnus même sans fiche correspondante :
+  « Recettes avec de la pancetta » affiche zéro recette si elle est absente,
+  plutôt que de déclarer cet aliment inconnu.
+- Dictée sans virgules et avec articles : « du guanciale de la burrata
+  des lentilles du Puy et du miso blanc ».
+- Distinction entre lentilles corail sèches, cuites ou état non précisé ;
+  autres variétés identifiées séparément. 19 recettes à base de lentilles
+  corail dans le catalogue officiel. L'état non précisé n'est pas assimilé
+  automatiquement à du poids sec.
+- Références CIQUAL certaines complétées lorsque disponibles ; exemple :
+  pancetta (CIQUAL 28858), coppa, mortadelle, bresaola, burrata. Les produits
+  sans référence suffisamment précise, par exemple guanciale, nécessitent
+  encore une sélection manuelle ou les données de l'étiquette.
+- Demande de définition : « C'est quoi la pancetta ? ».
+  Certaines entrées possèdent une note explicative spécifique, les autres
+  une identification par famille et les fonctions de recherche.
 
-L'assistant identifie l'ingrédient, propose les alternatives prévues par les
-règles locales et, si elles conviennent à la fiche, propose les quantités de
-la recette de base et les étapes adaptées. La confirmation ouvre une copie
-indépendante dans l'atelier. On peut enchaîner les modifications, relire et
-corriger les quantités, les étapes, les temps et le nom, puis soit enregistrer
-la variante dans sa catégorie et Mes créations, soit cuisiner sans enregistrer.
+SUBSTITUTIONS
+Les règles validées de la V23.6 restent inchangées. L'assistant distingue
+mieux un aliment connu et une substitution non validée. Pour les lentilles,
+il explique notamment les différences de tenue et de cuisson entre lentilles
+corail, vertes ou brunes. Le moteur ne remplace pas automatiquement les
+lentilles ni les charcuteries dans cette version : les quantités, la texture
+et le mode opératoire doivent encore être revus dans une copie.
 
-Une variante temporaire reste en mémoire pendant la session. Elle permet de
-cuisiner et d'imprimer ; pour l'ajouter aux menus, courses, favoris ou avis,
-il faut l'enregistrer. Le bouton « Modifier / enregistrer la variante »
-rouvre son brouillon. Une actualisation ou fermeture de page peut la perdre.
-
-RÈGLES ET LIMITES
-- Filets comparables de poulet et de dinde ; poissons blancs en filets ;
-  fraises, framboises, myrtilles ; poivrons de couleurs différentes ;
-  persil/ciboulette frais ; laitages nature en usage froid compatible ;
-  crème vers skyr, fromage blanc ou yaourt dans une finition de sauce
-  compatible ; huiles en assaisonnement froid ; riz sec de cuisson
-  compatible suivant le paquet. Les quantités sont des repères à vérifier.
-- Une autre coupe (côte, cuisse...), une farine ou un ingrédient ayant un
-  rôle structurel dans une pâte, une crème utilisée dans une cuisson plus
-  complexe : édition manuelle de la copie si aucune règle fiable.
-- Le calcul nutritionnel est relancé avec CIQUAL 2025 et les références
-  disponibles. Si une valeur manque, elle reste à préciser ; pas de
-  valeur inventée. Le poids final est à renseigner de nouveau.
-- Une photo personnelle de l'ancienne version n'est pas réutilisée
-  automatiquement après adaptation ; on peut fournir une nouvelle photo.
-  L'avis d'origine n'est pas transmis à une nouvelle variante.
-- Les substitutions restent locales, à partir de règles prédéfinies,
-  non génératives ; elles sont à tester en cuisine. Ne pas considérer
-  une substitution comme une garantie d'absence d'allergènes.
-- Les 1089 recettes officielles, leurs illustrations, les données CIQUAL
-  et les clés de stockage précédentes sont conservées.
+L'assistant fonctionne localement et ne possède pas une IA générative
+connectée : sa compréhension n'est pas illimitée. Les listes et définitions
+seront enrichies selon les demandes. Il ne garantit pas la composition,
+les allergènes ou la valeur nutritionnelle de tous les produits.
+Aucun changement des clés de stockage ou des règles de regroupement des
+courses pour éviter de perturber les listes personnelles existantes.
 
 TESTS
-Les tests JavaScript de non-régression et les contrôles de substitution,
-recopie, édition, aperçu temporaire et enregistrement ont réussi dans un
-environnement simulant les interactions DOM. Les essais réels en Chrome
-et avec le micro restent à faire après installation.
+Tests automatisés de non-régression des 1089 recettes, navigation, création,
+nutrition, substitutions, variantes temporaires, reconnaissance des produits
+internationaux, listes dictées, recherche et conseils sur les lentilles réussis
+dans un environnement simulant les interactions DOM. Les essais réels en Chrome
+et avec le micro restent à effectuer.
+Les recettes officielles, leurs illustrations et la table CIQUAL ont été
+conservées à l'identique.
