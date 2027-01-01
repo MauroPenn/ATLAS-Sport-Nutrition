@@ -825,7 +825,7 @@ body.chef-recipe-open .nutrition:has(#metricSugarWrap:not([hidden])) .nutri-grid
  <div class="assistant-nav"><button type="button" class="btn secondary" id="assistantOtherRecipes">Autres recettes</button><button type="button" class="btn secondary" id="assistantLastRecipe" hidden>Dernière recette</button><button type="button" class="btn secondary" id="assistantShopping">Mes courses</button><button type="button" class="btn secondary" id="assistantPlan">Constituer mes menus</button></div>
 <section id="guideCatalogPicker" aria-label="Sélection des recettes du menu" hidden></section><div class="chef-chat-body" id="chefMessages" role="log" aria-live="polite" aria-label="Conversation avec l’assistant culinaire"></div>
  <div class="chef-composer">
-  <div id="chefRecipeSuggestions" hidden><button type="button" class="chef-suggestion" id="chefRecipeIngredients">Ingrédients de cette recette</button><button type="button" class="chef-suggestion" id="chefRecipeVariants">Variantes possibles</button><button type="button" class="chef-suggestion" id="chefRecipeTip">Conseil culinaire</button></div>
+  <div id="chefRecipeSuggestions" hidden><button type="button" class="chef-suggestion" id="chefRecipeIngredients">Ingrédients de cette recette</button><button type="button" class="chef-suggestion" id="chefRecipeSubstitution">Remplacer un ingrédient</button><button type="button" class="chef-suggestion" id="chefRecipeVariants">Variantes possibles</button><button type="button" class="chef-suggestion" id="chefRecipeTip">Conseil culinaire</button></div>
  <div id="chefPlanSuggestions" hidden><button type="button" class="chef-suggestion" id="planChatPropose">Préparer mes menus</button><button type="button" class="chef-suggestion" id="planChatRestart">Repartir de zéro</button><button type="button" class="chef-suggestion" id="planChatBack" hidden>← Question précédente</button><div id="planQuickReplies" class="plan-quick-replies"></div></div><div class="chef-suggestions" id="chefSuggestions" aria-label="Exemples de questions">
    <button type="button" class="chef-suggestion" id="chefSuggestAtelier">Créer ma recette</button><button type="button" class="chef-suggestion" id="chefSuggestPantry">Cuisiner avec les restes de mon frigo et congélateur</button>
    <button type="button" class="chef-suggestion" id="chefSuggestPasta">Recettes avec des pâtes</button>
@@ -1578,7 +1578,7 @@ function atlasShopRemoveRow(row){
 }
 function atlasShopSyncRecipeButton(){
  const included=atlasShopping.sources.some(s=>s.id===recipe.id);
- const btn=$('addShopping');
+ const btn=$('addShopping');btn.hidden=!!recipe.temporary;
  btn.textContent=included?'Actualiser mes courses':'Ajouter les manquants à mes courses';
  btn.disabled=!included&&checked.size===recipe.ingredients.length;
 }
@@ -1620,6 +1620,7 @@ function renderShopping(){
  }
 }
 function atlasShopAddRecipe(){
+ if(recipe.temporary){toast('Enregistre cette variante pour l’ajouter aux courses.');return}
  const r=recipe,scale=portions/r.basePortions;
  const entries=r.ingredients.flatMap((i,index)=>{
   if(checked.has(index))return [];
@@ -1857,7 +1858,7 @@ function openRecipe(r){
  stopCatalogObserver();
  recipe=r;atlasRestoreRecipe(r);favorite=!!get('favorite',false);atlasPantryRenderRecipe(r);
  $('atelierEditRecipe').textContent=r.personal?'Modifier ma recette':'Modifier une copie';$('atelierDeleteRecipe').hidden=!r.personal;
- const picture=photoAssets[r.id];$('recipePhotoBox').hidden=!picture;$('recipeHero').classList.toggle('has-photo',!!picture);
+ const picture=r.temporary?r.personalPhoto:photoAssets[r.id];$('recipePhotoBox').hidden=!picture;$('recipeHero').classList.toggle('has-photo',!!picture);
  if(picture){$('recipePhoto').decoding='async';$('recipePhoto').width=960;$('recipePhoto').height=720;$('recipePhoto').src=picture;$('recipePhoto').alt=r.imageAlt;$('imageTag').textContent=r.personal?'Photo personnelle':'Illustration du plat';}
  else{$('recipePhoto').removeAttribute('src');$('recipePhoto').alt='';$('imageTag').textContent='Photo à venir';}
 
@@ -1870,7 +1871,7 @@ function openRecipe(r){
  $('stepCount').textContent=r.steps.length+' étapes';$('chefText').textContent=r.chefTip;$('chefText').style.whiteSpace=r.legacyOriginal?'pre-line':'';$('allergenText').textContent=(r.allergens.length?r.allergens.join(' · ')+'. ':'Aucun allergène identifié dans les ingrédients de base. ')+r.allergenNote;
  const v=$('variantsList');v.replaceChildren();for(const t of r.variants){const li=document.createElement('li');li.textContent=t;v.append(li)}
  
- $('catalog').hidden=true;$('recipePage').hidden=false;$('recipeActions').hidden=false;renderIngredients();renderSteps();renderFavorite();renderShopping();renderReviewTrigger();window.scrollTo(0,0);syncMobileCook();atlasRefreshNav();
+ $('catalog').hidden=true;$('recipePage').hidden=false;$('recipeActions').hidden=false;renderIngredients();renderSteps();renderFavorite();renderShopping();renderReviewTrigger();atlasSubTemporaryUI(r);window.scrollTo(0,0);syncMobileCook();atlasRefreshNav();
 }
 function openCatalog(){$('planPage').hidden=true;atlasRememberRecipe();chefCloseForNavigation();cancelVoice();$('recipePhoto').removeAttribute('src');$('recipePage').hidden=true;$('recipeActions').hidden=true;$('catalog').hidden=false;renderCatalog();window.scrollTo(0,0);syncMobileCook();atlasRefreshNav()}
 $('recipeSearch').addEventListener('input',()=>{currentCategory='Toutes';chefSelection=null;chefSelectionText='';renderCatalog()});$('favoriteFilter').addEventListener('click',()=>{favoritesOnly=!favoritesOnly;renderCatalog()});$('backCatalog').addEventListener('click',openCatalog);
@@ -2178,12 +2179,12 @@ function chefSelectedRecipes(selection){
  bubble.append(list);root.scrollTop=root.scrollHeight
 }
 function chefWelcome(){
- chefVoiceCancel();
+ atlasSubPending=null;chefVoiceCancel();
  $('chefMessages').replaceChildren();chefMessageCount=0;chefPrevious=null;
  if(atlasAtelierActive){atlasAtelierWelcome();return}
  if(atlasPantryActive){atlasPantryWelcome();return}
  if(chefContextPlan){planWelcome();return}
- if(chefContextRecipe){chefAppend('assistant','Nous sommes sur « '+chefContextRecipe.title+' ». Je reste à côté de ta fiche. Que souhaites-tu savoir sur les ingrédients, les quantités, la préparation ou les variantes ?');return}
+ if(chefContextRecipe){chefAppend('assistant','Nous sommes sur « '+chefContextRecipe.title+' ». Je reste à côté de ta fiche. Tu peux me demander de remplacer un ingrédient, ou me poser une question sur la préparation.');return}
  chefAppend('assistant','Bonjour ! Que puis-je cuisiner pour toi ?\nIndique-moi un ou plusieurs ingrédients, un type de plat ou un temps de préparation. Tu peux aussi me demander tes favoris et tes recettes approuvées.\nExemple : « Des recettes avec des pois chiches, sans fromage ».');
 }
 function chefOpen(pantry=false){
@@ -2196,7 +2197,7 @@ function chefAsk(input,skipNav=false){
  const q=String(input??'').trim().slice(0,atlasAtelierActive?8000:1200);if(!q)return;
  if(atlasAtelierActive){atlasAtelierAsk(q);return}
  if(!chefContextPlan&&atlasAtelierIntent(q)){atlasAtelierOpen();return}
- if(chefContextRecipe&&!chefContextPlan&&/\b(?:remplac\w*|substitu\w*|modifi\w*|adapt\w*|chang\w*)\b.*\b(?:par|cette recette|la recette|ingredient)\b/.test(chefNormalize(q))&&!/\b(?:allerg\w*|intoler\w*|diabet\w*|gluten|lactose)\b/.test(chefNormalize(q))){const original=chefContextRecipe;if(atlasAtelierOpen(original)&&atlasAtelierActive&&atlasAtelierDraft?.copy)atlasAtelierAsk(q);return}
+ if(chefContextRecipe&&!chefContextPlan&&atlasSubRecipeAsk(chefContextRecipe,q))return;
  if(atlasPantryActive){atlasPantryAsk(q);return}
  if(!chefContextPlan&&atlasPantryIntent(q)){atlasPantryOpen(q);return}
  if(!skipNav&&atlasHandleNavIntent(q))return;
@@ -2378,6 +2379,7 @@ function chefContextAnswer(question){
 }
 $('chefFromRecipe').addEventListener('click',chefOpen);
 $('chefRecipeIngredients').addEventListener('click',()=>chefAsk('Ingrédients de cette recette'));
+$('chefRecipeSubstitution').addEventListener('click',()=>chefAsk('Remplacer un ingrédient'));
 $('chefRecipeVariants').addEventListener('click',()=>chefAsk('Variantes de cette recette'));
 $('chefRecipeTip').addEventListener('click',()=>chefAsk('Conseil de cette recette'));
 
@@ -2488,13 +2490,14 @@ function chefRecipeLocalAnswer(q){
 const atlasRecipeViews=new Map();
 let atlasLastRecipeId=null,atlasShoppingReturnToAssistant=false;
 function atlasRememberRecipe(){
- if($('recipePage').hidden)return;
+ if($('recipePage').hidden||recipe.temporary)return;
  atlasLastRecipeId=recipe.id;
  atlasRecipeViews.delete(recipe.id);
  atlasRecipeViews.set(recipe.id,{portions,checked:[...checked]});
  if(atlasRecipeViews.size>60)atlasRecipeViews.delete(atlasRecipeViews.keys().next().value);
 }
 function atlasRestoreRecipe(r){
+ if(r.temporary){portions=r.basePortions;checked=new Set();return}
  atlasLastRecipeId=r.id;
  const saved=atlasRecipeViews.get(r.id);
  portions=saved?.portions??r.basePortions;
@@ -4059,18 +4062,361 @@ function atlasAtelierNext(){
  atlasAtelierControls()
 }
 function atlasAtelierApplyTiming(t){const d=atlasAtelierDraft;for(const k of ['prep','cook','rest','total'])if(t[k]!=null)d[k]=t[k]}
-function atlasAtelierSubstitute(q){
- const d=atlasAtelierDraft,m=String(q).match(/(?:remplace(?:r)?|change(?:r)?|substitue(?:r)?)\s+(.+?)\s+(?:par|contre)\s+(.+)/i);if(!m)return false;
- const a=atlasAtelierNorm(atlasAtelierCleanName(m[1])),b=atlasAtelierCleanName(m[2]);
- const exact=d.ingredients.filter(i=>atlasAtelierNorm(i.name)===a),partial=d.ingredients.filter(i=>atlasAtelierNorm(i.name).includes(a));
- const matches=exact.length?exact:partial;if(matches.length!==1||!b){chefAppend('assistant','Je ne peux pas identifier un ingrédient unique à remplacer. Ouvre « Corriger la fiche » et modifie directement la ligne souhaitée.');return true}
- const i=matches[0],old=i.name;const parsed=atlasAtelierParseIngredients(b);const hasQuantity=parsed.length===1&&parsed[0].qty!=null;
- const replacement=hasQuantity?parsed[0]:atlasAtelierIngredient(b,i.qty,i.unit,i.qtyLabel);
- if(!replacement)return true;
- Object.assign(i,replacement,{qtyMax:null,detail:''});delete i.nutriCode;delete i.nutriManual;delete i.nutriGrams;delete i.nutriNoEstimate;delete i.nutriAromateConsumed;d.finalWeightG=null;d.methodReview=true;atlasAtelierDirty=true;
- chefAppend('assistant','J’ai remplacé « '+old+' » par « '+replacement.name+' ». '+(!hasQuantity?'J’ai conservé la quantité de départ : vérifie qu’elle convient. ':'')+'Relis et corrige les étapes si nécessaire : je ne peux pas déduire une adaptation culinaire fiable.');
- atlasAtelierShowPreview();return true;
+/* V23.6 — Substitutions culinaires locales et contextualisées.
+   Les règles ne sont pas un modèle génératif. Une adaptation non couverte
+   doit rester manuelle. Aucune valeur nutritionnelle n'est fabriquée. */
+const atlasSubFoods={
+ poulet:{label:'Blanc de poulet',short:'poulet',article:'le',mentions:['blanc de poulet','filet de poulet','escalope de poulet','poulet']},
+ dinde:{label:'Filet de dinde',short:'dinde',article:'la',mentions:['filet de dinde','blanc de dinde','escalope de dinde','dinde']},
+ cabillaud:{label:'Filet de cabillaud',short:'cabillaud',article:'le',mentions:['filet de cabillaud','pavé de cabillaud','dos de cabillaud','cabillaud']},
+ merlu:{label:'Filet de merlu',short:'merlu',article:'le',mentions:['filet de merlu','merlu']},
+ lieu:{label:'Filet de lieu noir',short:'lieu noir',article:'le',mentions:['filet de lieu noir','lieu noir']},
+ creme:{label:'Crème fraîche',short:'crème',article:'la',mentions:['crème fraîche légère','crème fraîche épaisse','crème fraîche liquide','crème légère 15 % MG','crème légère','crème liquide','crème allégée','crème épaisse','crème fraîche','crème']},
+ skyr:{label:'Skyr nature',short:'skyr',article:'le',mentions:['skyr nature','skyr']},
+ fromage:{label:'Fromage blanc nature',short:'fromage blanc',article:'le',mentions:['fromage blanc nature 0 %','fromage blanc 0 %','fromage blanc nature','fromage blanc']},
+ yaourt:{label:'Yaourt nature',short:'yaourt',article:'le',mentions:['yaourt nature','yaourt']},
+ fraise:{label:'Fraises',short:'fraises',article:'les',mentions:['fraises fraîches','fraises surgelées','fraises congelées','fraises','fraise']},
+ framboise:{label:'Framboises',short:'framboises',article:'les',mentions:['framboises fraîches','framboises surgelées','framboises congelées','framboises','framboise']},
+ myrtille:{label:'Myrtilles',short:'myrtilles',article:'les',mentions:['myrtilles fraîches','myrtilles surgelées','myrtilles congelées','myrtilles','myrtille']},
+ poivronRouge:{label:'Poivron rouge',short:'poivron rouge',article:'le',mentions:['poivron rouge','poivrons rouges']},
+ poivronJaune:{label:'Poivron jaune',short:'poivron jaune',article:'le',mentions:['poivron jaune','poivrons jaunes']},
+ poivronVert:{label:'Poivron vert',short:'poivron vert',article:'le',mentions:['poivron vert','poivrons verts']},
+ persil:{label:'Persil frais',short:'persil',article:'le',mentions:['persil frais','persil']},
+ ciboulette:{label:'Ciboulette fraîche',short:'ciboulette',article:'la',mentions:['ciboulette fraîche','ciboulette']},
+ riz:{label:'Riz basmati cru',short:'riz basmati',article:'le',mentions:['riz basmati cru','riz basmati']},
+ rizComplet:{label:'Riz complet cru',short:'riz complet',article:'le',mentions:['riz complet cru','riz complet']},
+ huileOlive:{label:'Huile d’olive',short:'huile d’olive',article:"l’",mentions:['huile d’olive vierge extra','huile d’olive extra vierge','huile d’olive']},
+ huileColza:{label:'Huile de colza',short:'huile de colza',article:"l’",mentions:['huile de colza']}
+};
+const atlasSubRules=[
+ {ids:['poulet','dinde'],mode:'poultry',level:'Adaptation légère',why:'Deux filets de volaille désossés et de forme comparable. Garde un poids comparable ; le temps dépend de l’épaisseur.'},
+ {ids:['cabillaud','merlu','lieu'],mode:'fish',level:'Adaptation légère',why:'Poissons blancs en filets : conserver un poids comparable et vérifier l’épaisseur et la cuisson.'},
+ {ids:['fraise','framboise','myrtille'],mode:'fruit',level:'Adaptation légère',why:'Petits fruits de forme proche. Même poids de départ, mais jus, acidité, texture et tenue en cuisson peuvent changer.'},
+ {ids:['poivronRouge','poivronJaune','poivronVert'],mode:'pepper',level:'Simple',why:'Un autre poivron doux de même calibre ou de même poids net change surtout le goût et la couleur.'},
+ {ids:['persil','ciboulette'],mode:'herb',level:'Simple',why:'Aromates frais de finition : adapte au goût sans transposer les quantités d’herbes séchées.'},
+ {ids:['skyr','fromage','yaourt'],mode:'coldDairy',level:'Adaptation légère',why:'Produits laitiers nature utilisés à froid ou hors du feu ; la texture et la composition diffèrent.'},
+ {from:'creme',to:['skyr','fromage','yaourt'],mode:'cream',level:'Préparation à adapter',why:'Pour une sauce compatible, terminer sans faire bouillir le nouveau laitage ; l’incorporer hors du feu.'},
+ {ids:['huileOlive','huileColza'],mode:'coldOil',level:'Simple',why:'Dans un assaisonnement à froid uniquement, utiliser une quantité comparable.'},
+ {ids:['riz','rizComplet'],mode:'rice',level:'Cuisson à adapter',why:'Le riz sec conserve un poids de départ comparable ; le temps et la quantité d’eau doivent suivre les indications du paquet.'}
+];
+function atlasSubNorm(s){return atlasNutriSingular(s)}
+function atlasSubKind(name,detail=''){
+ const n=atlasSubNorm(name),full=atlasNutriNorm(name+' '+detail);
+ if(!n)return '';
+ // Do not turn precooked, breaded, smoked, marinated or processed meats into raw fillets.
+ const f=atlasFoodLookup(name);
+ if(f&&f.entry.meat&&f.state!=='cuit'&&!/\b(?:cuit|cuite|pane|panee|fume|fumee|marine|marinee|avec peau|avec os|mijote|roti)\b/.test(full)){
+  if(f.entry.key==='blanc de poulet')return 'poulet';if(f.entry.key==='filet de dinde')return 'dinde'
+ }
+ if(f&&f.entry.family==='poisson'&&f.state!=='cuit'&&!/\b(?:cuit|cuite|pane|panee|fume|fumee|marine|marinee|entier|entiere|avec arete)\b/.test(full)){
+  if(f.entry.key==='cabillaud')return 'cabillaud';if(f.entry.key==='merlu')return 'merlu';if(f.entry.key==='lieu noir')return 'lieu'
+ }
+ if(/^creme(?: (?:fraiche|liquide|epaisse|legere|allegee|entiere|fleurette|[0-9]+|mg))*$/.test(n))return 'creme';
+ if(/^skyr(?: nature)?$/.test(n))return 'skyr';
+ if(/^fromage blanc(?: nature)?(?: [0-9]+(?: [0-9]+)?(?: mg)?)?$/.test(n))return 'fromage';
+ if(/^yaourt(?: nature)?(?: [0-9]+(?: mg)?)?$/.test(n))return 'yaourt';
+ if(/^(?:fraise|framboise|myrtille)(?: (?:frais|fraiche|surgele|surgelee|congele|congelee|cru|crue))*$/.test(n))return n.split(' ')[0];
+ if(/^poivron rouge$/.test(n))return 'poivronRouge';if(/^poivron jaune$/.test(n))return 'poivronJaune';if(/^poivron vert$/.test(n))return 'poivronVert';
+ if(/^(?:persil|ciboulette)(?: frais| fraiche)?$/.test(n)&&! /\b(?:seche|sechee|deshydrate)\b/.test(full))return n.split(' ')[0];
+ if(/^riz basmati(?: (?:cru|sec))?$/.test(n)&&!/\bcuit\b/.test(full))return 'riz';if(/^riz complet(?: (?:cru|sec))?$/.test(n)&&!/\bcuit\b/.test(full))return 'rizComplet';
+ if(/^huile d olive(?: (?:vierge|extra))*$/.test(n))return 'huileOlive';if(/^huile de colza$/.test(n))return 'huileColza';
+ return '';
 }
+function atlasSubRule(a,b){return atlasSubRules.find(r=>r.ids?r.ids.includes(a)&&r.ids.includes(b)&&a!==b:r.from===a&&r.to.includes(b))||null}
+function atlasSubIngredientMatches(r,text){
+ const n=atlasSubNorm(atlasAtelierCleanName(text)),kind=atlasSubKind(text),f=atlasFoodLookup(atlasAtelierCleanName(text));
+ if(!n)return [];
+ const rows=r.ingredients.map((i,index)=>({i,index,key:atlasSubNorm(i.name),f:atlasFoodLookup(i.name),kind:atlasSubKind(i.name,i.detail)}));
+ const exact=rows.filter(x=>x.key===n);if(exact.length)return exact.map(x=>x.index);
+ if(kind){const same=rows.filter(x=>x.kind===kind);if(same.length)return same.map(x=>x.index)}
+ if(f){const same=rows.filter(x=>x.f&&(f.entry.generic?x.f.entry.family===f.entry.family:x.f.entry.key===f.entry.key));if(same.length)return same.map(x=>x.index)}
+ return rows.filter(x=>(' '+x.key+' ').includes(' '+n+' ')&&(!/^poulet$|^dinde$|^boeuf$|^porc$/.test(n)||!!x.f)).map(x=>x.index)
+}
+function atlasSubTarget(raw){
+ const text=atlasAtelierCleanName(String(raw||'').trim().replace(/\s*(?:s['’]il te plaît|s['’]il vous plaît|merci|si possible)[.!?]*$/i,'').replace(/[.!?]+$/,''));
+ if(!text)return null;const p=atlasAtelierParseIngredients(text);
+ if(p.length!==1||p[0].name==='Ingrédient à préciser')return null;
+ return {name:p[0].name,qty:p[0].qty,unit:p[0].unit,kind:atlasSubKind(p[0].name,p[0].detail)}
+}
+function atlasSubParse(q){
+ const s=String(q||'').trim().replace(/[.!?]+$/,'');
+ let m=s.match(/(?:je n['’]ai pas (?:de |du |d['’]|la |le |les )?|je n['’]en ai plus de |il me manque\s+|je n['’]ai plus (?:de |du |d['’])?)(.+?)\s+mais\s+(?:j['’]ai|il me reste|je dispose de)\s+(.+)/i);
+ if(m)return {source:atlasAtelierCleanName(m[1]),target:m[2]};
+ m=s.match(/(?:utiliser|mettre|prendre)\s+(.+?)\s+à la place (?:de |du |des |d['’])(.+)/i);
+ if(m)return {source:atlasAtelierCleanName(m[2]),target:m[1]};
+ m=s.match(/^(?:je n['’]ai (?:pas|plus)|j['’]ai (?:pas|plus)|il me manque)\s+(?:de |du |des |d['’])?(.+)$/i);
+ if(m)return {source:atlasAtelierCleanName(m[1]),target:''};
+ m=s.match(/(?:remplacer|remplace|remplaces|remplacement de|substituer|substitue|changer|change|échanger|échange)\s+(.+?)\s+(?:par|contre|avec)\s+(.+)/i);
+ if(m)return {source:atlasAtelierCleanName(m[1]),target:m[2]};
+ m=s.match(/(?:par quoi (?:puis[- ]je|est-ce que je peux|je peux|pourrais[- ]je|peut-on|peux[- ]tu|pourrait-on)\s+(?:remplacer|substituer)|par quoi\s+remplacer|(?:que|qu['’]est-ce que) (?:puis[- ]je|je peux|pourrais[- ]je) mettre à la place (?:de|du|des)|(?:une? )?(?:alternative|substitution)\s+(?:à|pour|de)|(?:remplacer|remplace|substitue|changer)\s+)\s*(.+)/i);
+ if(m)return {source:atlasAtelierCleanName(m[1]).replace(/\s+dans (?:cette|la) recette$/i,''),target:''};
+ if(/\b(?:remplac\w*|substitu\w*)\b/.test(chefNormalize(q)))return {source:'',target:''};
+ return null
+}
+// Rewrite known references, keeping the other ingredients and the order of steps.
+// Avoid derived foods (bouillon de poulet, crème de courge, etc.).
+function atlasSubMentions(text,kind,sourceName,targetKind,targetName){
+ const src=atlasSubFoods[kind],dst=atlasSubFoods[targetKind];
+ if(!src||!dst)return {text,changed:0};
+ const source=String(text||''),tokens=[...source.matchAll(/[\p{L}\d]+/gu)];
+ const word=t=>atlasSubNorm(t?.[0]||'');
+ const patterns=[...new Set([sourceName,...src.mentions].map(atlasSubNorm))].map(x=>x.split(' ')).sort((a,b)=>b.length-a.length);
+ const replacements=[];let changed=0;
+ for(let i=0;i<tokens.length;){
+  const found=patterns.find(p=>p.every((w,j)=>word(tokens[i+j])===w));
+  if(!found){i++;continue}
+  const j=i+found.length,next=word(tokens[j]),prev=word(tokens[i-1]),prev2=word(tokens[i-2]);
+  if((['de','d','du','au','a'].includes(prev)&&/^(?:bouillon|fond|jus|graisse|cube|extrait)$/.test(prev2))||
+     (kind==='creme'&&['de','d','au','aux'].includes(next))){i=j;continue}
+  // A full name in the list often becomes a shorter reference in the method.
+  let start=tokens[i].index,end=tokens[j-1].index+tokens[j-1][0].length;
+  // Include a preceding article, but not a preposition that belongs to a different phrase.
+  const before=source.slice(0,start),a=before.match(/(?:^|[^\p{L}])((?:de la|de l[’']|du|des|le|la|les|l[’']|au|aux|à la|à l[’']|de)\s*)$/iu);
+  let replacement=found.length===1||found.join(' ')===atlasSubNorm(src.short)?dst.short:targetName.toLowerCase();
+  if(a){
+   const art=a[1].trim().toLowerCase(),plural=dst.article==='les',fem=dst.article==='la',elid=dst.article==="l’";
+   const newArticle=/^(?:au|aux|à la|à l[’'])$/.test(art)?(plural?'aux ':fem?'à la ':elid?'à l’':'au '):
+    /^(?:du|des|de la|de l[’'])$/.test(art)?(plural?'des ':fem?'de la ':elid?'de l’':'du '):
+    art==='de'?(plural?'de ':fem?'de ':elid?'d’':'de '):elid?'l’':dst.article+' ';
+   start-=a[1].length;replacement=newArticle+replacement;
+  }
+  if(/^[A-ZÀÂÉÈÊËÎÔÙÛÇ]/.test(source.slice(start,end))){replacement=replacement.charAt(0).toUpperCase()+replacement.slice(1)}
+  replacements.push({start,end,replacement});changed++;i=j;
+ }
+ let output=source;
+ for(const p of replacements.reverse())output=output.slice(0,p.start)+p.replacement+output.slice(p.end);
+ return {text:output,changed}
+}
+function atlasSubBaked(r){
+ return /\b(?:pizzas?|focaccias?|quiches?|flans?|tartes?|terrines?|cakes?|gateaux?|muffins?|brioches?|pains?|biscuits?|cookies?|gratins?|souffle|crepe|pate a tarte)\b/.test(atlasNutriNorm(r.title+' '+r.category))
+}
+function atlasSubAmount(old,target,mode){
+ if(target.qty!=null){if(!Number.isFinite(target.qty)||target.qty<=0)return null;if(!/^(?:g|kg|ml|cl|l|pièce|c\. à soupe|c\. à café|pincée|bouquet)$/.test(target.unit))return null;
+  if(['poultry','fish','fruit','cream','coldDairy','rice'].includes(mode)&&!/^(?:g|kg)$/.test(target.unit))return null;
+  return {qty:target.qty,unit:target.unit,max:null,note:'Quantité demandée par toi.'}}
+ const q=old.qty,u=atlasNutriNorm(old.unit);
+ if(q===null)return null;
+ if(mode==='cream'&&/^(?:ml|cl|l)$/.test(u)){
+  const scale={ml:1,cl:10,l:1000}[u];
+  return {qty:Math.round(q*scale*10)/10,unit:'g',max:old.qtyMax==null?null:Math.round(old.qtyMax*scale*10)/10,note:'Repère culinaire de départ : environ 1 g de laitage pour 1 ml de crème ; ajuste la texture. Ce n’est pas une conversion nutritionnelle de densité.'}
+ }
+ if(['poultry','fish','fruit','cream','coldDairy','rice'].includes(mode)&&!['g','kg'].includes(u))return null;
+ if(!old.unit)return null;
+ return {qty:q,unit:old.unit,max:old.qtyMax??null,note:'Même quantité de départ ; vérifie le résultat.'}
+}
+function atlasSubCreamMethod(r,old,target){
+ if(atlasSubBaked(r))return {ok:false,reason:'La crème peut participer à la structure de cette préparation. Le changement de laitage nécessite un essai et une reformulation.'};
+ const hits=r.steps.map((s,i)=>({s,i,m:atlasSubMentions(s.text,'creme',old.name,target.kind,target.name)})).filter(x=>x.m.changed);
+ if(hits.length!==1)return {ok:false,reason:'Je ne repère pas un unique ajout de crème en fin de préparation. Il faut ajuster les étapes manuellement.'};
+ const {s,i,m}=hits[0],txt=s.text,n=atlasNutriNorm(txt);
+ if(i!==r.steps.length-1||/\b(?:four|enfourne|enfourner|gratine|gratiner|reduire|reduction|reduis|monte|monter|chantilly|creme anglaise|bechamel|bouillir)\b/.test(n))
+  return {ok:false,reason:'La crème intervient avant la fin ou dans une réduction/cuisson particulière : je ne peux pas déplacer son ajout de façon fiable.'};
+ let out=txt;
+ if(/\bhors (?:du )?feu\b/.test(n)){
+  out=m.text+' Mélanger sans remettre à ébullition.';
+ }else{
+  // Restrict to a recognised addition of cream alongside another ingredient.
+  const prefix=/(\b(?:ajout(?:e|er|ez)|incorpor(?:e|er|ez)|m[eé]lang(?:e|er|ez)|verse(?:r|z)?|remet(?:s|tre|tez))\s+)(?:la |de la )?cr[eèéê]me(?:\s+(?:fra[iî]che|l[eé]g[eè]re|liquide|[eé]paisse|all[eé]g[eé]e))*\s*(?:,\s*|et\s+)(?=[\p{L}])/iu;
+  const suffix=/\s+et\s+(?:la |de la )?cr[eèéê]me(?:\s+(?:fra[iî]che|l[eé]g[eè]re|liquide|[eé]paisse|all[eé]g[eé]e))*(?=[,.;]|$)/iu;
+  if(prefix.test(out))out=out.replace(prefix,'$1');
+  else if(suffix.test(out))out=out.replace(suffix,'');
+  else return {ok:false,reason:'L’ajout de crème n’est pas isolé de façon assez claire pour modifier automatiquement les autres opérations.'};
+  if(atlasSubMentions(out,'creme',old.name,target.kind,target.name).changed)return {ok:false,reason:'Il reste une référence à la crème dans l’étape : une correction manuelle est nécessaire.'};
+  out=out.replace(/\s*(?:,?\s+et\s+(?:sers|servez|servir)|,\s*(?:sers|servez|servir))\s*[.!]?$/i,'.').trim();
+  if(!/[.!?]$/.test(out))out+='.';
+  out+=' Avant de servir, retirer du feu, puis incorporer progressivement '+(target.kind==='skyr'?'le skyr':target.kind==='fromage'?'le fromage blanc':'le yaourt')+'. Mélanger sans remettre à ébullition. Ajuster la texture si nécessaire.';
+ }
+ const steps=r.steps.map((x,j)=>j===i?{...x,title:'Terminer la sauce hors du feu',text:out,time:''}:{...x});
+ return {ok:true,steps,changed:[i],note:'La finition a été réécrite : le laitage est ajouté hors du feu.',resetCook:false}
+}
+function atlasSubPlan(r,index,target){
+ const old=r.ingredients[index];if(!old||!target)return {ok:false,reason:'Ingrédient ou aliment de remplacement non identifié.'};
+ const from=atlasSubKind(old.name,old.detail),to=target.kind,rule=atlasSubRule(from,to);
+ if(from&&to&&from===to)return {ok:false,reason:'Ces deux libellés désignent le même type d’aliment. Tu peux modifier sa quantité directement dans la fiche.'};
+ if(!rule){
+  const n=atlasNutriNorm(old.name+' '+target.name);
+  return {ok:false,reason:/\bfarine\b/.test(n)?'Chaque farine absorbe l’eau différemment et peut modifier la structure ou la levée. Je ne valide pas de ratio universel.' : /\boeuf\b/.test(n)?'Il faut connaître le rôle de l’œuf (liant, levée, émulsion, garniture) avant de le remplacer.':'Je n’ai pas encore de règle fiable pour cette substitution dans une recette. Tu peux préparer une copie et adapter toi-même les quantités et la méthode.'}
+ }
+ if(r.ingredients.some((x,j)=>j!==index&&atlasSubKind(x.name,x.detail)===from))return {ok:false,reason:'Il y a plusieurs ingrédients du même type dans cette fiche. Je ne peux pas attribuer leurs mentions dans les étapes avec certitude.'};
+ if(r.ingredients.some((x,j)=>j!==index&&atlasSubKind(x.name,x.detail)===to))return {ok:false,reason:'Le remplacement est déjà présent dans la recette. Il faut vérifier son rôle et les quantités plutôt que fusionner automatiquement.'};
+ const amount=atlasSubAmount(old,target,rule.mode);
+ if(!amount)return {ok:false,reason:'Le poids comparable est à préciser. Indique, par exemple, « 150 g de '+target.name.toLowerCase()+' » ou ouvre l’éditeur manuel.'};
+ let method;
+ if(rule.mode==='cream')method=atlasSubCreamMethod(r,old,target);
+ else {
+  const full=atlasNutriNorm(r.steps.map(s=>s.text).join(' '));
+  if(rule.mode==='coldDairy'&&(atlasSubBaked(r)||/\b(?:cuire|cuis|cuisson|chaud|chaude|four|enfourne|enfourner|mijoter|chauffer|bouillir|rotir|feu|chauffer|dore|dorer|poele)\b/.test(full)&&!(r.steps.length&&/\bhors (?:du )?feu\b/.test(atlasNutriNorm(r.steps.at(-1).text))&&r.steps.slice(0,-1).every(s=>!atlasSubMentions(s.text,from,old.name,to,target.name).changed))))
+   return {ok:false,reason:'Le rôle du laitage en cuisson ou dans une pâte n’est pas suffisamment clair. Je préfère une adaptation manuelle.'};
+  if(rule.mode==='coldOil'&&/\b(?:cuire|cuis|cuisson|chauffer|chaud|chaude|four|enfourne|enfourner|mijoter|dorer|dore|saisir|saisis|poele|poeler|feu|frire)\b/.test(full))return {ok:false,reason:'L’huile sert peut-être aussi à la cuisson. Cette règle est réservée aux assaisonnements froids.'};
+  if(rule.mode==='rice'&&(!r.steps.some(s=>/\b(?:paquet|emballage)\b/.test(atlasNutriNorm(s.text))&&atlasSubMentions(s.text,from,old.name,to,target.name).changed)||r.ingredients.some(x=>/^(?:eau|bouillon)\b/.test(atlasNutriNorm(x.name))&&x.qty!=null)||r.steps.some(s=>atlasSubMentions(s.text,from,old.name,to,target.name).changed&&/\b\d+ ?(?:min|minutes?|ml|cl|litres?)\b/.test(atlasNutriNorm(s.text)))))return {ok:false,reason:'Le riz absorbe l’eau et cuit différemment. Cette règle exige une cuisson déjà basée sur le paquet, sinon il faut adapter le liquide et la méthode.'};
+  if(['poultry','fish'].includes(rule.mode)&&/\b(?:entiere|entier|os|arete|carcasse)\b/.test(atlasNutriNorm(old.name+' '+old.detail))&&!/sans (?:os|arete)/.test(atlasNutriNorm(old.name+' '+old.detail)))return {ok:false,reason:'La coupe ou la présence d’os/arêtes doit être précisée avant d’adapter la cuisson.'};
+  const changed=[];let steps=r.steps.map((s,i)=>{
+   const m=atlasSubMentions(s.text,from,old.name,to,target.name),t=atlasSubMentions(s.title,from,old.name,to,target.name);
+   if(m.changed)changed.push(i);
+   return {...s,title:t.text,text:m.text}
+  });
+  if(!changed.length)return {ok:false,reason:'L’aliment existe dans la liste mais je ne retrouve pas sa mention dans les étapes. Il faut vérifier sa place manuellement.'};
+  let addition='';
+  if(rule.mode==='poultry')addition=' Adapter la cuisson à l’épaisseur des filets ; vérifier qu’ils sont cuits à cœur.';
+  if(rule.mode==='fish')addition=' Adapter la cuisson à l’épaisseur des filets et vérifier la cuisson avant de servir.';
+  if(rule.mode==='fruit')addition=' Ajuster selon la jutosité et la texture des fruits ; vérifier la consistance finale.';
+  if(rule.mode==='coldDairy')addition=' Ajuster la texture et incorporer hors du feu si la préparation est chaude.';
+  if(rule.mode==='rice')addition=' Suivre les durées et les quantités d’eau indiquées sur le paquet de ce riz.';
+  if(addition){const j=changed[changed.length-1];steps[j]={...steps[j],text:steps[j].text.replace(/\s*$/,'')+addition}}
+  method={ok:true,steps,changed,note:'Les mentions de l’ingrédient ont été modifiées dans les étapes.',resetCook:rule.mode==='rice'};
+ }
+ if(!method.ok)return method;
+ const name=target.name,detail=(['poultry','fish'].includes(rule.mode)?'Poids cru net, sans os ni arêtes.':rule.mode==='rice'?'Poids sec.':rule.mode==='cream'?'Ajouter hors du feu.':'')+(rule.mode==='cream'&&/^(?:ml|cl|l)$/.test(atlasNutriNorm(old.unit))&&target.qty==null?' Quantité indicative pour la sauce.':'');
+ const replacement=atlasAtelierIngredient(name,amount.qty,amount.unit,undefined,detail.trim());if(!replacement)return {ok:false,reason:'Aliment de remplacement invalide.'};if(amount.max!=null)replacement.qtyMax=amount.max;
+ const title=atlasSubMentions(r.title,from,old.name,to,name).text;
+ return {ok:true,rule,old,replacement,index,steps:method.steps,changed:method.changed,title,amountNote:amount.note,methodNote:method.note,resetCook:method.resetCook};
+}
+function atlasSubManualTips(name){
+ const n=atlasNutriNorm(name);
+ if(/\bfarine\b/.test(n))return 'On peut envisager farine d’épeautre, d’avoine, de pois chiches ou de lupin selon la recette, mais pas de ratio universel : hydratation, liant et levée sont à revoir.';
+ if(/\boeufs?\b/.test(n))return 'Il faut identifier le rôle de l’œuf (liant, levée, émulsion ou ingrédient principal).';
+ if(/\bbeurre\b/.test(n))return 'Un remplacement du beurre dépend de son rôle (matière grasse, texture, pâte ou sauce).';
+ if(/\b(?:cuisse|pilon|cote|paleron|jarret|gigot|filet mignon|echine)\b/.test(n))return 'Les morceaux ne sont pas interchangeables automatiquement : cuisson, os et texture diffèrent.';
+ return 'Je n’ai pas encore de règle automatique pour cet aliment dans cette recette.';
+}
+function atlasSubOptions(r,index){
+ const old=r.ingredients[index],from=atlasSubKind(old.name,old.detail),targets=new Set();
+ for(const rule of atlasSubRules){if(rule.ids?.includes(from))rule.ids.filter(x=>x!==from).forEach(x=>targets.add(x));if(rule.from===from)rule.to.forEach(x=>targets.add(x))}
+ return [...targets].map(kind=>{const target={name:atlasSubFoods[kind].label,kind,qty:null,unit:''};return {target,plan:atlasSubPlan(r,index,target)}})
+}
+let atlasSubPending=null,atlasSubTemporary=null;
+function atlasSubActive(r,draft=false){return draft?atlasAtelierActive&&atlasAtelierDraft===r:chefContextRecipe?.id===r.id&&!atlasAtelierActive;}
+function atlasSubActions(b){const a=chefNode('div','atelier-actions');b.append(a);return a}
+function atlasSubUser(q){chefVoiceCancel();$('chefQuestion').value='';chefAppend('user',q)}
+function atlasSubManual(r,draft=false){
+ if(!atlasSubActive(r,draft))return;
+ atlasSubPending=null;
+ if(draft){const edit=atlasAtelierPreview?.atelierEditor;if(edit){edit.open=true;edit.scrollIntoView?.({block:'nearest'})};return}
+ if(r.temporary){atlasSubRestoreTemp(r);return}
+ atlasAtelierOpen(r,true)
+}
+function atlasSubPick(r,draft=false,indices=null,target=null){
+ const ids=indices||r.ingredients.map((_,i)=>i);
+ const b=chefAppend('assistant','Quel ingrédient veux-tu remplacer ?');
+ const a=atlasSubActions(b);
+ atlasSubPending={r,draft,stage:'ingredient',indices:ids,target};
+ for(const i of ids)a.append(atlasAtelierBtn(r.ingredients[i].name,()=>{if(atlasSubActive(r,draft)&&atlasSubPending?.r===r){if(target)atlasSubOffer(r,i,target,draft);else atlasSubShowOptions(r,i,draft)}}))
+}
+function atlasSubShowOptions(r,index,draft=false){
+ const old=r.ingredients[index],opts=atlasSubOptions(r,index);
+ const valid=opts.filter(x=>x.plan.ok),manual=opts.filter(x=>!x.plan.ok);
+ const b=chefAppend('assistant','Pour remplacer « '+old.name+' », '+(valid.length?'voici les options compatibles que je peux adapter dans cette fiche.':manual.length?'les options suivantes méritent une adaptation manuelle.':'il faut une adaptation manuelle.')+(!opts.length?' '+atlasSubManualTips(old.name):'')+(manual.length&&!valid.length?' '+manual[0].plan.reason:'')+'\nTu peux aussi me dire quel aliment tu as chez toi.');
+ const a=atlasSubActions(b);
+ atlasSubPending={r,draft,index,stage:'target',options:valid};
+ for(const x of valid)a.append(atlasAtelierBtn(x.target.name,()=>{if(atlasSubActive(r,draft)&&atlasSubPending?.r===r)atlasSubOffer(r,index,x.target,draft)}));
+ a.append(atlasAtelierBtn(draft?'Corriger la fiche':'Modifier une copie manuellement',()=>atlasSubManual(r,draft)));
+}
+function atlasSubApplyDraft(d,p){
+ d.ingredients[p.index]={...p.replacement};d.steps=p.steps.map(s=>({...s}));
+ d.title=p.title.slice(0,180);d.variants=[];d.finalWeightG=null;d.methodReview=true;d.photo='';
+ d.substitutionNotes=[...(d.substitutionNotes||[]),p.old.name+' → '+p.replacement.name+'. '+p.amountNote+' '+p.methodNote];
+ if(p.resetCook){d.cook=d.cookMax=d.total=d.totalMax=null}
+ atlasAtelierDirty=true;
+}
+function atlasSubAccept(r,p,draft=false){
+ if(!atlasSubActive(r,draft))return;
+ atlasSubPending=null;
+ if(!draft){
+  if(r.temporary){if(!atlasSubRestoreTemp(r))return}
+  else if(!atlasAtelierOpen(r,true))return;
+ }
+ const d=atlasAtelierDraft;if(!d)return;
+ if(!draft){
+  p={...p,title:p.title.replace(/ — (?:ma version|ma variante)$/,'')+' — ma variante'};
+  d.originalTitle=r.title;d.description='Variante de « '+r.title+' ».';
+ }
+ atlasSubApplyDraft(d,p);
+ chefAppend('assistant','C’est noté : '+p.old.name+' → '+p.replacement.name+'. '+p.methodNote+' Je recalcule les valeurs nutritionnelles à partir des ingrédients disponibles. Vérifie la fiche avant de cuisiner.');
+ atlasAtelierShowPreview()
+}
+function atlasSubOffer(r,index,target,draft=false){
+ if(!atlasSubActive(r,draft))return;
+ if(!target){chefAppend('assistant','Quel aliment souhaites-tu utiliser à la place ?');return}
+ if(draft&&atlasAtelierPreview?.atelierApply&&!atlasAtelierPreview.atelierApply())return;
+ const plan=atlasSubPlan(r,index,target);
+ if(!plan.ok){
+  const n=atlasSubNorm(target.name);
+  const specific=n==='dinde'?'Filet de dinde':n==='poulet'?'Blanc de poulet':'';
+  const b=chefAppend('assistant','Pour « '+r.ingredients[index].name+' » → « '+target.name+' » : '+plan.reason+(specific?' S’agit-il de '+specific.toLowerCase()+' ?':''));
+  const a=atlasSubActions(b);atlasSubPending={r,draft,index,stage:'target',options:[]};
+  if(specific)a.append(atlasAtelierBtn(specific,()=>atlasSubOffer(r,index,{...target,name:specific,kind:atlasSubKind(specific)},draft)));
+  a.append(atlasAtelierBtn(draft?'Corriger la fiche':'Modifier une copie manuellement',()=>atlasSubManual(r,draft)));return
+ }
+ if(draft){atlasSubAccept(r,plan,true);return}
+ atlasSubPending={r,draft,index,stage:'confirm',plan};
+ const b=chefAppend('assistant',plan.rule.level+' · Quantités de la recette de base\n'+atlasAtelierFormatIngredient(plan.old)+'\n→ '+atlasAtelierFormatIngredient(plan.replacement)+'\n'+plan.rule.why+' '+plan.amountNote+'\n'+plan.methodNote+'\n'+plan.changed.map(i=>'Étape '+(i+1)+' : '+plan.steps[i].text).join('\n')+'\nVeux-tu préparer cette variante ?');
+ const a=atlasSubActions(b);
+ a.append(atlasAtelierBtn('Préparer cette variante',()=>{if(atlasSubPending?.plan===plan)atlasSubAccept(r,plan)},true),atlasAtelierBtn('Autre remplacement',()=>atlasSubShowOptions(r,index)),atlasAtelierBtn('Annuler',()=>{if(atlasSubPending?.plan===plan){atlasSubPending=null;chefAppend('assistant','D’accord, la fiche reste inchangée.')}}))
+}
+function atlasSubAsk(r,q,draft=false){
+ const n=chefNormalize(q);
+ if(/\b(?:allerg\w*|intoler\w*|diabet\w*|gluten|lactose|grossesse|enceinte)\b/.test(n))return false;
+ let pending=atlasSubPending;
+ if(pending?.r!==r||pending?.draft!==draft){atlasSubPending=null;pending=null}
+ const parse=atlasSubParse(q);
+ const user=()=>{if(!draft)atlasSubUser(q)};
+ if(pending&&/^(?:non|annule|annuler|laisse tomber)$/.test(n)){user();atlasSubPending=null;chefAppend('assistant','D’accord, aucune nouvelle modification.');return true}
+ if(pending?.stage==='confirm'&&/^(?:oui|vas y|je confirme|confirmer|d accord|applique|prepare cette variante|oui vas y)$/.test(n)){user();atlasSubAccept(r,pending.plan,draft);return true}
+ if(parse){
+  if(/^(?:modifier|modifie|adapter|adapte) (?:cette|la) recette$/.test(n)){user();atlasSubManual(r,draft);return true}
+  const source=parse.source;
+  if(!source||/^(?:un |une )?ingredients?$/.test(chefNormalize(source))){user();atlasSubPick(r,draft);return true}
+  const ids=atlasSubIngredientMatches(r,source);
+  user();
+  if(!ids.length){chefAppend('assistant','Je ne trouve pas « '+source+' » dans les ingrédients de cette fiche.');atlasSubPick(r,draft);return true}
+  const target=parse.target?atlasSubTarget(parse.target):null;
+  if(ids.length>1){atlasSubPick(r,draft,ids,target);return true}
+  if(target)atlasSubOffer(r,ids[0],target,draft);else atlasSubShowOptions(r,ids[0],draft);
+  return true
+ }
+ if(pending?.stage==='ingredient'){
+  const ids=atlasSubIngredientMatches(r,q).filter(i=>pending.indices.includes(i));
+  if(ids.length===1){user();if(pending.target)atlasSubOffer(r,ids[0],pending.target,draft);else atlasSubShowOptions(r,ids[0],draft);return true}
+ }
+ if(pending?.stage==='target'){
+  const target=atlasSubTarget(q);
+  if(target&&(target.kind||target.qty!=null||atlasFoodLookup(target.name))){user();atlasSubOffer(r,pending.index,target,draft);return true}
+ }
+ return false
+}
+function atlasSubRecipeAsk(r,q){
+ if(/^(?:modifier|modifie|adapter|adapte) (?:cette|la) recette$/.test(chefNormalize(q))){atlasSubUser(q);atlasSubManual(r);return true}
+ return atlasSubAsk(r,q,false)
+}
+function atlasSubDraftAsk(q){
+ const d=atlasAtelierDraft;
+ if(atlasAtelierPreview?.atelierApply&&!atlasAtelierPreview.atelierApply())return true;
+ return atlasSubAsk(d,q,true)
+}
+function atlasSubUseToday(){
+ if(atlasAtelierPhotoBusy||atlasAtelierStage!=='preview'||!atlasAtelierDraft?.yield)return;
+ if(atlasAtelierPreview?.atelierApply&&!atlasAtelierPreview.atelierApply())return;
+ const d=atlasAtelierDraft,r=atlasAtelierRecord(d);
+ if(!atlasPersonalValid(r)||r.ingredients.some(i=>i.name==='Ingrédient à préciser')){chefAppend('assistant','Corrige les données manquantes avant de cuisiner.');return}
+ r.temporary=true;atlasSubTemporary={id:r.id,draft:JSON.parse(JSON.stringify(d))};atlasAtelierDirty=false;openRecipe(r)
+}
+function atlasSubRestoreTemp(r){
+ if(atlasSubTemporary?.id!==r.id)return false;
+ const d=JSON.parse(JSON.stringify(atlasSubTemporary.draft));
+ if(atlasAtelierDirty&&!window.confirm('Abandonner le brouillon actuel ?'))return false;
+ atlasAtelierDirty=false;chefOpen('atelier');chefWelcome();atlasAtelierDraft=d;atlasAtelierDirty=true;atlasAtelierShowPreview();return true
+}
+function atlasSubTemporaryUI(r){
+ const temporary=!!r.temporary;
+ for(const id of ['recipeActions','reviewTrigger','planAddRecipe','addShopping'])$(id).hidden=temporary;
+ if(temporary){
+  $('atlasNutriEdit').hidden=true;$('atelierDeleteRecipe').hidden=true;$('atelierEditRecipe').textContent='Modifier / enregistrer la variante';
+  $('recipeEyebrow').textContent=atlasCategoryLabel(r.category)+' · Variante temporaire';
+  $('recipeDesc').textContent=r.description+' — Non enregistrée : tu peux cuisiner ou imprimer cette fiche. Enregistre-la pour l’ajouter aux menus, aux courses ou aux favoris.';
+ }else $('atlasNutriEdit').hidden=!r.personal;
+}
+
+function atlasAtelierSubstitute(q){return atlasSubDraftAsk(q)}
 function atlasAtelierAsk(q){
  const d=atlasAtelierDraft;if(!d)return;chefVoiceCancel();$('chefQuestion').value='';chefAppend('user',q);atlasAtelierDirty=true;const n=chefNormalize(q);
  if(/^(?:question precedente|etape precedente|revenir en arriere|retour en arriere|retour)$/.test(n)&&atlasAtelierStage!=='ingredients'){atlasAtelierGoBack();return}
@@ -4097,11 +4443,12 @@ function atlasAtelierAsk(q){
  }else{
   const variant=q.match(/^(?:(?:ajoute(?:r)?|note(?:r)?)\s+(?:une\s+)?)?(?:variantes?|substitutions?)\s*[:;,–—-]?\s*(.+)$/is);
   if(variant){if(atlasAtelierPreview?.atelierApply&&!atlasAtelierPreview.atelierApply())return;d.variants=[...(d.variants||[]),...variant[1].split(/\n+/).map(s=>s.trim()).filter(Boolean)].slice(0,100);atlasAtelierDirty=true;chefAppend('assistant','Variante notée. Tu peux en ajouter une autre ou enregistrer la fiche.');atlasAtelierShowPreview();return}
+  if(/^(?:cuisiner sans enregistrer|cuisine sans enregistrer|utiliser cette variante|juste pour aujourd hui|sans enregistrer)$/.test(n)&&d.substitutionNotes?.length){atlasSubUseToday();return}
   if(atlasAtelierSubstitute(q))return;
-  if(/^(?:enregistrer(?: ma recette| la recette)?|sauvegarder(?: ma recette)?|valider(?: ma recette| la fiche)?|enregistre(?: ma recette)?)$/.test(n)){atlasAtelierSave();return}
+  if(/^(?:enregistrer(?: ma recette| la recette| cette variante| la variante)?|sauvegarder(?: ma recette)?|valider(?: ma recette| la fiche)?|enregistre(?: ma recette| cette variante| la variante)?)$/.test(n)){atlasAtelierSave();return}
   if(/^(?:pour|rendement|portions?|sans rendement|pas de rendement)\b/.test(n)){d.yield=atlasAtelierYieldFree(q.replace(/^(?:rendement|portions?)\s*[: ]*/i,''));atlasAtelierShowPreview();return}
   if(/^(?:titre|nom|renomme|appelle)\b/.test(n)){const v=q.replace(/^(?:titre|nom|renomme|appelle)\s*[: ]*/i,'').trim();if(v){d.title=v.slice(0,180);atlasAtelierShowPreview();return}}
-  chefAppend('assistant','Tu peux me dire « remplace le beurre par 100 g de skyr » ou « pour 4 personnes ». Pour les autres corrections, ouvre « Corriger la fiche ». Rien n’est enregistré tant que tu ne valides pas.');
+  chefAppend('assistant','Tu peux me dire « remplace le blanc de poulet par du filet de dinde » ou « pour 4 personnes ». Pour les autres corrections, ouvre « Corriger la fiche ». Rien n’est enregistré tant que tu ne valides pas.');
   if(!atlasAtelierPreview)atlasAtelierShowPreview();
  }
  atlasAtelierControls();
@@ -4141,13 +4488,14 @@ function atlasAtelierShowPreview(){
  const steps=chefNode('ol','atelier-steps');for(const step of d.steps)steps.append(chefNode('li','',step.text));box.append(steps,atlasAtelierBtn('Modifier les étapes',atlasAtelierEditMethod));
  const variants=atlasAtelierField(box,'Variantes et substitutions (facultatif)',(d.variants||[]).join('\n'),'textarea');variants.rows=2;variants.maxLength=8000;variants.placeholder='Ex. Remplacer la mangue par des pêches. Une suggestion par ligne.';variants.addEventListener('input',()=>{d.variants=variants.value.split(/\n+/).map(s=>s.trim()).filter(Boolean).slice(0,100);atlasAtelierDirty=true});
  if(!d.editId&&!d.sourceId){const similar=chefNode('details','atelier-similar-preview');similar.append(chefNode('summary','','Vérifier les recettes similaires'));if(atlasSimilarPanel(similar,d,true))box.append(similar)}
+ if(d.substitutionNotes?.length)box.append(chefNode('p','atelier-warning',d.substitutionNotes.join('\n')));
  if(d.methodReview)box.append(chefNode('p','atelier-warning','Recette adaptée : vérifie la cohérence des quantités et des étapes de préparation.'));
  if(d.ingredients.some(i=>i.qty===null&&i.qtyLabel!=='Au goût'||i.name==='Ingrédient à préciser'))box.append(chefNode('p','atelier-warning','Certaines quantités ou certains aliments restent à préciser. Corrige-les si nécessaire.'));
  atlasNutriBuildPanel(box,d);
  box.append(chefNode('p','atelier-muted','IG et allergènes : à vérifier. Cette recette rejoint la catégorie choisie sur cet appareil.'));
  const edit=chefNode('details','atelier-edit');edit.append(chefNode('summary','','Corriger la fiche'));box.append(edit);
- atlasAtelierBuildEditor(edit,box);
- const actions=chefNode('div','atelier-actions');actions.append(atlasAtelierBtn(d.editId?'Enregistrer les modifications':'Enregistrer ma recette',()=>atlasAtelierSave(),true));box.append(actions);
+ box.atelierEditor=edit;atlasAtelierBuildEditor(edit,box);
+ const actions=chefNode('div','atelier-actions');actions.append(atlasAtelierBtn(d.editId?'Enregistrer les modifications':d.substitutionNotes?.length?'Enregistrer cette variante':'Enregistrer ma recette',()=>atlasAtelierSave(),true));if(d.substitutionNotes?.length&&!d.editId){actions.append(atlasAtelierBtn('Cuisiner sans enregistrer',atlasSubUseToday));box.append(chefNode('p','atelier-muted','La variante temporaire n’est pas ajoutée au catalogue.'));}box.append(actions);
  atlasAtelierControls();$('chefMessages').scrollTop=$('chefMessages').scrollHeight;
 }
 function atlasAtelierBuildEditor(parent,box){
@@ -4264,7 +4612,7 @@ function atlasPersonalDelete(){
 window.addEventListener('beforeunload',event=>{if(atlasAtelierDirty){event.preventDefault();event.returnValue=''}});
 $('atelierOpen').addEventListener('click',()=>atlasAtelierOpen());
 $('chefSuggestAtelier').addEventListener('click',()=>atlasAtelierOpen());
-$('atelierEditRecipe').addEventListener('click',()=>atlasAtelierOpen(recipe));
+$('atelierEditRecipe').addEventListener('click',()=>recipe.temporary?atlasSubRestoreTemp(recipe):atlasAtelierOpen(recipe));
 $('atelierDeleteRecipe').addEventListener('click',atlasPersonalDelete);
 $('atelierExit').addEventListener('click',()=>chefOpen());
 $('atelierSkipYield').addEventListener('click',()=>{if(atlasAtelierActive&&atlasAtelierStage==='yield')atlasAtelierAsk('Passer')});

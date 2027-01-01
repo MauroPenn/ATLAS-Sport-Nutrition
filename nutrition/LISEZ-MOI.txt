@@ -1,6 +1,6 @@
 ATLAS 2027 — SPORT & NUTRITION
-V23.5 — Dictionnaire culinaire et langage naturel
-Mise à jour cumulative depuis V23.4.1
+V23.6 — Substitutions intelligentes
+Mise à jour cumulative à installer sur la V23.5.
 
 INSTALLATION
 1. Avant la mise à jour, sauvegarde tes créations depuis Mes créations >
@@ -11,140 +11,57 @@ INSTALLATION
    Remplacer uniquement index.html et LISEZ-MOI.txt.
    Ne pas supprimer le dossier assets, les illustrations ou le catalogue JSON.
 4. Vérifier les 2 fichiers modifiés.
-5. Summary : ATLAS 2027 Nutrition V23.5 - Dictionnaire culinaire
+5. Summary : ATLAS 2027 Nutrition V23.6 - Substitutions intelligentes
 6. Commit 2 files to main, puis Push origin. Attendre le déploiement et actualiser
    la page (Ctrl+F5). Pour retrouver les créations locales, ouvrir la même
    adresse GitHub Pages et le même navigateur qu'avant.
 
-NOUVEAUTÉS V23.5
-- Un dictionnaire alimentaire partagé : 147 entrées, 302 libellés et alias
-  normalisés, en complément du vocabulaire des recettes et des références
-  CIQUAL existants. Les singuliers, pluriels, accents et synonymes usuels
-  sont pris en charge.
-- Reconnaît notamment les morceaux de poulet, dinde, canard, pintade,
-  lapin, porc, bœuf, veau et agneau. Exemples : filet/blanc de poulet,
-  cuisse, haut de cuisse, pilon, côte de porc, filet mignon de porc,
-  échine, magret, rumsteck, paleron, joue, gigot, jarret de veau.
-  Reconnaissance enrichie aussi pour les poissons, fruits de mer,
-  légumes, légumineuses, fruits, laitages, farines et aromates.
-- Synonymes de coupe partagés par le catalogue, l’assistant de
-  recherche, les restes du frigo et du congélateur, et l’atelier.
-  Exemple : filet de poulet = blanc de poulet, mais une cuisse n’est
-  pas identique à un blanc. Les différents morceaux d’une même espèce
-  ne sont pas déclarés automatiquement interchangeables.
-  Les coupes spécifiques recherchées sans recette correspondante
-  donnent zéro résultat, plutôt que des recettes d'un autre morceau.
-- Quelques formes génériques et préparations voisines peuvent être
-  indiquées « À vérifier » dans le mode restes. Ce mode reste une
-  recherche, et ne vérifie ni les quantités disponibles, ni les conditions
-  de conservation. Une viande cuite n’est pas assimilée à la même coupe
-  crue. Pour une expression ambigüe telle que « filet mignon » ou
-  « steak haché », précise l’espèce.
-- Formulations naturelles tolérées : « Alors dans mon congélateur j’ai
-  des filets de poulet des côtes de porc et un filet mignon de porc » ;
-  « Il me reste deux côtes de porc et des champignons » ;
-  « Bonjour j’ai du filet de poulet et de la crème allégée que puis-je
-  cuisiner avec ça ? ». Le moteur reconnaît des formulations définies
-  localement, pas l’ensemble de la langue française.
-- Calcul nutritionnel : références CIQUAL exactes pour plusieurs
-  morceaux lorsque l'état et la composition sont suffisamment précis.
-  Un filet mignon de porc, une escalope de dinde ou un blanc de poulet
-  ont une référence adaptée. Un steak haché de bœuf sans taux de MG
-  reste à préciser. Pour les morceaux avec os, le poids comestible
-  (sans os, arêtes, carapace) est demandé dans « Préciser le calcul » ;
-  pour les morceaux dont la peau change la référence, préciser avec
-  ou sans peau. Pas de valeur arbitraire pour les produits ambigus.
-- Les recettes officielles, photos, recettes personnelles et avis
-  restent inchangés. Cette version ne crée pas de recettes nouvelles,
-  ne développe pas encore le moteur de substitutions culinaires
-  et ne connecte aucun service d’IA générative.
+NOUVEAUTÉS
+Depuis une fiche recette, ouvrir l'assistant culinaire, puis dicter ou écrire
+une demande de remplacement, ou toucher « Remplacer un ingrédient ».
+Exemples :
+- Par quoi puis-je remplacer la crème fraîche ?
+- Je voudrais remplacer le poulet par du filet de dinde.
+- Je n'ai pas de poulet mais j'ai du filet de dinde.
+- Remplace les framboises par des myrtilles.
+- Remplace le skyr par 300 g de fromage blanc.
 
-NOUVEAUTÉS V23.4.1 (incluses)
-- Dans l’atelier de création, le découpage d’une liste ne dépend plus
-  systématiquement des virgules ou des quantités. Les aliments connus
-  sont séparés en privilégiant les noms composés et les correspondances
-  complètes du catalogue et de CIQUAL.
-- « 400 g de pommes cannelle » donne deux lignes : pommes 400 g et
-  cannelle, quantité à préciser (estimation nutritionnelle selon V23.4).
-  « pomme cannelle » donne aussi deux lignes sans quantités inventées.
-  « pomme de terre », « herbes de Provence », « bouquet garni » et
-  « huile d’olive » sont conservés comme des ingrédients distincts.
-- Les quantités écrites après les ingrédients sont également acceptées
-  dans les cas reconnus. En cas de quantité ambiguë entre deux aliments,
-  le récapitulatif indique l’attribution retenue pour que tu la vérifies.
-- Le bouton « Corriger les ingrédients » ramène à la liste préremplie.
-  Les expressions inconnues ou les produits composés ne sont pas
-  découpés arbitrairement : vérifie le récapitulatif et rectifie-les.
-  Les nouvelles règles portent sur l’atelier de création ; les
-  fonctionnalités de recherche catalogue et du frigo sont conservées.
+L'assistant identifie l'ingrédient, propose les alternatives prévues par les
+règles locales et, si elles conviennent à la fiche, propose les quantités de
+la recette de base et les étapes adaptées. La confirmation ouvre une copie
+indépendante dans l'atelier. On peut enchaîner les modifications, relire et
+corriger les quantités, les étapes, les temps et le nom, puis soit enregistrer
+la variante dans sa catégorie et Mes créations, soit cuisiner sans enregistrer.
 
-NOUVEAUTÉS V23.4 (incluses)
-- Les épices et herbes les plus courantes sont reconnues, avec les références
-  CIQUAL adaptées lorsque disponibles. Exemple : cannelle en poudre,
-  cumin, paprika, curcuma, poivre, persil, basilic et herbes aromatiques.
-  Les valeurs réellement inconnues restent signalées, jamais remplacées
-  arbitrairement par zéro.
-- Les quantités culinaires usuelles peuvent être converties en poids
-  estimés : pincée, cuillère, gousse, bouquet, aliments à la pièce.
-  Par exemple, un oignon moyen vaut environ 100 g dans ATLAS, ou un œuf
-  moyen 50 g sans coquille. Les poids sont des conventions de calcul,
-  pas des poids mesurés ni des valeurs officielles CIQUAL.
-  La taille indiquée peut modifier l'estimation pour certains aliments.
-  Le calcul indique les estimations utilisées. La quantité saisie
-  (par exemple 1 oignon) reste affichée dans la fiche et les courses.
-- Une cannelle en poudre sans quantité connue est estimée à 1 g ;
-  une pincée à 0,3 g et une cuillère à café à 2,5 g. Les quantités
-  fournies en grammes sont prioritaires. Exemple : 400 g de pommes +
-  1 g de cannelle donnent environ 218,4 kcal avant les changements de
-  cuisson, au lieu de 216 kcal pour les pommes seules.
-- « 1 bouquet garni » est accepté. Par défaut, on suppose que le
-  bouquet garni est retiré avant de servir : ses solides sont exclus,
-  mais les transferts durant l'infusion ne sont pas modélisés.
-  Si l'on mange les herbes, préciser le calcul et saisir un poids ou
-  inclure le bouquet. Les herbes fraîches consommées sont estimées
-  séparément (par exemple un bouquet de persil ≈ 15 g).
-- Dans « Préciser le calcul », chacun peut fournir le poids réel,
-  sélectionner une référence ou une étiquette, refuser une estimation
-  de poids ou indiquer que le bouquet garni est consommé.
-  Les ingrédients non identifiés et valeurs manquantes restent
-  signalés comme partiels. Le poids final réel reste nécessaire pour
-  calculer précisément par 100 g après cuisson.
-- Les durées de préparation et de cuisson acceptent les fourchettes
-  (« 15 à 20 minutes », « entre quinze et vingt minutes », « 15-20 »).
-  Les deux bornes sont conservées et affichées dans la fiche.
-  Exemple : préparation 10 à 12 min + cuisson 15 à 20 min =
-  25 à 32 min au total (hors repos). Les filtres de durée maximale
-  utilisent la borne haute connue. Les temps exacts restent possibles,
-  tout comme « sans cuisson » et « je ne sais pas ».
-- Les fonctions de l'atelier V23.3 (retour en arrière, étapes distinctes,
-  variantes, recettes similaires) restent disponibles. Les recettes
-  personnelles précédentes restent compatibles et le calcul nutritionnel
-  s'actualise à leur ouverture. Pour ajuster les temps d'une ancienne
-  recette, clique sur Modifier ma recette.
+Une variante temporaire reste en mémoire pendant la session. Elle permet de
+cuisiner et d'imprimer ; pour l'ajouter aux menus, courses, favoris ou avis,
+il faut l'enregistrer. Le bouton « Modifier / enregistrer la variante »
+rouvre son brouillon. Une actualisation ou fermeture de page peut la perdre.
 
-SOURCE NUTRITIONNELLE
-Anses, Table de composition nutritionnelle des aliments Ciqual 2025.
-DOI : https://doi.org/10.57745/RDMHWY
-Licence Ouverte Etalab 2.0 : https://www.etalab.gouv.fr/licence-ouverte-open-licence/
-Les 3 484 aliments et six constituants sélectionnés (20 904 cellules) ont
-été comparés entre deux copies publiques de l'édition 2025, celle du CSV
-et celle du JSON :
-https://github.com/EstebanDubois12/GlucoZen/blob/main/data/Table%20Ciqual%202025_FR_2025_11_03.csv
-https://github.com/OlivierFitter/ciqual_2025_complete/blob/main/ciqual_2025_complete.json.zip
-Le dépôt éditeur était en maintenance lors de la récupération. Les valeurs
-des deux exports concordent intégralement sur les champs utilisés. Les
-valeurs de référence sont conservées ; les calculs effectués par ATLAS
-constituent des estimations spécifiques à la recette. Les traces (0 dans
-le calcul) et valeurs inférieures à un seuil (moitié du seuil) sont signalées.
-Les valeurs CIQUAL sont exprimées pour 100 g d'aliment. Les calculs ne
-modélisent pas les pertes ou transformations dues à la cuisson, ne
-mesurent pas l'IG et ne déterminent pas les allergènes.
+RÈGLES ET LIMITES
+- Filets comparables de poulet et de dinde ; poissons blancs en filets ;
+  fraises, framboises, myrtilles ; poivrons de couleurs différentes ;
+  persil/ciboulette frais ; laitages nature en usage froid compatible ;
+  crème vers skyr, fromage blanc ou yaourt dans une finition de sauce
+  compatible ; huiles en assaisonnement froid ; riz sec de cuisson
+  compatible suivant le paquet. Les quantités sont des repères à vérifier.
+- Une autre coupe (côte, cuisse...), une farine ou un ingrédient ayant un
+  rôle structurel dans une pâte, une crème utilisée dans une cuisson plus
+  complexe : édition manuelle de la copie si aucune règle fiable.
+- Le calcul nutritionnel est relancé avec CIQUAL 2025 et les références
+  disponibles. Si une valeur manque, elle reste à préciser ; pas de
+  valeur inventée. Le poids final est à renseigner de nouveau.
+- Une photo personnelle de l'ancienne version n'est pas réutilisée
+  automatiquement après adaptation ; on peut fournir une nouvelle photo.
+  L'avis d'origine n'est pas transmis à une nouvelle variante.
+- Les substitutions restent locales, à partir de règles prédéfinies,
+  non génératives ; elles sont à tester en cuisine. Ne pas considérer
+  une substitution comme une garantie d'absence d'allergènes.
+- Les 1089 recettes officielles, leurs illustrations, les données CIQUAL
+  et les clés de stockage précédentes sont conservées.
 
-À SAVOIR
-Les 1 089 recettes officielles et leurs associations de photos restent
-inchangées. Leurs anciennes estimations ne sont pas recalculées en masse.
-Les clés du stockage local de la V23.1 restent inchangées. Les créations
-ne sont pas publiées dans GitHub et ne se synchronisent pas automatiquement
-entre appareils. Conserve régulièrement une sauvegarde JSON.
-Le catalogue de référence est inclus dans index.html : aucun service
-d'IA ni appel à un site externe n'est nécessaire pour le calcul.
+TESTS
+Les tests JavaScript de non-régression et les contrôles de substitution,
+recopie, édition, aperçu temporaire et enregistrement ont réussi dans un
+environnement simulant les interactions DOM. Les essais réels en Chrome
+et avec le micro restent à faire après installation.
