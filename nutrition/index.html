@@ -621,6 +621,8 @@ button.review-badge:hover{border-color:var(--accent)}
 .review-badge.has-review{background:#ff9443;color:#17191b;border-color:#ffc18c}
 .atlas-nutri-controls{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 11px}
 .atlas-nutri-controls .btn{min-height:40px;padding:8px 12px;font-size:12px}
+#atlasNutriEdit{max-width:100%;white-space:normal;overflow-wrap:normal;line-height:1.35;text-align:center;color:#ffb477;border-color:#785337}
+@media(max-width:600px){#atlasNutriEdit{flex:1 1 100%;min-width:0}}
 .atlas-nutri-controls button[aria-pressed=true]{color:#ffb477;border-color:#ff9443;background:#3a2a20}
 .atlas-nutri-controls button:disabled{opacity:.5;cursor:default}
 #atlasNutritionControls[hidden],#atlasNutriPortion[hidden],#atlasNutriStatus[hidden],#metricSugarWrap[hidden]{display:none!important}
@@ -713,7 +715,7 @@ body.chef-recipe-open .nutrition:has(#metricSugarWrap:not([hidden])) .nutri-grid
  </article>
  <section class="nutrition" aria-labelledby="nutrition-title">
   <div class="nutrition-head"><h2 id="nutrition-title">Valeurs nutritionnelles par portion</h2><span class="hint" id="nutritionHint">Estimations provisoires · à confirmer avec CIQUAL</span></div>
-  <div id="atlasNutritionControls" class="atlas-nutri-controls" hidden><button type="button" class="btn secondary" id="atlasNutriWhole">Recette entière</button><button type="button" class="btn secondary" id="atlasNutriPortion">Par portion</button><button type="button" class="btn secondary" id="atlasNutri100">Pour 100 g</button><button type="button" class="btn secondary" id="atlasNutriEdit">Préciser le calcul</button></div>
+  <div id="atlasNutritionControls" class="atlas-nutri-controls" hidden><button type="button" class="btn secondary" id="atlasNutriWhole">Recette entière</button><button type="button" class="btn secondary" id="atlasNutriPortion">Par portion</button><button type="button" class="btn secondary" id="atlasNutri100">Pour 100 g</button><button type="button" class="btn secondary" id="atlasNutriEdit">Renseigner les valeurs nutritionnelles des aliments</button></div>
   <div class="nutri-grid">
    <div class="metric"><small>Énergie</small><strong id="metricEnergy"></strong></div>
    <div class="metric protein"><small>Protéines</small><strong id="metricProtein"></strong></div>
@@ -1093,6 +1095,22 @@ for(const [names,exp] of atlasKitchenData)for(const n of names)atlasKitchenTerms
 function atlasLexicalPulseRoot(key){return /^(?:lentille (?:corail|verte|blonde|brune|beluga|pardina)|pois chiche)(?: (?:seche|sec|cru|crue|cuit|cuite))?$/.test(key)?key.replace(/ (?:seche|sec|cru|crue|cuit|cuite)$/,''):null}
 function atlasLexicalSpecific(food){return !!food&&atlasLexicalEntries.has(food.entry.key)&&!atlasLexicalGeneral.has(food.entry.key)}
 
+/* V23.7.1 — Produits préparés et libellés de leurs formes explicites. */
+const atlasPreparationData=[["fruits de mer","Cocktail de fruits de mer",["Mélange de fruits de mer","Assortiment de fruits de mer","Cocktail fruits de mer","Mélange fruits de mer"],"","Composition variable selon le produit. Préciser s'il est cru ou cuit, surgelé ou frais ; la base CIQUAL contient un mélange surgelé cuit."],["fruits de mer","Fruits de mer",[],"","Famille générale. Pour un mélange du commerce, préciser cocktail ou mélange et son état."],["fruits de mer","Crevette grise",[],"",""],["fruits de mer","Crevette bouquet",[],"",""],["fruits de mer","Crevette tropicale",["Crevette rose"],"",""],["fruits de mer","Crevette blanche",[],"",""],["fruits de mer","Moule commune",[],"",""],["fruits de mer","Moule de Méditerranée",[],"",""],["fruits de mer","Coquille Saint-Jacques",[],"",""],["fruits de mer","Noix et corail de Saint-Jacques",["Noix de Saint-Jacques avec corail"],"",""],["fruits de mer","Buccin",[],"",""],["fruits de mer","Ormeau",[],"",""],["fruits de mer","Chair de crabe en conserve égouttée",["Crabe en conserve égoutté"],"10005",""],["preparation","Bisque de homard",["Bisque au homard"],"","Soupe ou sauce concentrée de homard ; la composition varie selon la recette et la marque. Utiliser l'étiquette par 100 g pour une bisque du commerce."],["preparation","Bisque de crustacés",[],"",""],["preparation","Bisque d'écrevisses",["Bisque aux écrevisses"],"",""],["preparation","Bisque de crevettes",[],"",""],["preparation","Bisque de langoustines",[],"",""],["preparation","Bisque de crabe",[],"",""],["preparation","Bisque de poisson",[],"",""],["preparation","Bisque de homard concentrée",["Concentré de bisque de homard"],"",""],["preparation","Bisque de homard en conserve",["Bisque de homard en boîte"],"",""],["preparation","Soupe de poisson",["Soupe de poissons"],"",""],["preparation","Soupe de poissons prête à réchauffer",["Soupe de poissons préemballée"],"25904",""],["preparation","Fond de homard",[],"",""],["preparation","Fond de crustacés",[],"",""],["preparation","Fond de poisson",[],"",""],["preparation","Fumet de crustacés",[],"",""],["preparation","Fumet de homard",[],"",""],["preparation","Fumet de poisson prêt à consommer",["Fumet de poisson liquide préparé"],"11303",""],["preparation","Fumet de poisson déshydraté",[],"",""],["preparation","Fumet de poisson en poudre",[],"",""],["preparation","Bouillon de poisson",[],"",""],["preparation","Bouillon de crustacés",[],"",""],["preparation","Bouillon de légumes préparé",["Bouillon de légumes reconstitué"],"","Bouillon déjà dilué. Pour un produit préparé à partir de poudre, préciser reconstitué à partir de bouillon déshydraté."],["preparation","Bouillon de légumes déshydraté",["Bouillon de légumes en poudre"],"11041",""],["preparation","Bouillon de légumes déshydraté reconstitué",[],"25948",""],["preparation","Bouillon de légumes en cube",["Cube de bouillon de légumes"],"",""],["preparation","Bouillon de volaille préparé",["Bouillon de volaille reconstitué"],"",""],["preparation","Bouillon de volaille déshydraté",["Bouillon de volaille en poudre"],"11174",""],["preparation","Bouillon de volaille déshydraté reconstitué",[],"25947",""],["preparation","Bouillon de volaille en cube",["Cube de bouillon de volaille"],"",""],["preparation","Bouillon de poulet",[],"",""],["preparation","Bouillon de bœuf",[],"",""],["preparation","Bouillon de bœuf déshydraté",["Bouillon de bœuf en poudre"],"11001",""],["preparation","Bouillon de bœuf déshydraté reconstitué",[],"25930",""],["preparation","Bouillon de bœuf en cube",["Cube de bouillon de bœuf"],"",""],["preparation","Bouillon de pot-au-feu",[],"",""],["preparation","Court-bouillon",[],"",""],["preparation","Fond blanc de volaille",[],"",""],["preparation","Fond brun de veau",[],"",""],["preparation","Fond de veau déshydraté",["Fond de veau en poudre"],"11169",""],["preparation","Fond de veau préemballé",[],"11304",""],["preparation","Fond de volaille",[],"",""],["preparation","Fond de volaille déshydraté",["Fond de volaille en poudre"],"11171",""],["preparation","Fond de bœuf",[],"",""],["preparation","Fond de légumes",[],"",""],["preparation","Jus de viande",[],"",""],["preparation","Jus de cuisson",[],"",""],["preparation","Demi-glace",[],"",""],["preparation","Sauce armoricaine",[],"",""],["preparation","Sauce américaine",[],"",""],["preparation","Sauce Nantua",[],"",""],["preparation","Beurre blanc",[],"",""],["preparation","Beurre citronné",[],"",""],["preparation","Sauce au vin blanc",[],"",""],["preparation","Sauce béchamel",["Béchamel"],"",""],["preparation","Sauce béchamel préemballée",["Béchamel du commerce"],"11101",""],["preparation","Sauce béchamel au beurre faite maison",[],"11143",""],["preparation","Sauce Mornay",[],"",""],["preparation","Sauce hollandaise",[],"",""],["preparation","Sauce béarnaise",[],"",""],["preparation","Sauce au poivre",[],"",""],["preparation","Sauce aux champignons",[],"",""],["preparation","Sauce forestière",[],"",""],["preparation","Sauce Madère",[],"",""],["preparation","Sauce au porto",[],"",""],["preparation","Sauce au curry",[],"",""],["preparation","Sauce aigre-douce",[],"",""],["preparation","Sauce aigrelette",[],"",""],["preparation","Sauce tartare",[],"",""],["preparation","Sauce cocktail",[],"",""],["preparation","Mayonnaise",[],"",""],["preparation","Aïoli",[],"",""],["preparation","Sauce rouille",[],"",""],["preparation","Sauce barbecue",[],"",""],["preparation","Sauce barbecue préemballée",[],"11100",""],["preparation","Sauce bolognaise",["Sauce à la bolognaise"],"",""],["preparation","Sauce bolognaise préemballée",["Sauce tomate à la viande préemballée"],"11114",""],["preparation","Sauce arrabbiata",["Sauce all'arrabbiata"],"",""],["preparation","Sauce puttanesca",[],"",""],["preparation","Sauce amatriciana",[],"",""],["preparation","Sauce carbonara",[],"",""],["preparation","Sauce Alfredo",[],"",""],["preparation","Sauce marinara",[],"",""],["preparation","Sauce tomate pour pizza",["Sauce pizza"],"",""],["preparation","Sauce tomate cuisinée pour pizza",[],"25525",""],["preparation","Sauce pesto préemballée",[],"11179",""],["preparation","Pesto rosso préemballé",["Sauce pesto rosso préemballée"],"11210",""],["preparation","Coulis de poivron",[],"",""],["preparation","Coulis de fruits rouges",[],"13998",""],["preparation","Coulis de framboise",[],"",""],["preparation","Coulis de mangue",[],"",""],["preparation","Purée de tomate",[],"",""],["preparation","Double concentré de tomate",[],"",""],["preparation","Triple concentré de tomate",[],"",""],["preparation","Crème de balsamique",[],"",""],["preparation","Pâte de curry",[],"",""],["preparation","Pâte de miso",[],"",""],["preparation","Pâte de piment",[],"",""],["preparation","Caviar d'aubergine",[],"",""],["preparation","Houmous",["Hummus"],"",""],["preparation","Guacamole",[],"",""],["preparation","Tzatziki",[],"",""],["preparation","Rillettes de poisson",[],"",""],["preparation","Légumes grillés marinés",[],"",""],["preparation","Mélange de légumes surgelés",[],"",""],["preparation","Poêlée de légumes surgelés",[],"",""],["preparation","Mélange de légumes pour wok",[],"",""],["preparation","Mélange de champignons",[],"",""],["preparation","Mélange forestier",[],"",""],["preparation","Mélange de céréales",[],"",""],["preparation","Mélange de légumineuses",[],"",""],["preparation","Mélange de fruits rouges",[],"",""],["preparation","Mélange de fruits rouges surgelés",[],"",""],["preparation","Sauce soja salée",[],"",""],["preparation","Moutarde en grains",[],"",""],["preparation","Sauce satay",[],"",""],["preparation","Sauce tikka masala",[],"",""],["preparation","Sauce korma",[],"",""],["preparation","Sauce curry coco",[],"",""]];
+const atlasPreparationKeys=new Set(),atlasPreparationCodes=new Map();
+for(const [family,label,aliases,code,note] of atlasPreparationData){
+ const key=atlasNutriSingular(label);
+ if(note)atlasLexicalNotes.set(key,note);
+ if(atlasLexicalRegistered.has(key))continue;
+ atlasLexicalRegistered.add(key);atlasLexicalEntries.add(key);atlasPreparationKeys.add(key);
+ atlasFoodDefinitions.push([family,label,null,aliases,false]);
+ if(code&&atlasCiqualByCode.has(code)){
+  atlasPreparationCodes.set(key,code);
+  for(const name of [label,...aliases])if(!atlasNutriAliases.has(atlasNutriSingular(name)))atlasNutriAliases.set(atlasNutriSingular(name),atlasCiqualByCode.get(code))
+ }
+}
+atlasLexicalGeneral.add('fruit de mer');
+
 const atlasFoodByAlias=new Map(),atlasFoodByKey=new Map();
 for(const [family,label,code,aliases,bone] of atlasFoodDefinitions){
  const key=atlasNutriSingular(label),entry={family,label,key,code,aliases:[label,...aliases],bone,meat:['poulet','dinde','canard','pintade','lapin','porc','boeuf','veau','agneau'].includes(family),generic:key===family&&['poulet','dinde','canard','pintade','lapin','porc','boeuf','veau','agneau'].includes(family)};
@@ -1100,8 +1118,123 @@ for(const [family,label,code,aliases,bone] of atlasFoodDefinitions){
  atlasFoodByKey.set(key,entry);
  for(const a of entry.aliases){const k=atlasNutriSingular(a);if(!atlasFoodByAlias.has(k))atlasFoodByAlias.set(k,entry)}
 }
+/* V23.7.1 — Reconnaître la forme réelle d'un produit sans déduire un état inconnu. */
+const atlasFormWords=[
+ ['sans carapace','decortique'],['sans coquille','decortique'],['sans tete','sans tete'],
+ ['decortique','decortique'],['decortiquee','decortique'],['decoquille','decortique'],['decoquillee','decortique'],
+ ['entier','entier'],['entiere','entier'],['avec carapace','entier'],['avec coquille','entier'],
+ ['sans os','sans os'],['sans peau','sans peau'],['desosse','sans os'],['desossee','sans os'],['sans arete','sans arete'],
+ ['cru','cru'],['crue','cru'],['cuit','cuit'],['cuite','cuit'],['precuit','precuit'],['precuite','precuit'],
+ ['bouilli','bouilli'],['bouillie','bouilli'],['cuit a l eau','bouilli'],['cuite a l eau','bouilli'],
+ ['grille','grille'],['grillee','grille'],['poele','poele'],['poelee','poele'],['roti','roti'],['rotie','roti'],
+ ['surgeles','surgele'],['surgele','surgele'],['surgelee','surgele'],['congele','surgele'],['congelee','surgele'],
+ ['decongele','decongele'],['decongelee','decongele'],['frais','frais'],['fraiche','frais'],
+ ['refrigere','refrigere'],['refrigeree','refrigere'],['preemballe','preemballe'],['preemballee','preemballe'],
+ ['conserve','conserve'],['coupe','coupe'],['en conserve','conserve'],['en boite','conserve'],['appertise','conserve'],['appertisee','conserve'],
+ ['en bocal','conserve'],['egoutte','egoutte'],['egouttee','egoutte'],
+ ['au naturel','nature'],['nature','nature'],['fume','fume'],['fumee','fume'],['marine','marine'],['marinee','marine'],
+ ['sale','sale'],['salee','sale'],['seche','sec'],['sec','sec'],['deshydrate','sec'],['deshydratee','sec'],
+ ['nettoye','nettoye'],['nettoyee','nettoye'],['prepare','prepare'],['preparee','prepare'],
+ ['en morceaux','coupe'],['en morceau','coupe'],['en des','coupe'],['en tranches','coupe'],['en tranche','coupe'],
+ ['en anneaux','coupe'],['en anneau','coupe'],['en rondelle','coupe'],['en lamelle','coupe'],['emince','coupe'],['emincee','coupe'],['rape','rape'],['rapee','rape']
+].map(([a,b])=>[a.split(' '),b]).sort((a,b)=>b[0].length-a[0].length);
+const atlasFormOrder=['cru','cuit','precuit','bouilli','grille','poele','roti','decortique','entier','sans tete','sans os','sans peau','sans arete','nettoye','frais','surgele','decongele','refrigere','preemballe','conserve','egoutte','nature','fume','marine','sale','sec','prepare','rape','coupe'];
+const atlasFormAdvanced=new Set(['surgele','decongele','frais','refrigere','preemballe','conserve','egoutte','sec','nettoye','prepare','rape','decortique','entier','sans tete']);
+const atlasFormOtherFamilies=new Set(['fruit','legume','champignon','legumineuse','cereale','pate','fromage','charcuterie','laitage','noix','graine','poisson','preparation']);
+const atlasShellFoods=new Set(['crevette','crevette grise','crevette bouquet','crevette tropicale','crevette blanche','gambas','moule','moule commune','moule de mediterranee','palourde','coque','huitre','bulot','buccin','bigorneau','praire','telline','homard','langouste','langoustine','crabe','tourteau','ecrevisse','coquille saint jacque','ormeau']);
+function atlasFormSuffix(words){
+ const tags=new Set();
+ for(let i=0;i<words.length;){
+  if(words[i]==='et'&&i>0&&i<words.length-1){i++;continue}
+  const hit=atlasFormWords.find(([p])=>p.every((w,j)=>words[i+j]===w));
+  if(!hit)return null;tags.add(hit[1]);i+=hit[0].length
+ }
+ const explicitCook=['cuit','bouilli','grille','poele','roti'].some(t=>tags.has(t));
+ if(tags.has('cru')&&(explicitCook||tags.has('precuit'))||tags.has('precuit')&&explicitCook||
+    tags.has('decortique')&&tags.has('entier')||tags.has('surgele')&&(tags.has('frais')||tags.has('decongele'))||
+    tags.has('frais')&&tags.has('sec'))return null;
+ return tags
+}
+function atlasFormRecord(entry,tags){
+ const list=atlasFormOrder.filter(x=>tags.has(x)),state=tags.has('cru')?'cru':['cuit','bouilli','grille','poele','roti'].some(t=>tags.has(t))?'cuit':tags.has('precuit')?'precuit':'';
+ const key=entry.key+(list.length?' '+list.join(' '):'');
+ const display={cru:'cru',cuit:'cuit',precuit:'précuit',bouilli:'bouilli',grille:'grillé',poele:'poêlé',roti:'rôti',decortique:'décortiqué',entier:'entier',surgele:'surgelé',decongele:'décongelé',frais:'frais',refrigere:'réfrigéré',preemballe:'préemballé',conserve:'en conserve',egoutte:'égoutté',nature:'nature',fume:'fumé',marine:'mariné',sale:'salé',sec:'sec',nettoye:'nettoyé',prepare:'préparé',rape:'râpé',coupe:'coupé'};
+ const feminine=/^(?:crevette|moule|langouste|langoustine|seiche|coque|huitre|palourde|noix|ecrevisse|pomme|poire|fraise|framboise|myrtille|cerise|banane|mangue|courgette|carotte|aubergine|tomate|salade|chataigne|amande|noisette|farine|creme|sauce|bisque)\b/.test(entry.key);
+ const words=list.map(t=>{let v=display[t]||t;if(t==='decortique'&&/^moule/.test(entry.key))v='décoquillé';if(feminine&&['cru','cuit','precuit','bouilli','grille','poele','roti','decortique','entier','surgele','decongele','refrigere','preemballe','egoutte','fume','marine','sale','nettoye','prepare','rape','coupe'].includes(t))v+='e';if(feminine&&t==='frais')v='fraîche';if(feminine&&t==='sec')v='sèche';return v});
+ return {entry,key,label:entry.label+(words.length?' '+words.join(' '):''),state,prep:list.filter(t=>!['cru','cuit','bouilli','grille','poele','roti'].includes(t)).join(' '),form:true,tags:list}
+}
+function atlasFoodFormLookup(name,rawNorm=false){
+ let n=rawNorm?name:atlasNutriSingular(name);
+ if(!n)return null;
+ const direct=atlasFoodByAlias.get(n);
+ if(direct)return direct.family==='fruits de mer'?atlasFormRecord(direct,new Set()):null;
+ // Chair de crabe/homard etc. implies the edible flesh, not gross weight.
+ let flesh=false;
+ if(/^chair (?:de |d )/.test(n)){n=n.replace(/^chair (?:de |d )/,'');flesh=true}
+ const words=n.split(' ');
+ for(let j=words.length;j>=1;j--){
+  const e=atlasFoodByAlias.get(words.slice(0,j).join(' '));
+  if(!e)continue;
+  const tags=atlasFormSuffix(words.slice(j));if(!tags)continue;
+  if(flesh){if(e.family!=='fruits de mer')return null;tags.add('decortique')}
+  const marine=e.family==='fruits de mer';
+  if(!marine&&!(e.meat||atlasFormOtherFamilies.has(e.family)))continue;
+  // Preserve previous cut and state keys for meats and fish unless a newly supported modifier occurs.
+  if(!marine&&![...tags].some(t=>atlasFormAdvanced.has(t)))continue;
+  if(!marine&&!tags.size)continue;
+  if(!marine&&(tags.has('decortique')||tags.has('sans tete'))&&!['noix','graine','poisson'].includes(e.family))continue;
+  return atlasFormRecord(e,tags)
+ }
+ return null
+}
+function atlasFormMatchSearch(q,f){
+ if(!q||!f||q.entry.key!==f.entry.key)return false;
+ if(!q.form)return !q.state||q.state===f.state;
+ if(q.state&&q.state!==f.state)return false;
+ return q.tags.every(t=>['cru','cuit'].includes(t)?q.state===f.state:f.tags?.includes(t))
+}
+function atlasFormCompatible(q,f){
+ if(!q||!f||q.entry.key!==f.entry.key)return false;
+ if(q.state&&f.state&&q.state!==f.state)return false;
+ const a=q.tags||[],b=f.tags||[];
+ // A form with an explicit competing state cannot be marked available.
+ if(a.includes('decortique')&&b.includes('entier')||a.includes('entier')&&b.includes('decortique'))return false;
+ if(a.includes('conserve')&&!b.includes('conserve')&&b.some(t=>['frais','surgele','decongele'].includes(t))||b.includes('conserve')&&!a.includes('conserve')&&a.some(t=>['frais','surgele','decongele'].includes(t)))return false;
+ return true
+}
+function atlasMarineNutritionRef(i,f){
+ if(!f||f.entry.family!=='fruits de mer')return undefined;
+ const k=f.entry.key;
+ if(k==='chair de crabe en conserve egouttee')return atlasCiqualByCode.get('10005');
+ const tags=new Set(f.tags||[]),detail=atlasNutriSingular(i.detail||'');
+ // Only explicit, controlled descriptors in the ingredient detail may resolve a missing state.
+ const cleaned=detail.replace(/\b(?:poid|poids|net|comestible|en gramme)\b/g,'').replace(/\s+/g,' ').trim();
+ const dt=cleaned?atlasFormSuffix(cleaned.split(' ')):null;
+ if(dt)for(const t of dt)tags.add(t);
+ const raw=tags.has('cru'),cooked=['cuit','bouilli','grille','poele','roti'].some(t=>tags.has(t)),frozen=tags.has('surgele');
+ if(raw&&cooked||tags.has('precuit')||['fume','marine','sale','sec'].some(t=>tags.has(t))||frozen&&(tags.has('frais')||tags.has('decongele'))||tags.has('decortique')&&tags.has('entier'))return null;
+ const ref=id=>id?atlasCiqualByCode.get(id)||null:null;
+ // Generic catch-all CIQUAL average is not assigned to a specific cocktail.
+ if(k==='cocktail de fruit de mer'||k==='fruit de mer')return k==='cocktail de fruit de mer'&&frozen&&cooked&&!['conserve','poele','grille','roti'].some(t=>tags.has(t))?ref('10080'):null;
+ if(k==='crevette'||k==='crevette grise'){
+  if(tags.has('conserve')||tags.has('poele')||tags.has('grille')||tags.has('roti'))return null;
+  if(cooked&&tags.has('decortique')&&tags.has('refrigere')&&tags.has('preemballe')&&!frozen)return ref(k==='crevette grise'?'10089':'10086');
+  if(k==='crevette grise')return cooked&&!frozen?ref('10006'):null;
+  return raw?ref(frozen?'10038':'10021'):cooked&&!frozen?ref('10007'):null
+ }
+ if(tags.has('conserve'))return k==='crabe'&&tags.has('decortique')&&tags.has('egoutte')?ref('10005'):k==='moule'&&tags.has('nature')&&tags.has('egoutte')?ref('10028'):null;
+ if(frozen)return null;
+ if(tags.has('poele')||tags.has('grille')||tags.has('roti'))return null;
+ const rawCodes={'homard':'10010','langouste':'10015','langoustine':'10024','calamar':'10001','poulpe':'10018','seiche':'10016','crabe':'10039','moule commune':'10014','moule de mediterranee':'10026','noix de saint jacque':'10045','coquille saint jacque':'10003','noix et corail de saint jacque':'10003','huitre':'10011','praire':'10017','palourde':'10017','ecrevisse':'10030','bigorneau':'10074','ormeau':'10041','bulot':'10019','buccin':'10019'};
+ const cookedCodes={'homard':'10009','langouste':'10022','langoustine':'10044','calamar':'10037','poulpe':'10079','crabe':'10025','tourteau':'10025','moule':'10013','coque':'10034','bulot':'10020','buccin':'10020','coquille saint jacque':'10004','noix et corail de saint jacque':'10004','crevette bouquet':'10033','praire':'10027','palourde':'10027','ecrevisse':'10031','bigorneau':'10000'};
+ // The existing raw reference for clearly named fillets/seafood remains available only
+ // when the state is explicit, to avoid silently treating a cooked product as raw.
+ return raw?ref(rawCodes[k]):cooked?ref(cookedCodes[k]):null
+}
+
 function atlasFoodLookup(name){
  const n=atlasNutriSingular(name),direct=atlasFoodByAlias.get(n);
+ const form=atlasFoodFormLookup(n,true);if(form)return form;
  if(direct)return {entry:direct,key:direct.key,label:direct.label,state:'',prep:''};
  // Strict, known suffixes only. Preserve skin/bone and the raw/cooked distinction.
  if(!n)return null;
@@ -1119,6 +1252,7 @@ function atlasFoodLookup(name){
 function atlasFoodNutritionRef(i){
  const food=atlasFoodLookup(i.name);if(!food)return undefined;
  const {entry:e}=food,detail=atlasNutriNorm(i.detail||''),whole=atlasNutriNorm(i.name+' '+detail);
+ const marine=atlasMarineNutritionRef(i,food);if(marine!==undefined)return marine;
  // Keep the existing rules for non-meat (e.g. frozen fruit, dairy, spices).
  if(!e.meat&&e.family!=='poisson'&&e.family!=='fruits de mer')return undefined;
  if(/\b(?:fume|fumee|sale|salee|marine|marinee|surgeles?|surgelees?|congeles?|congelees?)\b/.test(whole))return undefined;
@@ -1139,6 +1273,8 @@ function atlasFoodNutritionRef(i){
 }
 function atlasFoodSearchMatch(q,ingredient){
  const f=atlasFoodLookup(ingredient);if(!f)return false;
+ if(q.entry.key==='fruit de mer'&&!q.tags?.length)return f.entry.family==='fruits de mer';
+ if(q.form||f.form&&q.entry.family==='fruits de mer')return atlasFormMatchSearch(q,f);
  const qr=atlasLexicalPulseRoot(q.entry.key),fr=atlasLexicalPulseRoot(f.entry.key);
  if(qr&&qr===fr&&q.entry.key===qr&&!q.state&&!q.prep)return true;
  return q.entry.generic?f.entry.family===q.entry.family:
@@ -1239,7 +1375,9 @@ function atlasNutriGrams(i,profile){
  const override=atlasNutriNumber(i.nutriGrams);
  if(override!==null&&override>0&&override<=10000000)return {grams:override,approx:false,label:'Poids renseigné'};
  const food=atlasFoodLookup(i.name);
- if(food?.entry.bone&&!/\b(?:sans os|desosse|desossee|desosses|desossees|sans arete|sans aretes|decortique|decortiquee|decortiques|decortiquees|poids comestible|poids net comestible)\b/.test(atlasNutriNorm(i.name+' '+(i.detail||''))))return {grams:null,approx:false,label:'Poids comestible à préciser (sans os, arêtes ou carapace)'};
+ const edible=/\b(?:sans os|desosse|desossee|desosses|desossees|sans arete|sans aretes|decortique|decortiquee|decortiques|decortiquees|decoquille|decoquillee|decoquillees|decoquilles|sans carapace|sans coquille|chair de|chair d|poids comestible|poids net comestible)\b/.test(atlasNutriNorm(i.name+' '+(i.detail||'')));
+ if(food?.entry.family==='fruits de mer'&&atlasShellFoods.has(food.entry.key)&&!food.tags?.includes('decortique')&&!edible)return {grams:null,approx:false,label:'Poids comestible à préciser (sans carapace ni coquille)'};
+ if(food?.entry.bone&&!food.tags?.includes('decortique')&&!edible)return {grams:null,approx:false,label:'Poids comestible à préciser (sans os, arêtes ou carapace)'};
  const q=atlasNutriNumber(i.qty);
  if(q===null||q<=0||i.qtyMax!=null&&i.qtyMax!==i.qty)return atlasNutriMassGuess(i,profile)||{grams:null,approx:false,label:'Poids à préciser'};
  const u=atlasNutriNorm(i.unit);
@@ -1816,7 +1954,7 @@ function atlasCatalogIntent(value){
  const query=normalized.replace(/^(?:(?:recettes?|plats?)\s+)?(?:avec|contenant|qui contient|qui contiennent|a base de)\s+/,'').replace(/^(?:recettes? (?:de |du |d |pour )?)/,'');
  const terms=atlasCatalogTokens(query);
  const shared=atlasFoodLookup(query);
- if(shared&&!shared.entry.generic&&(shared.entry.meat||['poisson','fruits de mer'].includes(shared.entry.family)||atlasLexicalSpecific(shared)&&(shared.entry.family!=='pate'||ingredient)&&!atlasCatalogCategorySearch.has(terms.join(' '))))return {terms,category:null,ingredientsOnly:true,titleTerm:null,food:shared};
+ if(shared&&!shared.entry.generic&&(shared.form||shared.entry.meat||['poisson','fruits de mer'].includes(shared.entry.family)||atlasLexicalSpecific(shared)&&(shared.entry.family!=='pate'||ingredient)&&!atlasCatalogCategorySearch.has(terms.join(' '))))return {terms,category:null,ingredientsOnly:true,titleTerm:null,food:shared};
  const match=ingredient?null:atlasCatalogCategorySearch.get(terms.join(' '));
  return {terms,category:match?.cat||null,ingredientsOnly:ingredient,titleTerm:match?.titleTerm||null};
 }
@@ -2008,6 +2146,7 @@ for(const e of atlasFoodByKey.values()){
  const ids=new Set((e.generic?atlasFoodFamilyIndex:atlasFoodRecipeIndex).get(e.generic?e.family:e.key)||[]);
  // Exact meat cuts do not inherit loose word matches; generic species and
  // non-meat aliases retain existing catalogue coverage.
+ if(e.key==='fruit de mer'){for(const id of atlasFoodFamilyIndex.get('fruits de mer')||[])ids.add(id);for(const id of chefIngredientIndex.get(chefKey('fruits de mer'))||[])ids.add(id)}
  const root=atlasLexicalPulseRoot(e.key);
  if(root&&root===e.key)for(const [k,rs] of atlasFoodRecipeIndex){if(atlasLexicalPulseRoot(k)===root)for(const id of rs)ids.add(id)}
  if(e.generic||!e.meat&&!['poisson','fruits de mer'].includes(e.family))for(const a of e.aliases){
@@ -2061,6 +2200,8 @@ function chefTermAt(tokens,i,mode){
   // Never consume a Boolean connector inside an ingredient phrase except an exact category phrase.
   const cat=chefCategoryAliases.get(key);
   if(cat&&(mode==='category'||!chefIngredientIndex.has(key)||n>1)&&!['sans','ni'].some(a=>key.split(' ').includes(a)))return {n,term:{type:'category',key:cat.cat,label:cat.label}};
+  const form=atlasFoodLookup(key);
+  if(form?.form&&!(form.entry.key==='fruit de mer'&&!form.tags.length)&&!key.split(' ').some(x=>['ou','ni','avec'].includes(x)))return {n,term:{type:'form',key:form.key,label:form.label}};
   if(chefIngredientIndex.has(key)&&!key.split(' ').some(x=>['et','ou','sans','ni','avec'].includes(x)))return {n,term:{type:'ingredient',key,label:chefDisplayLabels[key]||atlasFoodLookup(key)?.entry.label||chefIngredientLabels.get(key)||key}};
  }
  return null;
@@ -2070,7 +2211,7 @@ function chefCloneCriteria(c){return JSON.parse(JSON.stringify(c||chefEmptyCrite
 const chefComparable=r=>['par portion','par personne','par part'].includes(r.nutrition.basis||'par portion');
 const chefTime=r=>r.personal&&r.personalTotalKnown===false?Infinity:Number(atlasTimeRecordMax(r,'total')||0)+Number(atlasTimeRecordMax(r,'rest')||0);
 const atlasRecipeTimeLabel=(r,inclRest=false)=>r.personal&&r.personalTotalKnown===false?'Durée à préciser':(r.timingEstimate?'≈ ':'')+(r.personal?atlasTimeRangeText(Number(r.totalMinutes||0)+(inclRest?Number(r.restMinutes||0):0),inclRest?chefTime(r):atlasTimeRecordMax(r,'total')):inclRest?chefTime(r):r.totalMinutes)+' min'+(r.restMinutes||r.restMinutesMax?(inclRest?' repos inclus':' + repos'):'');
-function chefCriterionMatch(r,t){return t.type==='category'?inCategory(r,t.key):t.type==='title'?chefTitleIndex.get(r.id).includes(' '+t.key+' '):(chefIngredientIndex.get(t.key)?.has(r.id)??false)}
+function chefCriterionMatch(r,t){if(t.type==='form'){const q=atlasFoodLookup(t.key);return !!q&&r.ingredients.some(i=>atlasFoodSearchMatch(q,i.name))}return t.type==='category'?inCategory(r,t.key):t.type==='title'?chefTitleIndex.get(r.id).includes(' '+t.key+' '):(chefIngredientIndex.get(t.key)?.has(r.id)??false)}
 function chefResults(c){
  let rows=recipes.filter(r=>
   c.groups.every(g=>g.some(t=>chefCriterionMatch(r,t)))&&!c.exclude.some(t=>chefCriterionMatch(r,t))&&
@@ -3403,12 +3544,14 @@ planEnsureSlots();
 let atlasPantryActive=false,atlasPantryItems=[],atlasPantryUnknown=[],atlasPantryBasics=false,atlasPantrySelected=null;
 const atlasPantryBaseList=['huile d’olive','sel','poivre','eau'];
 function atlasPantryKey(value){
- const n=atlasCatalogNormalize(value)
+ const n0=atlasCatalogNormalize(value)
   .replace(/\b\d+(?: \d+)?\s*(?:kg|g|grammes?|ml|cl|litres?|l|pieces?|tranches?|c a soupe|c a cafe)\b/g,' ')
-  .replace(/\b(?:surgeles?|surgelees?|congeles?|congelees?|decongeles?|decongelees?)\b/g,' ')
   .trim().replace(/^(?:du|des|de la|de l|de|un peu de|un reste de|une boite de|une|un|quelques)\s+/,'')
   .replace(/^(?:\d+(?: \d+)?|zero|un|une|deux|trois|quatre|cinq|six|sept|huit|neuf|dix|onze|douze)\s+/,'')
   .replace(/\s+/g,' ').trim();
+ const preserved=atlasFoodLookup(n0);
+ if(preserved?.form)return preserved.key;
+ const n=n0.replace(/\b(?:surgeles?|surgelees?|congeles?|congelees?|decongeles?|decongelees?)\b/g,' ').replace(/\s+/g,' ').trim();
  const shared=atlasFoodLookup(n);if(shared)return shared.key;
  const key=n.split(' ').filter(Boolean).map(atlasCatalogWord).join(' ');
  // Variantes orthographiques et libellés équivalents, sans assimiler des aliments dérivés.
@@ -3483,7 +3626,7 @@ const atlasPantryStockVariants=new Map(Object.entries({
 function atlasPantryResolve(k){
  if(!k)return null;
  const lexical=atlasFoodLookup(k);
- if(lexical&&atlasLexicalSpecific(lexical)&&['charcuterie','fromage','aromate','condiment','algue'].includes(lexical.entry.family))return {key:lexical.key,label:lexical.label};
+ if(lexical&&(lexical.form||atlasLexicalSpecific(lexical)&&['charcuterie','fromage','aromate','condiment','algue','preparation'].includes(lexical.entry.family)))return {key:lexical.key,label:lexical.label};
  if(atlasPantryKnown.has(k)||Object.hasOwn(atlasPantryGenericLabels,k)||atlasPantryStockVariants.has(k))
   return {key:k,label:atlasPantryGenericLabels[k]||atlasPantryStockVariants.get(k)||atlasPantryKnown.get(k)};
  const food=atlasFoodLookup(k);
@@ -3497,11 +3640,12 @@ function atlasPantryResolve(k){
 function atlasPantryParse(text){
  // Keep multiword foods intact. Dictation has no obligation to insert punctuation.
  let n=String(text??'').toLowerCase().replace(/œ/g,'oe').replace(/æ/g,'ae').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[’']/g,' ').replace(/[,;\n/]+/g,'|').replace(/[^a-z0-9| ]+/g,' ').replace(/\s+/g,' ').trim();
- if(/\b(?:sans|pas de|plus de|ou bien|je n ai pas|allerg\w*|intoler\w*|contre indication)\b/.test(n.replace(/\bsans (?:peau|os|aretes?)\b/g,'')))return {items:[],unknown:[],clarify:true};
+ if(/\b(?:sans|pas de|plus de|ou bien|je n ai pas|allerg\w*|intoler\w*|contre indication)\b/.test(n.replace(/\bsans (?:peau|os|aretes?|carapace|coquille|tete)\b/g,'')))return {items:[],unknown:[],clarify:true};
  n=n.replace(/\b(?:bon alors|alors|bonjour|salut|coucou|donc|eh bien|ben|bah|voila|tiens|dis moi|dit moi|ecoute|aujourd hui|a la maison|il me reste encore|il me reste aussi|je viens de retrouver|je viens de trouver|j ai retrouve|j ai achete|j ai sorti|j ai decongele|j ai dans|j ai sous la main|il y a encore|il y a aussi|il y a|je dispose de|je voudrais utiliser|qu est ce que je peux faire avec ca|qu est ce que je peux cuisiner avec ca|que puis je faire avec ca|que puis je cuisiner avec ca|tu peux me proposer quelque chose|tu me proposes quoi|qu est ce que je peux faire avec|qu est ce que je peux cuisiner avec|que puis je cuisiner avec|que puis je faire avec|est ce que tu peux me proposer des recettes)\b/g,'|');
  n=n.replace(/\b(?:dans (?:mon|ma|le|la|mes) (?:frigo|refrigerateur|congelateur|placard|placards)|au (?:frigo|congelateur|refrigerateur)|du (?:frigo|congelateur)|mon (?:frigo|congelateur)|il me reste|j ai(?: aussi)?|je dispose(?: de)?|je possede|je voudrais cuisiner avec|je veux cuisiner avec|cuisiner avec|mes restes|ajoute(?: aussi)?|en plus|j ai encore)\b/g,'|')
     ;
  // Protect complete compound food names that contain an article.
+ n=n.replace(/\b(cru(?:e)?s?|cuit(?:e)?s?|decortique(?:e)?s?|decoquille(?:e)?s?|surgele(?:e)?s?|congele(?:e)?s?|refrigere(?:e)?s?) et (?=(?:cru(?:e)?s?|cuit(?:e)?s?|decortique(?:e)?s?|decoquille(?:e)?s?|surgele(?:e)?s?|congele(?:e)?s?|refrigere(?:e)?s?)\b)/g,'$1 ');
  const protectedNames=[];
  for(const a of atlasFoodByAlias.keys()){
   if(!/ (?:du|des|de la|de l) /.test(a))continue;
@@ -3563,13 +3707,19 @@ function atlasPantryMatchIngredient(key,items,basics=false){
  }
  const requested=atlasFoodLookup(key);
  if(requested){
+  if(requested.form){
+   const same=items.find(x=>{const have=atlasFoodLookup(x.key);return have&&atlasFormCompatible(requested,have)});
+   if(same)return {kind:'verify',keys:[same.key],basic:false};
+   // Do not fall back to another species or admit cooked/raw conflicts.
+   if(requested.entry.family==='fruits de mer')return {kind:'missing',keys:[]}
+  }
   const pulse=atlasLexicalPulseRoot(requested.entry.key);
   if(pulse){
    const unspecified=key===pulse;
    const near=items.find(x=>{const have=atlasFoodLookup(x.key);return have&&atlasLexicalPulseRoot(have.entry.key)===pulse&&(unspecified||x.key===pulse)});
    if(near)return {kind:'verify',keys:[near.key],basic:false}
   }
-  const similar=items.find(x=>{const have=atlasFoodLookup(x.key);return have&&have.entry.key===requested.entry.key&&have.key!==requested.key&&have.state!=='cuit'&&requested.state!=='cuit'});
+  const similar=items.find(x=>{const have=atlasFoodLookup(x.key);return have&&have.entry.key===requested.entry.key&&have.key!==requested.key&&(!have.form&&!requested.form||atlasFormCompatible(requested,have))&&have.state!=='cuit'&&requested.state!=='cuit'});
   if(similar)return {kind:'verify',keys:[similar.key],basic:false};
   const minced=items.find(x=>{const have=atlasFoodLookup(x.key);return have&&have.state!=='cuit'&&requested.state!=='cuit'&&((requested.entry.key==='boeuf hache'&&have.entry.key.startsWith('boeuf hache '))||(have.entry.key==='boeuf hache'&&requested.entry.key.startsWith('boeuf hache ')))});
   if(minced)return {kind:'verify',keys:[minced.key],basic:false};
@@ -4366,6 +4516,8 @@ function atlasSubManualTips(name){
  if(/\b(?:cuisse|pilon|cote|paleron|jarret|gigot|filet mignon|echine)\b/.test(n))return 'Les morceaux ne sont pas interchangeables automatiquement : cuisson, os et texture diffèrent.';
  const f=atlasFoodLookup(name);
  if(/\blentilles?\b/.test(n))return 'Je connais cette lentille. Les lentilles corail fondent davantage à la cuisson, tandis que les lentilles vertes ou brunes tiennent généralement mieux. Précise le type, le poids sec ou cuit et le rôle dans la recette : durée et liquide peuvent changer.';
+ if(f?.entry.family==='preparation')return 'Je reconnais '+f.entry.label+'. Les préparations n’ont pas toutes la même concentration ni les mêmes ingrédients : adapte la quantité, le liquide et l’assaisonnement selon la recette et l’étiquette.';
+ if(f?.entry.family==='fruits de mer')return 'Je reconnais '+f.label+'. Vérifie l’espèce, le poids réellement comestible et l’état cru ou cuit. La cuisson et la texture diffèrent selon le produit.';
  if(f?.entry.family==='charcuterie')return 'Je reconnais '+f.entry.label+'. '+(atlasLexicalNotes.get(f.entry.key)||'Les charcuteries diffèrent par leur traitement, sel, matière grasse et texture.')+' Il faut déterminer si elle cuit avec le plat ou s’ajoute à la fin.';
  if(f?.entry.family==='fromage')return 'Je reconnais '+f.entry.label+'. Il faut vérifier si le fromage doit fondre, gratiner, lier une sauce ou rester frais en garniture.';
  return f?'Je reconnais '+f.entry.label+', mais je n’ai pas de règle automatique validée pour le remplacer dans cette fiche.':'Je n’ai pas encore de règle automatique pour cet aliment dans cette recette.';
@@ -4728,8 +4880,9 @@ const atlasNutriMetricIds=['metricEnergy','metricProtein','metricCarbs','metricF
 function atlasNutriWeight(r){const w=atlasNutriNumber(r.personalFinalWeightG);return w>0&&w<=10000000?w:null}
 function atlasNutriValue(c,k,factor=1){return c.totals[k]===null?'—':'≈ '+fmt(atlasNutriRound(c.totals[k]*factor))+' '+(k==='kcal'?'kcal':'g')+(c.missing[k]?' (partiel)':'')}
 function atlasNutriNotice(c){
- const incomplete=c.rows.filter(x=>!x.complete).map(x=>x.ingredient.name);const weights=c.rows.filter(x=>x.mass.guess).map(x=>x.ingredient.name+' ≈ '+fmt(x.mass.grams)+' g');const removed=c.rows.filter(x=>x.excluded).map(x=>x.ingredient.name);const traces=c.rows.some(x=>x.profile?.values.some(v=>v.approx));
- return (c.complete?'Tous les ingrédients sont calculés.':c.fullyResolved+'/'+c.rows.length+' ingrédients entièrement calculés. Les valeurs partielles ne sont pas celles de la recette entière. À préciser : '+incomplete.join(', ')+'.')+(weights.length?' Poids estimés pour la recette de base (repères ATLAS, modifiables) : '+weights.join(' ; ')+'.':'')+(removed.length?' Aromate supposé retiré avant de servir : '+removed.join(', ')+'. Solides non comptés ; transfert dans le jus non mesuré.':'')+(traces?' Certaines traces ou limites de détection sont estimées (trace = 0 ; inférieur à un seuil = moitié du seuil).':'')+' Estimations à partir des ingrédients, hors pertes et transformations de cuisson.';
+ const incomplete=c.rows.filter(x=>!x.complete).map(x=>x.ingredient.name);
+ const stateNeeded=c.rows.filter(x=>{const f=atlasFoodLookup(x.ingredient.name);return !x.profile&&f?.entry.family==='fruits de mer'&&!f.state}).map(x=>x.ingredient.name);const weights=c.rows.filter(x=>x.mass.guess).map(x=>x.ingredient.name+' ≈ '+fmt(x.mass.grams)+' g');const removed=c.rows.filter(x=>x.excluded).map(x=>x.ingredient.name);const traces=c.rows.some(x=>x.profile?.values.some(v=>v.approx));
+ return (c.complete?'Tous les ingrédients sont calculés.':c.fullyResolved+'/'+c.rows.length+' ingrédients entièrement calculés. Les valeurs partielles ne sont pas celles de la recette entière. À préciser : '+incomplete.join(', ')+'.')+(stateNeeded.length?' Précise cru ou cuit pour : '+stateNeeded.join(', ')+'.':'')+(weights.length?' Poids estimés pour la recette de base (repères ATLAS, modifiables) : '+weights.join(' ; ')+'.':'')+(removed.length?' Aromate supposé retiré avant de servir : '+removed.join(', ')+'. Solides non comptés ; transfert dans le jus non mesuré.':'')+(traces?' Certaines traces ou limites de détection sont estimées (trace = 0 ; inférieur à un seuil = moitié du seuil).':'')+' Estimations à partir des ingrédients, hors pertes et transformations de cuisson.';
 }
 function atlasNutriRenderRecipe(r,reset=true){
  const controls=$('atlasNutritionControls'),status=$('atlasNutriStatus');
@@ -4755,7 +4908,7 @@ function atlasNutriChatText(r){
 }
 function atlasNutriBuildPanel(box,d){
  const details=chefNode('details','atlas-nutri-panel');box.atelierNutritionPanel=details;
- const summary=chefNode('summary','','Calcul nutritionnel · préciser les ingrédients');details.append(summary);
+ const summary=chefNode('summary','','Renseigner les valeurs nutritionnelles des aliments');details.append(summary);
  const headline=chefNode('p','atlas-nutri-summary');
  box.append(headline,details);
  const totals=chefNode('div','atlas-nutri-preview-grid'),note=chefNode('p','atelier-muted');

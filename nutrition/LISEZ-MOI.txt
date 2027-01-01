@@ -1,6 +1,6 @@
 ATLAS 2027 — SPORT & NUTRITION
-V23.7 — Dictionnaire culinaire international
-Mise à jour cumulative à installer sur la V23.6.
+V23.7.1 — Formes et préparations des aliments
+Mise à jour cumulative à installer sur la V23.7.
 
 INSTALLATION
 1. Avant la mise à jour, sauvegarde tes créations depuis Mes créations >
@@ -9,61 +9,55 @@ INSTALLATION
 3. Extraire CE ZIP dans :
    C:\Users\Admin\Documents\GitHub\ATLAS-Sport-Nutrition\nutrition
    Remplacer uniquement index.html et LISEZ-MOI.txt.
-   Ne pas supprimer le dossier assets, les illustrations ou le catalogue JSON.
+   Conserver tous les assets, illustrations et autres fichiers.
 4. Vérifier les 2 fichiers modifiés.
-5. Summary : ATLAS 2027 Nutrition V23.7 - Dictionnaire culinaire international
+5. Summary : ATLAS 2027 Nutrition V23.7.1 - Formes et préparations des aliments
 6. Commit 2 files to main, puis Push origin. Attendre le déploiement et actualiser
    la page (Ctrl+F5). Pour retrouver les créations locales, ouvrir la même
    adresse GitHub Pages et le même navigateur qu'avant.
 
 NOUVEAUTÉS
-- Dictionnaire partagé : 898 entrées (contre 147), 1 239 noms et synonymes
-  normalisés, en complément des aliments présents dans les recettes et de
-  la base CIQUAL. Plus de 5 800 clés de recherche (incluant les expressions
-  issues du catalogue et les libellés de CIQUAL ; pas 5 800 aliments distincts).
-- 751 entrées internationales supplémentaires : charcuteries, fromages,
-  légumineuses, céréales, pâtes, farines, légumes, fruits, condiments,
-  épices, champignons, poissons et spécialités de nombreux pays.
-- 92 notions/techniques de cuisine, plus leurs formulations alternatives.
-  Exemples : « Que veut dire déglacer ? », « C'est quoi une julienne ? »,
-  « Comment cuire à blanc ? », « Que signifie émulsionner ? ».
-- Recherche des ingrédients reconnus même sans fiche correspondante :
-  « Recettes avec de la pancetta » affiche zéro recette si elle est absente,
-  plutôt que de déclarer cet aliment inconnu.
-- Dictée sans virgules et avec articles : « du guanciale de la burrata
-  des lentilles du Puy et du miso blanc ».
-- Distinction entre lentilles corail sèches, cuites ou état non précisé ;
-  autres variétés identifiées séparément. 19 recettes à base de lentilles
-  corail dans le catalogue officiel. L'état non précisé n'est pas assimilé
-  automatiquement à du poids sec.
-- Références CIQUAL certaines complétées lorsque disponibles ; exemple :
-  pancetta (CIQUAL 28858), coppa, mortadelle, bresaola, burrata. Les produits
-  sans référence suffisamment précise, par exemple guanciale, nécessitent
-  encore une sélection manuelle ou les données de l'étiquette.
-- Demande de définition : « C'est quoi la pancetta ? ».
-  Certaines entrées possèdent une note explicative spécifique, les autres
-  une identification par famille et les fonctions de recherche.
+- 131 entrées supplémentaires dans le dictionnaire partagé (1 029 entrées
+  au total). Bisques, fumets, fonds de sauce, bouillons, coulis, sauces,
+  mélanges de légumes et de fruits, fruits de mer et autres préparations.
+- Reconnaissance de « cocktail de fruits de mer », « mélange de fruits de mer »
+  et « assortiment de fruits de mer » comme un même produit générique.
+  La famille « fruits de mer » reste plus large et ne constitue pas un
+  équivalent automatique du mélange du commerce.
+- Prise en compte de qualificatifs : crus, cuits, décortiqués, décoquillés,
+  surgelés, congelés, réfrigérés, égouttés, en conserve, etc. Les permutations
+  de qualificatifs reconnus et compatibles fonctionnent aussi.
+- Dictée sans virgules, y compris :
+  « 200 g de crevettes crues décortiquées 150 g de cocktail de fruits de mer
+  surgelés cuits 100 g de bisque de homard ».
+- Recherche et frigo : les aliments connus restent reconnus même sans
+  recette correspondante. Des formes compatibles mais différentes sont
+  signalées à vérifier, pas automatiquement considérées identiques.
+- Le bouton « Préciser le calcul » est renommé en
+  « Renseigner les valeurs nutritionnelles des aliments ».
 
-SUBSTITUTIONS
-Les règles validées de la V23.6 restent inchangées. L'assistant distingue
-mieux un aliment connu et une substitution non validée. Pour les lentilles,
-il explique notamment les différences de tenue et de cuisson entre lentilles
-corail, vertes ou brunes. Le moteur ne remplace pas automatiquement les
-lentilles ni les charcuteries dans cette version : les quantités, la texture
-et le mode opératoire doivent encore être revus dans une copie.
+NUTRITION
+- CIQUAL 2025 : exemples de références proposées selon l'état explicitement
+  indiqué : crevette crue (10021), crue surgelée (10038), cuite (10007),
+  décortiquée cuite réfrigérée préemballée (10086), mélange de fruits de mer
+  surgelé cuit (10080).
+- Les références moyennes sont des estimations et ne remplacent pas
+  l'étiquette du produit. Le cru et le cuit restent distincts. Pour les
+  crustacés et coquillages, indiquer le poids comestible sans carapace ni coquille.
+- Une bisque de homard, un mélange dont l'état est inconnu, ou un produit
+  sans référence adaptée ne reçoit pas de valeur inventée. Renseigner
+  les données de l'étiquette par 100 g ou choisir une référence pertinente.
+- Bouillon déshydraté et bouillon déshydraté reconstitué restent distincts.
+- Si des données de CIQUAL manquent, le calcul reste signalé comme partiel.
 
-L'assistant fonctionne localement et ne possède pas une IA générative
-connectée : sa compréhension n'est pas illimitée. Les listes et définitions
-seront enrichies selon les demandes. Il ne garantit pas la composition,
-les allergènes ou la valeur nutritionnelle de tous les produits.
-Aucun changement des clés de stockage ou des règles de regroupement des
-courses pour éviter de perturber les listes personnelles existantes.
-
-TESTS
-Tests automatisés de non-régression des 1089 recettes, navigation, création,
-nutrition, substitutions, variantes temporaires, reconnaissance des produits
-internationaux, listes dictées, recherche et conseils sur les lentilles réussis
-dans un environnement simulant les interactions DOM. Les essais réels en Chrome
-et avec le micro restent à effectuer.
-Les recettes officielles, leurs illustrations et la table CIQUAL ont été
-conservées à l'identique.
+CONSERVATION ET LIMITES
+- Les 1089 recettes officielles, leurs illustrations et la table CIQUAL ont
+  été conservées à l'identique. Aucun changement de clés de stockage.
+- Les fonctionnalités de la V23.7 et des versions antérieures sont conservées.
+  L'assistant reste local : il ne comprend pas toutes les formulations et
+  ne garantit pas la composition, les allergènes ou les valeurs nutritionnelles.
+- Aucune nouvelle recette ni illustration n'est fournie dans cette mise à jour.
+- Contrôles automatisés : catalogue, recherche, création, nutrition,
+  substitutions, frigo, données personnelles et nouveaux cas dictés, dans
+  un environnement simulant les interactions DOM. Les essais réels du micro
+  et de l'affichage dans Chrome restent à effectuer.
