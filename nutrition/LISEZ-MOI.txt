@@ -1,6 +1,6 @@
 ATLAS 2027 — SPORT & NUTRITION
-V23.9.1 — Substitutions : dialogue guidé
-Mise à jour cumulative ; à installer sur la V23.9 (ou V23.8/V23.7.1).
+V23.9.2 — Qualité des adaptations culinaires
+Mise à jour cumulative à installer sur la V23.9.1.
 
 INSTALLATION
 1. Avant la mise à jour, sauvegarde tes créations depuis Mes créations >
@@ -12,51 +12,46 @@ INSTALLATION
    Remplacer uniquement index.html et LISEZ-MOI.txt.
    Ne pas supprimer les dossiers assets ni les illustrations.
 4. Vérifier les 2 fichiers modifiés.
-5. Summary : ATLAS 2027 Nutrition V23.9.1 - Substitutions dialogue guide
-6. Commit 2 files to main, puis Push origin. Attendre le déploiement, actualiser
-   la page (Ctrl+F5), puis ouvrir la même adresse dans le même navigateur.
+5. Summary : ATLAS 2027 Nutrition V23.9.2 - Qualite des adaptations culinaires
+6. Commit 2 files to main, puis Push origin. Attendre le déploiement,
+   actualiser (Ctrl+F5), puis ouvrir la même adresse dans le même navigateur.
 
-EXEMPLE À TESTER
-Ouvre Pizza blanche complète aux épinards, poulet et champignons (L03-177)
-ou Pizza blanche au poulet, courgettes et ricotta (L07-687).
-Ouvre l'assistant dans la recette et dis :
-  « Par quoi je peux remplacer le blanc de poulet ? »
-L'assistant te demande si tu veux une viande, une charcuterie, du poisson/
-fruits de mer ou une garniture végétale.
-  « Je préfère une charcuterie. »
-L'assistant affiche les possibilités dans une bulle normale numérotée.
-  « Je vais prendre de la coppa. »
-L'assistant propose un poids et détaille les étapes modifiées.
-  « 150 g. » (facultatif, si tu veux ajuster le poids proposé)
-  « Oui. »
-Relis la fiche de la variante avant de la cuisiner ou de l'enregistrer.
-Tu peux aussi choisir un numéro, un nom direct, « autre catégorie »,
-ou annuler. Si tu choisis des crevettes sans préciser leur état, l'assistant
-te demande si elles sont crues ou cuites.
+NOUVEAUTÉS
+- Dialogue de choix guidé de la V23.9.1 conservé.
+- Préparation de la variante organisée en étapes identifiables, avec titres
+  et durées conservées quand elles restent valables.
+- Pour la pizza blanche historique : séparer pâte, levée, préparation de
+  la garniture, montage, cuisson et éventuelle finition. Conserver 210 °C
+  et 20 minutes ; ne pas inventer le temps des nouvelles opérations.
+- Nom de la variante plus naturel et conseil culinaire adapté au rôle de
+  l'ingrédient. Conseil modifiable dans Corriger la fiche.
+- Les étapes inchangées gardent leur titre et leur durée lors d'une
+  correction. Les détails techniques du remplacement restent consultables.
+- Calcul nutritionnel à partir de références CIQUAL existantes et étiquettes.
+  Quelques références approchantes sont signalées (farine complète,
+  mozzarella, formes de tomate), ainsi que l'énergie estimée de la ricotta,
+  les repères de jus de citron et l'assaisonnement sans poids mesuré.
+  Les données d'étiquette saisies restent prioritaires. Si une valeur manque,
+  le calcul reste partiel ; ne pas assimiler un repère à une mesure exacte.
+- « On fait la recette telle qu'elle » permet d'ouvrir la variante temporaire
+  sans l'enregistrer ; possibilité de la reprendre pour la modifier.
+- Catalogue de base inchangé (1 089 recettes et leurs références d'images) ;
+  aucune migration ni suppression de données locales.
 
-CORRECTIONS
-- Sur l'ancienne pizza blanche, la mention « poulet préalablement poêlé »
-  est maintenant prise en charge : 17 variantes automatiques sur 18 options
-  testées. Les champignons déjà présents nécessitent un ajustement manuel.
-- Les garnitures qui doivent cuire sont préparées séparément ; les produits
-  prêts à consommer appropriés sont ajoutés en finition. Les autres
-  ingrédients et la pâte sont conservés.
-- Dialogue guidé également pour les veloutés et les féculents. Les choix
-  s'affichent en texte normal dans la discussion ; les boutons restent
-  facultatifs. Les réponses peuvent être saisies, dictées ou touchées.
-- Les demandes explicites de navigation vers une autre recette ne sont pas
-  bloquées par la discussion de substitution en cours.
-- Les recettes officielles (1 089), les associations aux photos, les données
-  CIQUAL et les données locales de l'utilisateur ne sont pas modifiées.
+ESSAIS CONSEILLÉS
+Ouvrir « Pizza blanche complète aux épinards, poulet et champignons ».
+Demander : « Par quoi je peux remplacer le blanc de poulet ? »
+Choisir une charcuterie, puis la coppa et confirmer. Vérifier les six étapes,
+la cuisson conservée, le titre et les valeurs nutritionnelles. Demander
+« On fait la recette telle qu'elle » ou cliquer Cuisiner sans enregistrer.
+Tester également un velouté de lentilles corail vers pois chiches cuits,
+une sauce à la crème et une substitution de féculent. Vérifier le temps,
+la quantité, le liquide, la cohérence des étapes et l'assaisonnement.
+Vérifier la fiche avant cuisson. Les créations non testées restent à tester.
 
-LIMITES ET VERIFICATIONS
-Les suggestions reposent sur des règles culinaires locales, non sur une IA
-générative. Les possibilités signalées « à adapter manuellement » ne
-modifient pas automatiquement la fiche. Les poids sont des repères de cuisine,
-non des équivalences nutritionnelles. Vérifier les étiquettes, les temps de
-cuisson, les allergènes, la cuisson complète et les conditions de conservation.
-Les valeurs nutritionnelles des variantes utilisent les références disponibles ;
-les aliments non reliés restent à renseigner. Aucune nouvelle photo automatique.
-Les tests JavaScript simulant l'interface et les 1 089 fiches ont réussi.
-L'affichage sur un navigateur réel, la dictée vocale réelle et les recettes
-cuisinées restent à tester sur ton appareil.
+LIMITES
+Assistant local à règles culinaires : il ne déduit pas toute méthode possible.
+Les substitutions ambiguës restent manuelles. Pas de génération de photo.
+Les durées inconnues restent à préciser et les calories restent estimatives.
+La régression fonctionnelle est testée en JavaScript avec interface simulée ;
+rendu Chrome, dictée réelle et résultats en cuisine à valider sur ton appareil.
