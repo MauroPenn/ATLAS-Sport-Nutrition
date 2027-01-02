@@ -665,6 +665,9 @@ body.chef-recipe-open .nutrition:has(#metricSugarWrap:not([hidden])) .nutri-grid
 @media(max-width:560px){#chefQuestion[rows="3"]{min-height:70px}#atelierActions{gap:5px}.atelier-similar-summary img{width:52px;height:40px}.atelier-similar-summary{gap:8px}}
 
 .atelier-option-section{margin:8px 0;padding:8px 0;border-top:1px solid #3b4145}.atelier-option-label{font-size:13px;font-weight:700;color:#ffb27b;margin:0 0 6px}.atelier-option-sub{margin:6px 0}.atelier-option-sub p{margin:0 0 4px}
+#chefMessages .atlas-sub-conversation .chef-bubble-text{font-size:15px;line-height:1.55;color:var(--text);white-space:pre-wrap}
+#chefMessages .atlas-sub-replies{gap:7px;display:flex;flex-wrap:wrap;margin-top:12px}
+#chefMessages .atlas-sub-replies .btn{flex:1 1 auto;min-width:44px;min-height:44px;padding:9px 12px;font-size:14px;white-space:normal;overflow-wrap:anywhere;line-height:1.3}
 </style>
 </head>
 <body>
@@ -4774,10 +4777,17 @@ function atlasRolePlan39(r,index,target,from,to){
   const garnish=r.steps.findIndex(s=>/\b(?:garniture|garnir)\b/.test(atlasSubNorm(s.title))&&atlasSubMentions(s.text,from,old.name,to,target.name).changed);
   const bake=r.steps.findIndex((s,j)=>j>garnish&&/\b(?:enfourne\w*|four|cuire la pizza)\b/.test(atlasSubNorm(s.title+' '+s.text)));
   if(garnish<0||bake<=garnish||hits.some(x=>x.i!==garnish))return bad('Je dois identifier séparément la garniture et la cuisson au four. Je ne transforme pas la pâte ou une garniture mélangée à un liant.');
-  const gText=r.steps[garnish].text;
+  let gText=r.steps[garnish].text;
+  // Some older recipes describe an already pan-cooked poultry topping directly in the assembly.
+  // Recognize only one explicit qualifier and a separable assembly list, not a vague cooking action.
+  const preCookedRE=new RegExp('\\b'+word+'\\s+(?:pr[ée]alablement|d[ée]j[àa])\\s+(?:po[êe]l[ée]|cuit)(?:e)?(?![\\p{L}])','giu');
+  const preCookedHits=[...gText.matchAll(preCookedRE)];
+  const inlineCooked=preCookedHits.length===1&&hits.length===1&&/\b(?:dispos\w*|repart\w*|garnir|ajout\w*)\b/.test(atlasSubNorm(gText))&&atlasSubMentions(gText,from,old.name,to,target.name).changed===1;
+  if(inlineCooked)gText=gText.replace(preCookedRE,word);
   // Split independent cooking commands, retaining all actions for the other ingredients.
   let parts=gText.split(/([.;]\s*|\s+et\s+(?=(?:dorer|faire revenir|faire tomber|cuire|saisir|rôtir)\b))/iu);
-  let removed=0;const kept=[];
+  let removed=inlineCooked?1:0;const kept=[];
+  if(inlineCooked&&/\b(?:champignon)\b/.test(atlasSubNorm(r.chefTip||''))&&/\b(?:precui\w*|faire revenir|poel\w*)\b/.test(atlasSubNorm(r.chefTip||'')))kept.push('Faire revenir les champignons séparément à la poêle pour évaporer leur eau.');
   for(let k=0;k<parts.length;k+=2){
    let p=parts[k].trim();if(!p)continue;
    let sep=parts[k+1]||'';
@@ -4796,13 +4806,14 @@ function atlasRolePlan39(r,index,target,from,to){
     return bad('La cuisson de la volaille est mélangée à d’autres ingrédients dans une phrase que je ne peux pas isoler sans les perdre.')
    }
    if(mention){
-    if(!/\b(?:repartir|reparti|disposer|ajouter|garnir|etaler)\b/.test(n))return bad('Une autre utilisation de la volaille n’est pas compatible avec un changement de garniture.');
+    if(!/\b(?:repartir|reparti|repartis|disposer|dispose|disposes|ajouter|ajoute|ajoutes|garnir|garnis|etaler|etale|etales)\b/.test(n))return bad('Une autre utilisation de la volaille n’est pas compatible avec un changement de garniture.');
     if(atlasRoleFinishing39.has(to)){
      // The poultry is removed from the before-bake list; the new ingredient will be added after baking.
      const rawWord=new RegExp('(?:\\b(?:le|la|les|du|des)\\s+)?(?:fines?\\s+lamelles\\s+de\\s+)?'+word+'(?:\\s+[eé]minc[eé]e?s?)?','giu');
-     const lead=new RegExp('((?:répartir|disposer|ajouter|garnir)\\s+)'+rawWord.source+'\\s*(?:,\\s*|et\\s+)','iu');
+     const lead=new RegExp('((?:répartir|répartis|disposer|dispose|ajouter|ajoute|garnir|garnis)\\s+)'+rawWord.source+'\\s*(?:,\\s*|et\\s+)','iu');
      const middle=new RegExp('(?:,\\s*|\\s+et\\s+)'+rawWord.source+'(?=\\s*(?:[,.;]|$))','iu');
-     const removedText=p.replace(lead,'$1').replace(middle,'');
+     const middleAnd=new RegExp(',\\s*'+rawWord.source+'\\s+et\\s+','iu');
+     const removedText=p.replace(lead,'$1').replace(middleAnd,' et ').replace(middle,'');
      if(removedText===p||atlasSubMentions(removedText,from,old.name,to,target.name).changed)return bad('Je ne peux pas retirer la volaille de cette liste de garnitures sans modifier les autres éléments.');
      kept.push(removedText.trim().replace(/^[a-zàâéèêëîïôùûç]/u,c=>c.toUpperCase()).replace(/[.;]\s*$/,'')+'.')
     }else{
@@ -5125,33 +5136,114 @@ function atlasSubPick(r,draft=false,indices=null,target=null){
  atlasSubPending={r,draft,stage:'ingredient',indices:ids,target};
  for(const i of ids)a.append(atlasAtelierBtn(r.ingredients[i].name,()=>{if(atlasSubActive(r,draft)&&atlasSubPending?.r===r){if(target)atlasSubOffer(r,i,target,draft);else atlasSubShowOptions(r,i,draft)}}))
 }
-function atlasSubShowOptions(r,index,draft=false){
- const old=r.ingredients[index],opts=atlasSubOptions(r,index);
- const valid=opts.filter(x=>x.plan.ok),manual=opts.filter(x=>!x.plan.ok),role=atlasRoleContext39(r,old,atlasSubKind(old.name,old.detail));
- const roleText={veloute:'Ici, l’ingrédient donne du corps au velouté. Je peux envisager d’autres légumineuses.',pizza:'Ici, il sert de garniture, pas à la structure de la pâte. Je peux aussi proposer des viandes, poissons et options végétales.',feculent:'Ici, le féculent accompagne la sauce. Je peux aussi proposer d’autres bases cuites séparément.'}[role]||'';
- const b=chefAppend('assistant','Pour remplacer « '+old.name+' », '+(valid.length?'voici '+valid.length+' idées que je peux adapter à cette fiche.':manual.length?'les autres idées demandent une adaptation manuelle.':'il faut une adaptation manuelle.')+(roleText?' '+roleText:'')+(!opts.length?' '+atlasSubManualTips(old.name):'')+(manual.length&&!valid.length?' '+manual[0].plan.reason:'')+'\nChoisis une idée ou dis-moi ce que tu as chez toi.');
- atlasSubPending={r,draft,index,stage:'target',options:valid};
- const click=x=>atlasAtelierBtn(x.target.name,()=>{if(atlasSubActive(r,draft)&&atlasSubPending?.r===r&&atlasSubPending?.index===index&&atlasSubPending?.stage==='target')atlasSubOffer(r,index,x.target,draft)});
- const types=[
-  ['Simple ou même famille',x=>!x.plan.role39&&/^(?:Simple|Adaptation légère)$/.test(x.plan.rule.level)],
-  ['Cuisson ou préparation à adapter',x=>!x.plan.role39&&!/^(?:Simple|Adaptation légère)$/.test(x.plan.rule.level)||x.plan.role39&&x.plan.rule.level!=='Créative'],
-  ['Autres idées — transformation du plat',x=>x.plan.role39&&x.plan.rule.level==='Créative']
- ];
- for(const [label,test] of types){
-  const group=valid.filter(test);if(!group.length)continue;
-  const section=chefNode('div','atelier-option-section');section.append(chefNode('p','atelier-option-label',label));
-  const buttons=chefNode('div','atelier-actions');
-  if(role==='pizza'&&label.startsWith('Autres')){
-   const groups=[['Viandes et charcuteries',['boeufHache','jambonCuit','jambonCru','coppa','bresaola','speck','mortadelle','pancetta','guanciale','lardons']],['Poissons et fruits de mer',['crevetteCrue','crevetteCuite','thonBoite']],['Végétal',['champignon','tofuFerme','aubergine','poivron']]];
-   for(const [name,ids] of groups){const g=group.filter(x=>ids.includes(x.target.kind));if(!g.length)continue;const sub=chefNode('div','atelier-option-sub');sub.append(chefNode('p','atelier-muted',name));const row=chefNode('div','atelier-actions');for(const x of g)row.append(click(x));sub.append(row);section.append(sub)}
-   for(const x of group.filter(y=>!groups.some(([,ids])=>ids.includes(y.target.kind))))buttons.append(click(x))
-  }else for(const x of group)buttons.append(click(x));
-  section.append(buttons);b.append(section)
- }
- if(valid.length&&manual.length)b.append(chefNode('p','atelier-muted','À adapter manuellement dans cette fiche : '+manual.slice(0,5).map(x=>x.target.name).join(', ')+'.'));
- const a=atlasSubActions(b);a.append(atlasAtelierBtn(draft?'Corriger la fiche':'Modifier une copie manuellement',()=>atlasSubManual(r,draft)));
- $('chefMessages').scrollTop=$('chefMessages').scrollHeight
+/* V23.9.1 — Un choix guidé à la fois, aussi bien à l’oral qu’au clavier. */
+function atlasSubPrompt40(message){
+ const b=chefAppend('assistant',message);b.classList.add('atlas-sub-conversation');return b
 }
+function atlasSubReplies40(b){const a=atlasSubActions(b);a.classList.add('atlas-sub-replies');return a}
+function atlasSubReply40(state,label,fn,answer=label,primary=false){
+ return atlasAtelierBtn(label,()=>{if(atlasSubPending!==state||!atlasSubActive(state.r,state.draft))return;atlasSubUser(answer);fn()},primary)
+}
+function atlasSubScroll40(){$('chefMessages').scrollTop=$('chefMessages').scrollHeight}
+function atlasSubFamilies40(role,opts){
+ const families=role==='pizza'?[
+  ['viande','Une autre viande',['poulet','dinde','boeufHache']],
+  ['charcuterie','Une charcuterie',['jambonCuit','jambonCru','coppa','bresaola','speck','mortadelle','pancetta','guanciale','lardons']],
+  ['mer','Poisson ou fruits de mer',['crevetteCrue','crevetteCuite','thonBoite']],
+  ['vegetal','Une garniture végétale',['champignon','tofuFerme','aubergine','poivron']]
+ ]:role==='veloute'?[
+  ['lentilles','Une autre lentille',['dry_corail','dry_verte','dry_brune','dry_blonde','dry_beluga','cooked_verte','cooked_brune','cooked_beluga','cooked_blonde','cooked_corail']],
+  ['legumineuses','Une autre légumineuse',['dry_casse','cooked_casse','cooked_pois','cooked_blanc','cooked_rouge','cooked_noir','cooked_feve']]
+ ]:role==='feculent'?[
+  ['pates','Un autre type de pâtes',opts.filter(x=>atlasSubGroups38.get(x.target.kind)==='pasta').map(x=>x.target.kind)],
+  ['grains','Riz, quinoa ou autre féculent',atlasRoleGrain39]
+ ]:[];
+ return families.map(([key,label,ids])=>({key,label,options:opts.filter(x=>ids.includes(x.target.kind))})).filter(f=>f.options.length)
+}
+function atlasSubFamilyReply40(n,role){
+ if(/^(?:toutes? (?:les|des) (?:idees|possibilites|options)|tout|peu importe|comme tu veux|a toi de choisir|propose|propose moi|fais moi des propositions|fais moi des suggestions|je te laisse choisir|surprends moi|n importe|je ne sais pas)$/.test(n))return 'all';
+ if(role==='pizza'){
+  if(/\b(?:charcuterie|charcuteries|italienne)\b/.test(n))return 'charcuterie';
+  if(/\b(?:poisson|poissons|fruits? de mer|produit de la mer)\b/.test(n))return 'mer';
+  if(/\b(?:vegetale?|vegetarien(?:ne)?|legumes?|sans viande|sans chair|pas de viande|veggie)\b/.test(n))return 'vegetal';
+  if(/\b(?:viandes?|volailles?|viande blanche|viande rouge)\b/.test(n))return 'viande';
+ }
+ if(role==='veloute'){
+  if(/\b(?:autre[s]? legumineuse[s]?|legumineuse[s]?|pois ou haricots|haricots?|pois)\b/.test(n)&&!/\b(?:pois chiches?|pois casses?|haricots? (?:blancs?|rouges?|noirs?))\b/.test(n))return 'legumineuses';
+  if(/\blentilles?\b/.test(n)&&!/\b(?:vertes?|brunes?|blondes?|corail|beluga)\b/.test(n))return 'lentilles';
+ }
+ if(role==='feculent'){
+  if(/\b(?:autre[s]? feculent[s]?|cereales?|grains?|riz quinoa|semoule ou riz)\b/.test(n))return 'grains';
+  if(/\bpates?\b/.test(n)&&!/\b(?:pois|lentilles?|sarrasin|epeautre|riz|fiberpasta|completes?|ble)\b/.test(n))return 'pates';
+ }
+ return ''
+}
+function atlasSubTargetReply40(q){
+ let t=String(q||'').trim().replace(/[.!?]+$/,'');
+ // Keep quantities and states. Strip only conversational framing, never an exclusion or a correction.
+ t=t.replace(/^(?:(?:alors|bon|donc|oui|non)[, ]+)?(?:(?:je\s+(?:préfère|prefer(?:e|erais)|choisis|voudrais|souhaiterais|souhaite|veux|prends|vais prendre|vais mettre|vais utiliser|mettrais|mettrai|pars sur|opte pour)|j[’'](?:aimerais|ai|envisage|adore)|j'aime bien|j’aime bien|pourquoi pas|plutôt|plutot|on (?:part sur|va prendre|va mettre|essaie|essaye)|il me reste|essayons|essaie|essaye|mets|mettre)\s+)?/iu,'').replace(/\s+(?:s[’']il te plaît|s[’']il te plait|si possible|pour cette recette|merci|plutôt|plutot)$/iu,'');
+ return atlasSubTarget(t)
+}
+function atlasSubShowOptions(r,index,draft=false){
+ const old=r.ingredients[index],opts=atlasSubOptions(r,index),role=atlasRoleContext39(r,old,atlasSubKind(old.name,old.detail)),families=atlasSubFamilies40(role,opts);
+ if(!families.length){atlasSubChoose40(r,index,draft,opts,null,'');return}
+ const questions={pizza:'Pour « '+old.name+' », je peux changer la garniture tout en gardant la pâte et les autres ingrédients. Tu préfères une autre viande, une charcuterie, du poisson ou des fruits de mer, ou une garniture végétale ?',veloute:'Pour « '+old.name+' », tu préfères rester sur une autre variété de lentilles ou essayer une autre légumineuse, par exemple des pois chiches ou des haricots ?',feculent:'Pour « '+old.name+' », tu préfères un autre type de pâtes ou un autre féculent comme du riz, du quinoa ou du boulgour ?'};
+ const b=atlasSubPrompt40(questions[role]+'\nTu peux aussi me dire directement ce que tu as chez toi.');
+ const state={r,draft,index,stage:'family40',role,options:opts,families};atlasSubPending=state;
+ const a=atlasSubReplies40(b);
+ for(const f of families)a.append(atlasSubReply40(state,f.label,()=>atlasSubChoose40(r,index,draft,f.options,f,role)));
+ a.append(atlasSubReply40(state,'Toutes les idées',()=>atlasSubChoose40(r,index,draft,opts,null,role)));
+ atlasSubScroll40()
+}
+function atlasSubChoose40(r,index,draft,opts,family,role){
+ const old=r.ingredients[index];
+ const good=opts.filter(x=>x.plan.ok),manual=opts.filter(x=>!x.plan.ok);
+ // Keep the entire list in the conversation, including ideas that need manual adaptation.
+ // The numbered responses avoid repeated, tiny labels below the bubble.
+ const choices=[...good,...manual];
+ const lines=choices.map((x,i)=>(i+1)+'. '+x.target.name+(x.plan.ok?'':' — à adapter manuellement')).join('\n');
+ const directions=family?'Très bien, '+(family.key==='charcuterie'?'côté charcuterie':family.key==='mer'?'côté poisson et fruits de mer':family.key==='vegetal'?'pour une garniture végétale':family.key==='viande'?'côté viande':'voici les options correspondantes')+'.':'Voici les idées pour remplacer « '+old.name+' ».';
+ const b=atlasSubPrompt40(choices.length?directions+'\n\n'+lines+'\n\n'+(manual.length?'Les options signalées demandent une vérification manuelle de la recette. ':'')+'Laquelle te tente ? Dis-moi son nom ou son numéro. Si tu as autre chose chez toi, dis-le-moi.':'Je reconnais « '+old.name+' » mais je n’ai pas encore de proposition fiable pour cette fiche. '+atlasSubManualTips(old.name)+'\nDis-moi quel aliment tu envisages, ou ouvre la copie pour l’adapter.');
+ const state={r,draft,index,stage:'target',options:good,choices,role,family:family?.key||'',familyLabel:family?.label||''};atlasSubPending=state;
+ const a=atlasSubReplies40(b);
+ for(const [i,x] of choices.entries())a.append(atlasSubReply40(state,String(i+1),()=>atlasSubOffer(r,index,x.target,draft),(i+1)+' — '+x.target.name));
+ if(role)a.append(atlasSubReply40(state,'Autre catégorie',()=>atlasSubShowOptions(r,index,draft)));
+ a.append(atlasSubReply40(state,draft?'Corriger la fiche':'Modifier manuellement',()=>atlasSubManual(r,draft)));
+ atlasSubScroll40()
+}
+function atlasSubDialogReply40(r,q,pending,draft,user){
+ if(!pending||!['family40','target','confirm'].includes(pending.stage))return false;
+ const n=chefNormalize(q),role=pending.role||atlasRoleContext39(r,r.ingredients[pending.index],atlasSubKind(r.ingredients[pending.index].name,r.ingredients[pending.index].detail));
+ if(/^(?:autre[s]? (?:idee[s]?|categorie[s]?|possibilite[s]?|remplacement)|quoi d autre|propose autre chose|plus de choix|autre chose|je change d avis|retour|revenir en arriere|question precedente)$/.test(n)){
+  user();atlasSubShowOptions(r,pending.index,draft);return true
+ }
+ if(pending.stage==='confirm'){
+  const qty=String(q).match(/^(?:(?:plutôt|plutot|mets|mettre|avec|je préfère|je prefere|je veux|je voudrais)\s+)?(\d+(?:[,.]\d+)?)\s*(g|grammes?|kg|kilos?|ml|cl|l|litres?)\s*$/iu);
+  if(qty&&pending.target){const amount=atlasSubTarget(qty[1]+' '+qty[2]+' de '+pending.target.name);if(amount){user();atlasSubOffer(r,pending.index,amount,draft);return true}}
+  // A new specific ingredient or family is also allowed before final validation.
+ }
+ if(/\b(?:sans|sauf|ni|pas de|pas du|pas d)\b/.test(n)&&!/\b(?:sans viande|sans chair|pas de viande)\b/.test(n)){
+  // Do not turn a negative preference into a positive ingredient selection.
+  return false
+ }
+ const target=atlasSubTargetReply40(q),family=atlasSubFamilyReply40(n,role);
+ // A definite ingredient takes precedence over its broad family.
+ if(target&&(target.kind||atlasRoleClarify39(target,r,pending.index).length)){
+  user();atlasSubOffer(r,pending.index,target,draft);return true
+ }
+ const numbered=n.match(/^(?:(?:le|la|numero|option|choix|je choisis|je prends|je veux|la numero|le numero)\s+)*(\d{1,2}|un|une|deux|trois|quatre|cinq|six|sept|huit|neuf|dix|onze|douze|treize|quatorze|quinze|seize|premier|premiere|deuxieme|second|seconde|troisieme|quatrieme|cinquieme|sixieme|septieme|huitieme|neuvieme|dixieme)$/);
+ if(numbered&&pending.stage==='target'){
+  const spoken={un:1,une:1,deux:2,trois:3,quatre:4,cinq:5,six:6,sept:7,huit:8,neuf:9,dix:10,onze:11,douze:12,treize:13,quatorze:14,quinze:15,seize:16,premier:1,premiere:1,deuxieme:2,second:2,seconde:2,troisieme:3,quatrieme:4,cinquieme:5,sixieme:6,septieme:7,huitieme:8,neuvieme:9,dixieme:10};
+  const x=pending.choices?.[(spoken[numbered[1]]||Number(numbered[1]))-1];user();if(x)atlasSubOffer(r,pending.index,x.target,draft);else atlasSubPrompt40('Ce numéro ne correspond pas à une proposition. Choisis l’un des numéros affichés ou donne-moi un nom d’aliment.');return true
+ }
+ if(family){
+  const opts=atlasSubOptions(r,pending.index),families=atlasSubFamilies40(role,opts),f=families.find(x=>x.key===family);
+  if(family==='all'||f){user();atlasSubChoose40(r,pending.index,draft,f?f.options:opts,f||null,role);return true}
+ }
+ if(target&&(target.qty!=null||atlasFoodLookup(target.name))){user();atlasSubOffer(r,pending.index,target,draft);return true}
+ return false
+}
+
 function atlasSubApplyDraft(d,p){
  d.ingredients[p.index]={...p.replacement};for(const e of p.extraIngredients||[])d.ingredients[e.index]={...e.replacement};d.steps=p.steps.map(s=>({...s}));
  d.title=p.title.slice(0,180);d.variants=[];d.finalWeightG=null;d.methodReview=true;d.photo='';
@@ -5181,9 +5273,10 @@ function atlasSubOffer(r,index,target,draft=false){
  if(draft&&atlasAtelierPreview?.atelierApply&&!atlasAtelierPreview.atelierApply())return;
  const roleChoices=atlasRoleClarify39(target,r,index);
  if(roleChoices.length){
-  const b=chefAppend('assistant','Pour « '+target.name+' », précise le produit que tu souhaites utiliser. Je dois connaître son état ou sa forme pour adapter la recette.');
-  const a=atlasSubActions(b);atlasSubPending={r,draft,index,stage:'role39',roleChoices};
-  for(const choice of roleChoices)a.append(atlasAtelierBtn(choice.name,()=>{if(atlasSubPending?.roleChoices===roleChoices)atlasSubOffer(r,index,choice,draft)}));
+  const question=roleChoices.some(x=>x.kind==='crevetteCrue')?'Tes crevettes sont-elles crues ou déjà cuites ?':('Pour « '+target.name+' », quel produit as-tu exactement ?');
+  const b=atlasSubPrompt40(question+' Cela change la préparation. '+roleChoices.map(x=>x.name).join(' ou ')+' ?');
+  const a=atlasSubReplies40(b);const state={r,draft,index,stage:'role39',roleChoices};atlasSubPending=state;
+  for(const choice of roleChoices)a.append(atlasSubReply40(state,choice.name,()=>atlasSubOffer(r,index,choice,draft)));atlasSubScroll40();
   return
  }
  const stateChoices=atlasSubClarifications38(target,r.ingredients[index]);
@@ -5204,26 +5297,31 @@ function atlasSubOffer(r,index,target,draft=false){
  if(!plan.ok){
   const n=atlasSubNorm(target.name);
   const specific=n==='dinde'?'Filet de dinde':n==='poulet'?'Blanc de poulet':n==='pecorino'?'Pecorino romano':'';
-  const b=chefAppend('assistant','Pour « '+r.ingredients[index].name+' » → « '+target.name+' » : '+plan.reason+(specific?' S’agit-il de '+specific.toLowerCase()+' ?':''));
-  const a=atlasSubActions(b);atlasSubPending={r,draft,index,stage:'target',options:[]};
+  const b=atlasSubPrompt40('Pour « '+target.name+' », je dois adapter la fiche manuellement. '+plan.reason+(specific?' S’agit-il de '+specific.toLowerCase()+' ?':'')+' Veux-tu choisir une autre idée ou corriger la fiche ?');
+  const a=atlasSubReplies40(b);const state={r,draft,index,stage:'target',options:[],choices:[]};atlasSubPending=state;
+  a.append(atlasSubReply40(state,'Autres idées',()=>atlasSubShowOptions(r,index,draft)));
   if(specific)a.append(atlasAtelierBtn(specific,()=>atlasSubOffer(r,index,{...target,name:specific,kind:atlasSubKind(specific)},draft)));
   a.append(atlasAtelierBtn(draft?'Corriger la fiche':'Modifier une copie manuellement',()=>atlasSubManual(r,draft)));return
  }
- if(draft&&!plan.role39){atlasSubAccept(r,plan,true);return}
- atlasSubPending={r,draft,index,stage:'confirm',plan};
- const b=chefAppend('assistant',plan.rule.level+' · Quantités de la recette de base\n'+atlasAtelierFormatIngredient(plan.old)+'\n→ '+atlasAtelierFormatIngredient(plan.replacement)+(plan.extraIngredients?.length?'\n'+plan.extraIngredients.map(e=>atlasAtelierFormatIngredient(e.old)+' → '+atlasAtelierFormatIngredient(e.replacement)).join('\n'):'')+'\n'+plan.rule.why+' '+plan.amountNote+'\n'+plan.methodNote+'\n'+plan.changed.map(i=>'Étape '+(i+1)+' : '+plan.steps[i].text).join('\n')+'\nVeux-tu préparer cette variante ?');
- const a=atlasSubActions(b);
- a.append(atlasAtelierBtn('Préparer cette variante',()=>{if(atlasSubPending?.plan===plan)atlasSubAccept(r,plan,draft)},true),atlasAtelierBtn('Autre remplacement',()=>atlasSubShowOptions(r,index,draft)),atlasAtelierBtn('Annuler',()=>{if(atlasSubPending?.plan===plan){atlasSubPending=null;chefAppend('assistant','D’accord, la fiche reste inchangée.')}}))
+ if(draft&&!plan.role39&&!(atlasSubPending?.r===r&&atlasSubPending?.index===index)){atlasSubAccept(r,plan,true);return}
+ atlasSubPending={r,draft,index,stage:'confirm',plan,target};
+ const b=atlasSubPrompt40('Je te propose de remplacer '+atlasAtelierFormatIngredient(plan.old)+' par '+atlasAtelierFormatIngredient(plan.replacement)+'.\n'+plan.rule.level+' · Quantités de la recette de base'+(plan.extraIngredients?.length?'\n'+plan.extraIngredients.map(e=>atlasAtelierFormatIngredient(e.old)+' → '+atlasAtelierFormatIngredient(e.replacement)).join('\n'):'')+'\n'+plan.rule.why+' '+plan.amountNote+'\n'+plan.methodNote+'\n'+plan.changed.map(i=>'Étape '+(i+1)+' : '+plan.steps[i].text).join('\n')+'\nVeux-tu préparer cette variante ? Tu peux aussi me donner une autre quantité.');
+ const a=atlasSubReplies40(b);
+ const state=atlasSubPending;
+ a.append(atlasSubReply40(state,'Préparer cette variante',()=>atlasSubAccept(r,plan,draft),'Préparer cette variante',true),atlasSubReply40(state,'Autre remplacement',()=>atlasSubShowOptions(r,index,draft)),atlasSubReply40(state,'Annuler',()=>{atlasSubPending=null;chefAppend('assistant','D’accord, la fiche reste inchangée.')}));atlasSubScroll40()
 }
 function atlasSubAsk(r,q,draft=false){
  const n=chefNormalize(q);
  if(/\b(?:allerg\w*|intoler\w*|diabet\w*|gluten|lactose|grossesse|enceinte)\b/.test(n))return false;
  let pending=atlasSubPending;
  if(pending?.r!==r||pending?.draft!==draft){atlasSubPending=null;pending=null}
+ if(pending&&!draft&&atlasNavIntent(q)){atlasSubPending=null;return false}
+ if(pending&&!draft&&/\b(?:calories?|kcal|proteines?|glucides?|lipides?|fibres?|nutrition|nutritionnelles?|combien de temps)\b/.test(n)&&! /\b(?:remplac\w*|substitu\w*)\b/.test(n))return false;
  const parse=atlasSubParse(q);
  const user=()=>{if(!draft)atlasSubUser(q)};
  if(pending&&/^(?:non|annule|annuler|laisse tomber)$/.test(n)){user();atlasSubPending=null;chefAppend('assistant','D’accord, aucune nouvelle modification.');return true}
  if(pending?.stage==='confirm'&&/^(?:oui|vas y|je confirme|confirmer|d accord|applique|prepare cette variante|oui vas y)$/.test(n)){user();atlasSubAccept(r,pending.plan,draft);return true}
+ if(pending&&!parse?.source&&atlasSubDialogReply40(r,q,pending,draft,user))return true;
  if(parse){
   if(/^(?:modifier|modifie|adapter|adapte) (?:cette|la) recette$/.test(n)){user();atlasSubManual(r,draft);return true}
   const source=parse.source;
@@ -5258,10 +5356,9 @@ function atlasSubAsk(r,q,draft=false){
   const ids=atlasSubIngredientMatches(r,q).filter(i=>pending.indices.includes(i));
   if(ids.length===1){user();if(pending.target)atlasSubOffer(r,ids[0],pending.target,draft);else atlasSubShowOptions(r,ids[0],draft);return true}
  }
- if(pending?.stage==='target'){
-  if(/^(?:autre idee|autres idees|quoi d autre|propose autre chose|autres possibilites|autre chose|plus de choix)$/.test(n)){user();atlasSubShowOptions(r,pending.index,draft);return true}
-  const target=atlasSubTarget(q);
-  if(target&&(target.kind||target.qty!=null||atlasFoodLookup(target.name)||atlasRoleClarify39(target,r,pending.index).length)){user();atlasSubOffer(r,pending.index,target,draft);return true}
+ if(pending&&['family40','target'].includes(pending.stage)){
+  // Other app-wide intents are handled before this step. Keep the guided choice active.
+  user();atlasSubPrompt40('Je n’ai pas identifié ton choix avec certitude. Tu peux reprendre un nom affiché, choisir son numéro ou me dire « autre catégorie ».');return true
  }
  return false
 }
