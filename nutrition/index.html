@@ -1324,8 +1324,26 @@ function atlasNutriMassGuess(i,profile){
 function atlasNutriIsBouquet(i){return /^(?:bouquet garni|bouquet d herbes garni)$/.test(atlasNutriSingular(i.name))||atlasNutriSingular(i.name)==='garni'&&atlasNutriSingular(i.unit)==='bouquet'}
 function atlasNutriExcludedAromate(i){return atlasNutriIsBouquet(i)&&i.nutriAromateConsumed!==true&&!i.nutriCode&&!atlasNutriManualValid(i.nutriManual)&&!(atlasNutriNumber(i.nutriGrams)>0)&&! /\b(?:consomme|mange|incorpore|mixe)\b/.test(atlasNutriNorm(i.detail||''))}
 
+function atlasNutriSubRef38(i){
+ const n=atlasNutriSingular(i.name),d=atlasNutriSingular(i.detail||''),full=n+' '+d;
+ const dry=/\b(?:sec|seche|cru|crue)\b/.test(full),cooked=/\b(?:cuit|cuite|precuit|precuite)\b/.test(full);
+ const pasta=/^(?:pate|spaghetti|penne|tagliatelle|fusilli|farfalle|linguine|macaroni|rigatoni|torsade|coquillette) (?:complete?|complet|de ble dur)(?: pesee crue?| sec| seche| cru| crue)?$/.test(n);
+ if(pasta){
+  if(!dry||cooked||/\b(?:frais|fraiche|surgele|surgelee|farci|farcie)\b/.test(full))return null;
+  return atlasCiqualByCode.get(/de ble dur/.test(n)?'9810':'9870')||null
+ }
+ const bean=n.match(/^(haricot blanc|haricot rouge|lentille blonde)(?: (?:cuit|cuite)(?: (?:et|rince|rincee|egoutte|egouttee|en conserve|en boite|au naturel))*)?$/);
+ if(bean){
+  if(!cooked||dry)return undefined;
+  const conserved=/\b(?:en conserve|en boite|appertise|appertisee)\b/.test(full);
+  const codes={'haricot blanc':conserved?'20511':'20502','haricot rouge':conserved?'20524':'20503','lentille blonde':conserved?null:'20588'};
+  return codes[bean[1]]?atlasCiqualByCode.get(codes[bean[1]])||null:null
+ }
+ return undefined
+}
 function atlasNutriAutoRef(i){
  const shared=atlasFoodNutritionRef(i);if(shared!==undefined)return shared;
+ const newRef=atlasNutriSubRef38(i);if(newRef!==undefined)return newRef;
  const key=atlasNutriSingular(i.name),detail=atlasNutriNorm(i.detail||'');
  if(/\b(?:batons?|batonnet)\b/.test(atlasNutriNorm(i.name+' '+detail))&&/\bcannelle\b/.test(key))return null;
  // If the preparation detail unambiguously specifies a state, prefer that state.
@@ -4336,16 +4354,187 @@ const atlasSubRules=[
  {ids:['huileOlive','huileColza'],mode:'coldOil',level:'Simple',why:'Dans un assaisonnement à froid uniquement, utiliser une quantité comparable.'},
  {ids:['riz','rizComplet'],mode:'rice',level:'Cuisson à adapter',why:'Le riz sec conserve un poids de départ comparable ; le temps et la quantité d’eau doivent suivre les indications du paquet.'}
 ];
+/* V23.8 — Règles supplémentaires, volontairement limitées à un rôle culinaire identifiable.
+   Les quantités sont des repères de recette, pas des équivalences nutritionnelles. */
+const atlasSubGroups38=new Map();
+function atlasSubFood38(id,label,short,article,group,mentions=[]){
+ atlasSubFoods[id]={label,short,article,mentions:[label,short,...mentions]};
+ atlasSubGroups38.set(id,group);
+}
+const atlasSubPastaShapes=['spaghetti','spaghettis','penne','tagliatelles','fusilli','farfalle','linguine','macaroni','rigatoni','torsades','coquillettes','pennes','pâtes'];
+const atlasSubPastaMentions=[...atlasSubPastaShapes.flatMap(x=>[x+' complètes',x+' complets',x+' enrichies en fibres',x+' 100 % lentilles',x+' 100 % pois chiches',x+' de lentilles',x+' de pois chiches',x+' de blé dur',x+' pesées crues',x]),'pâtes complètes pesées crues'];
+atlasSubFood38('pastaComplete','Pâtes complètes','pâtes complètes','les','pasta',atlasSubPastaMentions);
+atlasSubFood38('pastaFibres','Pâtes enrichies en fibres','pâtes enrichies en fibres','les','pasta',atlasSubPastaMentions);
+atlasSubFood38('pastaLentille','Pâtes 100 % lentilles','pâtes de lentilles','les','pasta',atlasSubPastaMentions);
+atlasSubFood38('pastaPois','Pâtes 100 % pois chiches','pâtes de pois chiches','les','pasta',atlasSubPastaMentions);
+atlasSubFood38('pastaBle','Pâtes de blé dur','pâtes de blé dur','les','pasta',atlasSubPastaMentions);
+const atlasSubLentils38=[['corail','corail'],['verte','vertes'],['brune','brunes'],['blonde','blondes'],['beluga','beluga']];
+for(const [id,label] of atlasSubLentils38){
+ const l='lentilles '+label;
+ atlasSubFood38('dry_'+id,'Lentilles '+label+' sèches',l,'les','dryLentil',[l+' crues','lentilles sèches','lentilles']);
+}
+const atlasSubCookedPulses38=[['verte','Lentilles vertes'],['brune','Lentilles brunes'],['beluga','Lentilles beluga'],['blonde','Lentilles blondes'],['pois','Pois chiches'],['blanc','Haricots blancs'],['rouge','Haricots rouges'],['noir','Haricots noirs']];
+for(const [id,label] of atlasSubCookedPulses38){
+ const lentil=id==='verte'||id==='brune'||id==='beluga'||id==='blonde',state=lentil?'cuites':'cuits',full=label+' '+state;
+ atlasSubFood38('cooked_'+id,full,full.toLowerCase(),'les','cookedPulse',[label,label+' '+state+' et égouttés',label+' '+state+' égouttés',label+' '+state+' et rincés',...(lentil?['lentilles cuites','lentilles']:[])]);
+}
+atlasSubFood38('parmesan','Parmesan','parmesan','le','hardCheese',['parmigiano reggiano','parmigiano','parmesan râpé','parmesan en copeaux']);
+atlasSubFood38('grana','Grana Padano','grana padano','le','hardCheese',['grana padano râpé','grana padano en copeaux']);
+atlasSubFood38('pecorino','Pecorino romano','pecorino romano','le','hardCheese',['pecorino romano râpé','pecorino râpé','pecorino','pecorino romano en copeaux']);
+atlasSubFood38('jambonCru','Jambon cru','jambon cru','le','coldCharcuterie',['jambon cru dégraissé','fines de jambon cru','jambon de parme','prosciutto crudo','prosciutto di parma','jambon serrano']);
+atlasSubFood38('coppa','Coppa','coppa','la','coldCharcuterie',['coppa en tranches']);
+atlasSubFood38('bresaola','Bresaola','bresaola','la','coldCharcuterie',['bresaola en tranches']);
+atlasSubFood38('speck','Speck','speck','le','coldCharcuterie',['speck en tranches']);
+atlasSubFood38('mortadelle','Mortadelle','mortadelle','la','coldCharcuterie',['mortadelle en tranches']);
+atlasSubFood38('brocoli','Brocoli','brocoli','le','florets',['brocolis','brocoli en fleurettes','brocoli en bouquets']);
+atlasSubFood38('chouFleur','Chou-fleur','chou-fleur','le','florets',['choux-fleurs','chou fleur en fleurettes','chou fleur en bouquets']);
+for(const [group,mode,level,why] of [
+ ['pasta','pasta38','Cuisson à adapter','Pâtes sèches de composition différente : même poids sec de départ, cuisson dans l’eau selon le paquet. Les durées, la texture et la composition nutritionnelle varient.'],
+ ['dryLentil','dryLentil38','Cuisson et liquide à adapter','On échange des lentilles sèches. Les variétés ne cuisent pas toutes au même rythme ; les corail se défont plus facilement. Garde un poids sec comparable, surveille le liquide et la tendreté.'],
+ ['cookedPulse','cookedPulse38','Adaptation légère','Légumineuses déjà cuites et égouttées : même poids net de départ. Le goût et la tenue diffèrent ; ne pas utiliser de légumineuses sèches à leur place.'],
+ ['hardCheese','hardCheese38','Adaptation légère','Fromages affinés à pâte dure : un poids comparable en râpé ou copeaux. Le goût et le sel changent ; goûte avant d’ajouter du sel.'],
+ ['coldCharcuterie','coldCharcuterie38','Garniture à adapter','Charcuteries à utiliser en fines tranches en finition, uniquement si le produit est indiqué prêt à consommer. Le goût, le gras et le sel varient ; vérifie l’étiquette.'],
+ ['florets','florets38','Cuisson à adapter','Brocoli et chou-fleur frais en petits bouquets : poids net comparable, vérifier la tendreté selon la taille des morceaux.']
+])atlasSubRules.push({ids:[...atlasSubGroups38].filter(([k,g])=>g===group).map(([k])=>k),mode,level,why});
+
+function atlasSubPulse38(name,detail=''){
+ const n=atlasSubNorm(name).replace(/^lentille rouge(?= |$)/,'lentille corail'),d=atlasSubNorm(detail);
+ const m=n.match(/^(lentille (?:corail|verte|brune|blonde|beluga)|pois chiche|haricot (?:blanc|rouge|noir))(?: (.*))?$/);
+ if(!m)return null;
+ const suffix=m[2]||'',tail=suffix+' '+d;
+ if(suffix&&!/^(?:(?:sec|seche|cru|crue|cuit|cuite|et|rince|rincee|egoutte|egouttee|en conserve|en boite|au naturel|sous vide) ?)+$/.test(suffix))return null;
+ const dry=/\b(?:sec|seche|cru|crue)\b/.test(tail),cooked=/\b(?:cuit|cuite)\b/.test(tail);
+ if(dry&&cooked)return null;
+ const root=m[1],id=root==='pois chiche'?'pois':root.split(' ')[1];
+ return {root,id,label:root.startsWith('lentille ')?'Lentilles '+({verte:'vertes',brune:'brunes',blonde:'blondes'}[id]||id):root==='pois chiche'?'Pois chiches':'Haricots '+id+'s',state:dry?'dry':cooked?'cooked':''}
+}
+function atlasSubKind38(name,detail=''){
+ const n=atlasSubNorm(name),full=atlasSubNorm(name+' '+detail);
+ const p=atlasSubPulse38(name,detail);
+ if(p?.state==='dry'&&atlasSubGroups38.has('dry_'+p.id))return 'dry_'+p.id;
+ if(p?.state==='cooked'&&atlasSubGroups38.has('cooked_'+p.id))return 'cooked_'+p.id;
+ if(!/\b(?:cuit|cuite|frais|fraiche|farci|farcie|precuit|precuite|surgele|surgelee|rechauffe)\b/.test(full)&&/^(?:pate|spaghetti|penne|tagliatelle|fusilli|farfalle|linguine|macaroni|rigatoni|torsade|coquillette) /.test(n)){
+  if(/^(?:pate|spaghetti|penne|tagliatelle|fusilli|farfalle|linguine|macaroni|rigatoni|torsade|coquillette) (?:complete?|complet)(?: pesee crue?| sec| seche| cru| crue)?$/.test(n))return 'pastaComplete';
+  if(/^(?:pate|spaghetti|penne|tagliatelle|fusilli|farfalle|linguine|macaroni|rigatoni|torsade|coquillette) enrichie? en fibre(?: seche| crue)?$/.test(n))return 'pastaFibres';
+  const pm=n.match(/^(?:pate|spaghetti|penne|tagliatelle|fusilli|farfalle|linguine|macaroni|rigatoni|torsade|coquillette) (?:100 |de |a base de )(lentille|pois chiche|ble dur)(?: seche| crue)?$/);
+  if(pm)return {'lentille':'pastaLentille','pois chiche':'pastaPois','ble dur':'pastaBle'}[pm[1]];
+ }
+ if(/^(?:parmesan|parmigiano reggiano|parmigiano)(?: rape| en copeaux?)?$/.test(n))return 'parmesan';
+ if(/^grana padano(?: rape| en copeaux?)?$/.test(n))return 'grana';
+ if(/^pecorino romano(?: rape| en copeaux?)?$/.test(n))return 'pecorino';
+ if(!/\b(?:a cuire|cru a cuire|crue a cuire|non cuit|non cuite)\b/.test(full)){
+  if(/^(?:jambon cru(?: degraisse)?|fines? de jambon cru|jambon de parme|prosciutto crudo|prosciutto di parma|jambon serrano)$/.test(n))return 'jambonCru';
+  if(/^(?:coppa|bresaola|speck|mortadelle|mortadella)(?: en tranche)?$/.test(n))return n.startsWith('mortadella')?'mortadelle':n.split(' ')[0];
+ }
+ if(!/\b(?:surgele|surgelee|congele|congelee|cuit|cuite|precuit|precuite|rape|rapee|mixe|mixee|puree)\b/.test(full)){
+  if(/^brocoli(?: frais| cru| en fleurette| en bouquet)?$/.test(n))return 'brocoli';
+  if(/^chou fleur(?: frais| cru| en fleurette| en bouquet)?$/.test(n))return 'chouFleur';
+ }
+ return ''
+}
+// Use the culinary name in steps (not the weight-state suffix from the ingredient list).
+function atlasSubTextName38(kind,targetName){
+ const group=atlasSubGroups38.get(kind),dst=atlasSubFoods[kind];if(!group)return '';
+ if(group==='pasta'){
+  const n=atlasSubNorm(targetName);
+  if(!/^pate\b/.test(n))return targetName.toLowerCase().replace(/\s+(?:pesées? crues?|sèches?|crues?)$/i,'');
+ }
+ return dst.short
+}
+function atlasSubMethod38(r,old,target,rule,from,to){
+ const group=atlasSubGroups38.get(from);if(!group)return null;
+ // Generic references like "les pâtes" or "les lentilles" are ambiguous with a second member of that family.
+ const competing=r.ingredients.some(x=>x!==old&&(atlasSubGroups38.get(atlasSubKind(x.name,x.detail))===group||
+   group==='pasta'&&/^(?:pate|spaghetti|penne|tagliatelle|fusilli|farfalle|linguine|macaroni|rigatoni|torsade|coquillette|orzo)\b/.test(atlasSubNorm(x.name))||
+   group==='dryLentil'&&/^lentille\b/.test(atlasSubNorm(x.name))||
+   group==='cookedPulse'&&/^lentille\b/.test(atlasSubNorm(old.name))&&/^lentille\b/.test(atlasSubNorm(x.name))));
+ if(competing)return {ok:false,reason:'Plusieurs ingrédients de la même famille figurent dans la recette : leurs mentions dans les étapes peuvent se confondre.'};
+ let hits=r.steps.map((s,i)=>({s,i,m:atlasSubMentions(s.text,from,old.name,to,target.name),t:atlasSubMentions(s.title,from,old.name,to,target.name),n:atlasSubNorm(s.text)})).filter(x=>x.m.changed);
+ if(!hits.length)return {ok:false,reason:'Je ne retrouve pas cet aliment dans les étapes. Il faut vérifier son rôle dans la recette.'};
+ const all=atlasSubNorm(r.title+' '+r.category+' '+r.steps.map(s=>s.text).join(' '));
+ const role=atlasSubNorm(r.title+' '+r.category+' '+hits.map(x=>x.s.text).join(' '));
+ const structure=/\b(?:pate a (?:pain|pizza|tarte|gateau)|pate brisee|pate feuilletee|galette|falafel|steak vegetal|muffin|cake|terrine|boulette|burger|farine|liant)\b/;
+ const cook=/\b(?:cui|cuis|cuire|cuisson|cuit|bouill\w*|mijot\w*|vapeur|tendrete|al dente|chauff\w*)\b/;
+ const fixedTime=/\b(?:\d+|deux|trois|quatre|cinq|six|sept|huit|neuf|dix|quinze|vingt|trente|quarante|cinquante|soixante) (?:min|minute|h|heure|seconde)\b/;
+ const boiling=/\b(?:eau bouillante|eau salee|casserole d eau|egoutt\w*)\b/;
+ let note='',resetCook=false,hotIndices=[],adds=new Map();
+ const append=(i,text)=>adds.set(i,(adds.get(i)||'')+' '+text);
+ const last=hits.at(-1),first=hits[0];
+ function bad(reason){return {ok:false,reason}}
+ if(group==='pasta'){
+  if(atlasSubBaked(r)||/\b(?:pate a|pate brisee|pate feuilletee|petrir|petris|lasagne|cannelloni|ravioli|one pot|cookeo|autocuiseur|sous pression)\b/.test(all))return bad('Je ne peux pas distinguer une cuisson de pâtes autonome de la structure de ce plat.');
+  const cooks=hits.filter(x=>cook.test(x.n)&&boiling.test(x.n));
+  if(!cooks.length||hits.some(x=>cook.test(x.n)&&fixedTime.test(x.n)))return bad('Les pâtes doivent être cuites séparément selon le paquet, sans durée fixe inscrite dans le texte. Une cuisson tout-en-un nécessite d’adapter le liquide.');
+  if(r.ingredients.some(x=>/^(?:eau|bouillon)\b/.test(atlasSubNorm(x.name))&&x.qty!=null)&&!cooks.some(x=>/egoutt\w*/.test(x.n)))return bad('Le liquide de cuisson est peut-être dosé pour les pâtes d’origine.');
+  hotIndices=cooks.map(x=>x.i);resetCook=true;append(cooks[0].i,'Pour les nouvelles pâtes, suivre le temps de cuisson du paquet et goûter avant d’égoutter.');
+  note='Le temps de cuisson des pâtes et la durée totale sont laissés à préciser selon le paquet.';
+ }else if(group==='dryLentil'){
+  const soup=/\b(?:soupe|veloute|potage)\b/.test(atlasSubNorm(r.title+' '+r.category));
+  if(structure.test(role)||atlasSubBaked(r)||/\b(?:cookeo|autocuiseur|sous pression)\b/.test(all)||(!soup&&(from==='dry_corail'||to==='dry_corail')))return bad('Les lentilles corail se défont plus facilement. Je réserve leur changement automatique aux soupes et veloutés non structurels.');
+  const cooks=hits.filter(x=>cook.test(x.n)&&(/\b(?:paquet|emballage|tendrete|tendre|egoutt\w*)\b/.test(x.n)));
+  if(!cooks.length||hits.some(x=>cook.test(x.n)&&fixedTime.test(x.n)))return bad('Je ne repère pas une cuisson adaptable jusqu’à tendreté ou selon le paquet. Il faut revoir le liquide et la durée.');
+  if(!soup&&!cooks.some(x=>/\b(?:paquet|emballage)\b/.test(x.n)&&/egoutt\w*/.test(x.n)))return bad('Pour un plat non mixé, je réserve cette règle aux lentilles cuites séparément puis égouttées.');
+  hotIndices=cooks.map(x=>x.i);resetCook=true;append(cooks[0].i,'Pour la cuisson des nouvelles lentilles, suivre le paquet et poursuivre jusqu’à tendreté. '+(soup?'Surveiller le niveau de bouillon et ajouter un peu de liquide chaud si nécessaire avant de mixer.':'Égoutter lorsqu’elles sont tendres, avant de les associer au plat.'));
+  note='La durée de cuisson doit être revue ; le liquide et la texture sont à contrôler.';
+ }else if(group==='cookedPulse'){
+  if(structure.test(role)||atlasSubBaked(r)||/\b(?:houmous|hummus|tremper|trempage|germ\w*|mixer|mixe|puree)\b/.test(all))return bad('Dans une préparation mixée, moulée ou liée, une autre légumineuse peut modifier fortement la texture.');
+  if(hits.some(x=>/\b(?:poids sec|seche|trempage|tremper)\b/.test(x.n)))return bad('Le mode opératoire semble utiliser des légumineuses sèches.');
+  append(first.i,'Utiliser les nouvelles légumineuses déjà cuites, égouttées et rincées si nécessaire.');note='Le poids indiqué reste celui du produit cuit égoutté ; la cuisson des autres ingrédients reste inchangée.';
+ }else if(group==='hardCheese'){
+  if(/\b(?:fondue|souffle|emulsion|monter|creme de fromage|sauce au fromage)\b/.test(all))return bad('Ce fromage pourrait structurer la sauce ou l’émulsion ; adapte-la manuellement.');
+  if(!hits.some(x=>/\b(?:rape|raper|copeaux?|repart\w*|parsem\w*|saupoudr\w*|ajout\w*|incorpor\w*|garniss\w*|garnir|finition|melang\w*)\b/.test(x.n)))return bad('Je ne repère pas un usage en garniture ou râpé suffisamment clair.');
+  append(last.i,'Râper ou faire des copeaux comme dans la recette et ajuster l’assaisonnement après avoir goûté.');note='Le fromage a été remplacé dans les étapes ; le sel, la texture et le goût sont à vérifier.';
+ }else if(group==='coldCharcuterie'){
+  const finished=x=>/\b(?:sortie du four|apres cuisson|hors (?:du )?feu|au moment de servir|juste avant de servir|finition|servir|sers|deposer|depose|repartir|repartis|garnir|ajouter|ajoute)\b/.test(x.n+' '+atlasSubNorm(x.s.title));
+  const laterHeat=r.steps.slice(last.i+1).some(s=>{const n=atlasSubNorm(s.text);return cook.test(n)||/\b(?:four|poel\w*|enfourne\w*|gratine\w*|dore\w*)\b/.test(n)});
+  const duringHeat=hits.some(x=>{const n=x.n.replace(/\b(?:apres cuisson|a la sortie du four|hors (?:du )?feu)\b/g,'');return cook.test(n)||/\b(?:enfourne\w*|gratine\w*|poel\w*|dore\w*|sais\w*|frire|rotir|cuisson au four)\b/.test(n)});
+  if(duringHeat||laterHeat||!finished(last))return bad('Je réserve ce remplacement aux charcuteries ajoutées en finition, sans cuisson. Pour cuire une pancetta ou une autre charcuterie, le traitement et la quantité sont à adapter.');
+  append(last.i,'Vérifier que la charcuterie est prête à consommer, puis la préparer en fines tranches. Goûter avant de saler.');note='La charcuterie est remplacée uniquement dans la garniture en finition.';
+ }else if(group==='florets'){
+  if(structure.test(role)||atlasSubBaked(r)||/\b(?:puree|mixer|mixe|rape|raper|semoule|ecrase|ecraser|parmentier)\b/.test(role))return bad('La forme ou la texture du légume joue un rôle dans cette préparation ; vérifie manuellement.');
+  const cooks=hits.filter(x=>cook.test(x.n)&&/\b(?:vapeur|bouquet|fleurette|tendrete|tendre|eau)\b/.test(x.n));
+  if(!cooks.length||hits.some(x=>cook.test(x.n)&&fixedTime.test(x.n)))return bad('La durée du légume est liée à une autre cuisson ou décrite de manière fixe.');
+  hotIndices=cooks.map(x=>x.i);resetCook=true;append(cooks[0].i,'Couper en petits bouquets de taille comparable et cuire jusqu’à tendreté, en vérifiant à la pointe d’un couteau.');note='Vérifier la durée et la tendreté du nouveau légume.';
+ }
+ const steps=r.steps.map((s,i)=>{
+  const m=atlasSubMentions(s.text,from,old.name,to,target.name),t=atlasSubMentions(s.title,from,old.name,to,target.name);
+  return {...s,title:t.text,text:(adds.has(i)?adds.get(i).trim()+' ':'')+m.text.trimEnd(),time:hotIndices.includes(i)?'':s.time}
+ });
+ return {ok:true,steps,changed:hits.map(x=>x.i),note,resetCook}
+}
+
+const atlasSubShape38=new Set(atlasSubPastaShapes.map(atlasSubNorm).filter(x=>x!=='pate'));
+function atlasSubShapeOf38(name,detail=''){
+ const n=atlasSubNorm(name).split(' ')[0];if(atlasSubShape38.has(n))return n;
+ const d=atlasSubNorm(detail).match(/\bforme (\w+)\b/);return d&&atlasSubShape38.has(d[1])?d[1]:''
+}
+function atlasSubPastaChoices38(target,old){
+ const shape=atlasSubNorm(target.name);
+ if(target.kind||!atlasSubShape38.has(shape)||atlasSubGroups38.get(atlasSubKind(old.name,old.detail))!=='pasta')return [];
+ const masc=['spaghetti','fusilli','macaroni','rigatoni'].includes(shape),base=target.name;
+ const names=[base+(masc?' complets':' complètes'),base+' de blé dur',base+' 100 % lentilles',base+' 100 % pois chiches'];
+ return names.map(name=>({...target,name,kind:atlasSubKind(name)})).filter(x=>x.kind)
+}
+function atlasSubClarifications38(target,old){
+ const p=atlasSubPulse38(target.name);if(!p||p.state)return [];
+ const from=atlasSubKind(old.name,old.detail),fromGroup=atlasSubGroups38.get(from);
+ const candidates=['dry_'+p.id,'cooked_'+p.id].filter(k=>atlasSubGroups38.has(k));
+ // Keep the intended food and explicitly ask about its state; no dry/cooked conversions.
+ const labels=[...candidates.map(k=>({kind:k,name:atlasSubFoods[k].label})),...(!candidates.includes('dry_'+p.id)?[{kind:'',name:p.label+' '+(p.label.startsWith('Lentilles')?'sèches':'secs')}]:[]),...(!candidates.includes('cooked_'+p.id)?[{kind:'',name:p.label+' '+(p.label.startsWith('Lentilles')?'cuites':'cuits')}]:[])];
+ return labels.sort((a,b)=>Number(atlasSubGroups38.get(b.kind)===fromGroup)-Number(atlasSubGroups38.get(a.kind)===fromGroup)).map(x=>({...target,...x}))
+}
+
 function atlasSubNorm(s){return atlasNutriSingular(s)}
 function atlasSubKind(name,detail=''){
  const n=atlasSubNorm(name),full=atlasNutriNorm(name+' '+detail);
  if(!n)return '';
+ const more=atlasSubKind38(name,detail);if(more)return more;
  // Do not turn precooked, breaded, smoked, marinated or processed meats into raw fillets.
  const f=atlasFoodLookup(name);
- if(f&&f.entry.meat&&f.state!=='cuit'&&!/\b(?:cuit|cuite|pane|panee|fume|fumee|marine|marinee|avec peau|avec os|mijote|roti)\b/.test(full)){
+ if(f&&f.entry.meat&&f.state!=='cuit'&&!/\b(?:cuits?|cuites?|precuits?|precuites?|panes?|panees?|fumes?|fumees?|marines?|marinees?|avec peau|avec os|mijote|roti|surgeles?|surgelees?|congeles?|congelees?)\b/.test(full)){
   if(f.entry.key==='blanc de poulet')return 'poulet';if(f.entry.key==='filet de dinde')return 'dinde'
  }
- if(f&&f.entry.family==='poisson'&&f.state!=='cuit'&&!/\b(?:cuit|cuite|pane|panee|fume|fumee|marine|marinee|entier|entiere|avec arete)\b/.test(full)){
+ if(f&&f.entry.family==='poisson'&&f.state!=='cuit'&&!/\b(?:cuits?|cuites?|precuits?|precuites?|panes?|panees?|fumes?|fumees?|marines?|marinees?|entier|entiere|avec arete|surgeles?|surgelees?|congeles?|congelees?)\b/.test(full)){
   if(f.entry.key==='cabillaud')return 'cabillaud';if(f.entry.key==='merlu')return 'merlu';if(f.entry.key==='lieu noir')return 'lieu'
  }
  if(/^creme(?: (?:fraiche|liquide|epaisse|legere|allegee|entiere|fleurette|[0-9]+|mg))*$/.test(n))return 'creme';
@@ -4366,6 +4555,8 @@ function atlasSubIngredientMatches(r,text){
  const rows=r.ingredients.map((i,index)=>({i,index,key:atlasSubNorm(i.name),f:atlasFoodLookup(i.name),kind:atlasSubKind(i.name,i.detail)}));
  const exact=rows.filter(x=>x.key===n);if(exact.length)return exact.map(x=>x.index);
  if(kind){const same=rows.filter(x=>x.kind===kind);if(same.length)return same.map(x=>x.index)}
+ const shape=atlasSubShapeOf38(text);
+ if(shape){const same=rows.filter(x=>atlasSubGroups38.get(x.kind)==='pasta'&&(atlasSubShapeOf38(x.i.name,x.i.detail)===shape||atlasSubNorm(r.title).split(' ').includes(shape)));if(same.length===1)return same.map(x=>x.index)}
  if(f){const same=rows.filter(x=>x.f&&(f.entry.generic?x.f.entry.family===f.entry.family:x.f.entry.key===f.entry.key));if(same.length)return same.map(x=>x.index)}
  return rows.filter(x=>(' '+x.key+' ').includes(' '+n+' ')&&(!/^poulet$|^dinde$|^boeuf$|^porc$/.test(n)||!!x.f)).map(x=>x.index)
 }
@@ -4373,13 +4564,13 @@ function atlasSubTarget(raw){
  const text=atlasAtelierCleanName(String(raw||'').trim().replace(/\s*(?:s['’]il te plaît|s['’]il vous plaît|merci|si possible)[.!?]*$/i,'').replace(/[.!?]+$/,''));
  if(!text)return null;const p=atlasAtelierParseIngredients(text);
  if(p.length!==1||p[0].name==='Ingrédient à préciser')return null;
- return {name:p[0].name,qty:p[0].qty,unit:p[0].unit,kind:atlasSubKind(p[0].name,p[0].detail)}
+ return {name:p[0].name,qty:p[0].qty,unit:p[0].unit,detail:p[0].detail||'',kind:atlasSubKind(p[0].name,p[0].detail)}
 }
 function atlasSubParse(q){
  const s=String(q||'').trim().replace(/[.!?]+$/,'');
  let m=s.match(/(?:je n['’]ai pas (?:de |du |d['’]|la |le |les )?|je n['’]en ai plus de |il me manque\s+|je n['’]ai plus (?:de |du |d['’])?)(.+?)\s+mais\s+(?:j['’]ai|il me reste|je dispose de)\s+(.+)/i);
  if(m)return {source:atlasAtelierCleanName(m[1]),target:m[2]};
- m=s.match(/(?:utiliser|mettre|prendre)\s+(.+?)\s+à la place (?:de |du |des |d['’])(.+)/i);
+ m=s.match(/(?:utiliser|mettre|prendre)\s+(.+?)\s+(?:à la place|au lieu) (?:de |du |des |d['’])(.+)/i);
  if(m)return {source:atlasAtelierCleanName(m[2]),target:m[1]};
  m=s.match(/^(?:je n['’]ai (?:pas|plus)|j['’]ai (?:pas|plus)|il me manque)\s+(?:de |du |des |d['’])?(.+)$/i);
  if(m)return {source:atlasAtelierCleanName(m[1]),target:''};
@@ -4404,12 +4595,18 @@ function atlasSubMentions(text,kind,sourceName,targetKind,targetName){
   if(!found){i++;continue}
   const j=i+found.length,next=word(tokens[j]),prev=word(tokens[i-1]),prev2=word(tokens[i-2]);
   if((['de','d','du','au','a'].includes(prev)&&/^(?:bouillon|fond|jus|graisse|cube|extrait)$/.test(prev2))||
+     (['dryLentil','cookedPulse'].includes(atlasSubGroups38.get(kind))&&(['de','d','du','au','a'].includes(prev)&&/^(?:farine|pate|fecule|flocon|creme|puree)$/.test(prev2)||prev==='100'&&prev2==='pate'))||
      (kind==='creme'&&['de','d','au','aux'].includes(next))){i=j;continue}
   // A full name in the list often becomes a shorter reference in the method.
   let start=tokens[i].index,end=tokens[j-1].index+tokens[j-1][0].length;
   // Include a preceding article, but not a preposition that belongs to a different phrase.
   const before=source.slice(0,start),a=before.match(/(?:^|[^\p{L}])((?:de la|de l[’']|du|des|le|la|les|l[’']|au|aux|à la|à l[’']|de)\s*)$/iu);
-  let replacement=found.length===1||found.join(' ')===atlasSubNorm(src.short)?dst.short:targetName.toLowerCase();
+  let replacement=atlasSubTextName38(targetKind,targetName)||(found.length===1||found.join(' ')===atlasSubNorm(src.short)?dst.short:targetName.toLowerCase());
+  if(atlasSubGroups38.get(targetKind)==='hardCheese'){
+   if(found.includes('rape'))replacement+=' râpé';
+   else if((found.includes('copeau')||found.includes('copeaux')))replacement+=' en copeaux'
+  }
+  if(atlasSubGroups38.get(targetKind)==='coldCharcuterie'&&found.includes('tranche'))replacement+=' en tranches';
   if(a){
    const art=a[1].trim().toLowerCase(),plural=dst.article==='les',fem=dst.article==='la',elid=dst.article==="l’";
    const newArticle=/^(?:au|aux|à la|à l[’'])$/.test(art)?(plural?'aux ':fem?'à la ':elid?'à l’':'au '):
@@ -4429,7 +4626,7 @@ function atlasSubBaked(r){
 }
 function atlasSubAmount(old,target,mode){
  if(target.qty!=null){if(!Number.isFinite(target.qty)||target.qty<=0)return null;if(!/^(?:g|kg|ml|cl|l|pièce|c\. à soupe|c\. à café|pincée|bouquet)$/.test(target.unit))return null;
-  if(['poultry','fish','fruit','cream','coldDairy','rice'].includes(mode)&&!/^(?:g|kg)$/.test(target.unit))return null;
+  if((['poultry','fish','fruit','cream','coldDairy','rice'].includes(mode)||mode.endsWith('38'))&&!/^(?:g|kg)$/.test(target.unit))return null;
   return {qty:target.qty,unit:target.unit,max:null,note:'Quantité demandée par toi.'}}
  const q=old.qty,u=atlasNutriNorm(old.unit);
  if(q===null)return null;
@@ -4437,7 +4634,7 @@ function atlasSubAmount(old,target,mode){
   const scale={ml:1,cl:10,l:1000}[u];
   return {qty:Math.round(q*scale*10)/10,unit:'g',max:old.qtyMax==null?null:Math.round(old.qtyMax*scale*10)/10,note:'Repère culinaire de départ : environ 1 g de laitage pour 1 ml de crème ; ajuste la texture. Ce n’est pas une conversion nutritionnelle de densité.'}
  }
- if(['poultry','fish','fruit','cream','coldDairy','rice'].includes(mode)&&!['g','kg'].includes(u))return null;
+ if((['poultry','fish','fruit','cream','coldDairy','rice'].includes(mode)||mode.endsWith('38'))&&!['g','kg'].includes(u))return null;
  if(!old.unit)return null;
  return {qty:q,unit:old.unit,max:old.qtyMax??null,note:'Même quantité de départ ; vérifie le résultat.'}
 }
@@ -4468,18 +4665,23 @@ function atlasSubCreamMethod(r,old,target){
 }
 function atlasSubPlan(r,index,target){
  const old=r.ingredients[index];if(!old||!target)return {ok:false,reason:'Ingrédient ou aliment de remplacement non identifié.'};
- const from=atlasSubKind(old.name,old.detail),to=target.kind,rule=atlasSubRule(from,to);
- if(from&&to&&from===to)return {ok:false,reason:'Ces deux libellés désignent le même type d’aliment. Tu peux modifier sa quantité directement dans la fiche.'};
+ const from=atlasSubKind(old.name,old.detail),to=target.kind,shapeChange=from===to&&atlasSubGroups38.get(from)==='pasta'&&atlasSubShapeOf38(target.name)&&atlasSubShapeOf38(target.name)!==atlasSubShapeOf38(old.name,old.detail);
+ const rule=atlasSubRule(from,to)||(shapeChange?atlasSubRules.find(x=>x.mode==='pasta38'):null);
+ if(from&&to&&from===to&&!shapeChange)return {ok:false,reason:'Ces deux libellés désignent le même type d’aliment. Tu peux modifier sa quantité directement dans la fiche.'};
  if(!rule){
   const n=atlasNutriNorm(old.name+' '+target.name);
-  return {ok:false,reason:/\bfarine\b/.test(n)?'Chaque farine absorbe l’eau différemment et peut modifier la structure ou la levée. Je ne valide pas de ratio universel.' : /\boeuf\b/.test(n)?'Il faut connaître le rôle de l’œuf (liant, levée, émulsion, garniture) avant de le remplacer.':(atlasFoodLookup(old.name)&&atlasFoodLookup(target.name)?'Je reconnais les deux aliments, mais ':'')+'je n’ai pas encore de règle fiable pour cette substitution dans cette recette. '+atlasSubManualTips(old.name)+' Tu peux préparer une copie et adapter les quantités et la méthode.'}
+  return {ok:false,reason:/\b(?:pancetta|guanciale|lardon)\b/.test(atlasSubNorm(target.name))?'La pancetta, le guanciale et les lardons peuvent nécessiter une cuisson. Je ne les traite pas comme une charcuterie prête à consommer : adapte le traitement et les quantités.':/\bfarine\b/.test(n)?'Chaque farine absorbe l’eau différemment et peut modifier la structure ou la levée. Je ne valide pas de ratio universel.' : /\boeuf\b/.test(n)?'Il faut connaître le rôle de l’œuf (liant, levée, émulsion, garniture) avant de le remplacer.':(atlasFoodLookup(old.name)&&atlasFoodLookup(target.name)?'Je reconnais les deux aliments, mais ':'')+'je n’ai pas encore de règle fiable pour cette substitution dans cette recette. '+atlasSubManualTips(old.name)+' Tu peux préparer une copie et adapter les quantités et la méthode.'}
  }
  if(r.ingredients.some((x,j)=>j!==index&&atlasSubKind(x.name,x.detail)===from))return {ok:false,reason:'Il y a plusieurs ingrédients du même type dans cette fiche. Je ne peux pas attribuer leurs mentions dans les étapes avec certitude.'};
  if(r.ingredients.some((x,j)=>j!==index&&atlasSubKind(x.name,x.detail)===to))return {ok:false,reason:'Le remplacement est déjà présent dans la recette. Il faut vérifier son rôle et les quantités plutôt que fusionner automatiquement.'};
  const amount=atlasSubAmount(old,target,rule.mode);
  if(!amount)return {ok:false,reason:'Le poids comparable est à préciser. Indique, par exemple, « 150 g de '+target.name.toLowerCase()+' » ou ouvre l’éditeur manuel.'};
+ const sameWeight=(q,u)=>q==null?null:({g:1,kg:1000,ml:1,cl:10,l:1000}[atlasNutriNorm(u)]||0)*q;
+ const differentAmount=target.qty!=null&&(sameWeight(old.qty,old.unit)!==sameWeight(amount.qty,amount.unit)||!sameWeight(old.qty,old.unit)&&(old.qty!==amount.qty||old.unit!==amount.unit)||old.qtyMax!=null);
+ if(differentAmount&&r.steps.some(x=>atlasSubMentions(x.text,from,old.name,to,target.name).changed&&/\b(?:\d+(?:[,.]\d+)?|un|une|deux|trois|quatre|cinq|dix|vingt|cent)\s*(?:g|grammes?|kg|kilos?|ml|cl|litres?|cuillerees?)\b/.test(atlasNutriNorm(x.text))))return {ok:false,reason:'Une quantité est écrite dans les étapes. Je préfère que tu corriges les quantités de la copie pour éviter une instruction contradictoire.'};
  let method;
- if(rule.mode==='cream')method=atlasSubCreamMethod(r,old,target);
+ if(rule.mode.endsWith('38'))method=atlasSubMethod38(r,old,target,rule,from,to);
+ else if(rule.mode==='cream')method=atlasSubCreamMethod(r,old,target);
  else {
   const full=atlasNutriNorm(r.steps.map(s=>s.text).join(' '));
   if(rule.mode==='coldDairy'&&(atlasSubBaked(r)||/\b(?:cuire|cuis|cuisson|chaud|chaude|four|enfourne|enfourner|mijoter|chauffer|bouillir|rotir|feu|chauffer|dore|dorer|poele)\b/.test(full)&&!(r.steps.length&&/\bhors (?:du )?feu\b/.test(atlasNutriNorm(r.steps.at(-1).text))&&r.steps.slice(0,-1).every(s=>!atlasSubMentions(s.text,from,old.name,to,target.name).changed))))
@@ -4503,7 +4705,7 @@ function atlasSubPlan(r,index,target){
   method={ok:true,steps,changed,note:'Les mentions de l’ingrédient ont été modifiées dans les étapes.',resetCook:rule.mode==='rice'};
  }
  if(!method.ok)return method;
- const name=target.name,detail=(['poultry','fish'].includes(rule.mode)?'Poids cru net, sans os ni arêtes.':rule.mode==='rice'?'Poids sec.':rule.mode==='cream'?'Ajouter hors du feu.':'')+(rule.mode==='cream'&&/^(?:ml|cl|l)$/.test(atlasNutriNorm(old.unit))&&target.qty==null?' Quantité indicative pour la sauce.':'');
+ const name=target.name,detail=(['poultry','fish'].includes(rule.mode)?'Poids cru net, sans os ni arêtes.':rule.mode==='rice'||rule.mode==='pasta38'||rule.mode==='dryLentil38'?'Poids sec.':rule.mode==='cookedPulse38'?'Poids cuit égoutté.':rule.mode==='coldCharcuterie38'?'Produit prêt à consommer, en finition. Vérifier l’étiquette.':rule.mode==='hardCheese38'?'Râpé ou en copeaux selon les étapes. Vérifier l’étiquette.':rule.mode==='florets38'?'Poids net cru, en bouquets.':rule.mode==='cream'?'Ajouter hors du feu.':'')+(rule.mode==='cream'&&/^(?:ml|cl|l)$/.test(atlasNutriNorm(old.unit))&&target.qty==null?' Quantité indicative pour la sauce.':'');
  const replacement=atlasAtelierIngredient(name,amount.qty,amount.unit,undefined,detail.trim());if(!replacement)return {ok:false,reason:'Aliment de remplacement invalide.'};if(amount.max!=null)replacement.qtyMax=amount.max;
  const title=atlasSubMentions(r.title,from,old.name,to,name).text;
  return {ok:true,rule,old,replacement,index,steps:method.steps,changed:method.changed,title,amountNote:amount.note,methodNote:method.note,resetCook:method.resetCook};
@@ -4516,6 +4718,8 @@ function atlasSubManualTips(name){
  if(/\b(?:cuisse|pilon|cote|paleron|jarret|gigot|filet mignon|echine)\b/.test(n))return 'Les morceaux ne sont pas interchangeables automatiquement : cuisson, os et texture diffèrent.';
  const f=atlasFoodLookup(name);
  if(/\blentilles?\b/.test(n))return 'Je connais cette lentille. Les lentilles corail fondent davantage à la cuisson, tandis que les lentilles vertes ou brunes tiennent généralement mieux. Précise le type, le poids sec ou cuit et le rôle dans la recette : durée et liquide peuvent changer.';
+ if(/\b(?:pate|pates|spaghetti|penne|tagliatelle|fusilli)\b/.test(n))return 'Les pâtes sèches de blé, complètes ou de légumineuses peuvent avoir des durées et des besoins en eau différents. Je peux adapter une cuisson séparée identifiable, pas une pâte fraîche ou une cuisson avec liquide dosé sans contrôle.';
+ if(/\b(?:pois chiche|haricot)\b/.test(n))return 'Il faut distinguer le poids sec et le poids cuit égoutté. Les légumineuses déjà cuites peuvent parfois être échangées ; ne pas convertir automatiquement le poids sec en poids cuit.';
  if(f?.entry.family==='preparation')return 'Je reconnais '+f.entry.label+'. Les préparations n’ont pas toutes la même concentration ni les mêmes ingrédients : adapte la quantité, le liquide et l’assaisonnement selon la recette et l’étiquette.';
  if(f?.entry.family==='fruits de mer')return 'Je reconnais '+f.label+'. Vérifie l’espèce, le poids réellement comestible et l’état cru ou cuit. La cuisson et la texture diffèrent selon le produit.';
  if(f?.entry.family==='charcuterie')return 'Je reconnais '+f.entry.label+'. '+(atlasLexicalNotes.get(f.entry.key)||'Les charcuteries diffèrent par leur traitement, sel, matière grasse et texture.')+' Il faut déterminer si elle cuit avec le plat ou s’ajoute à la fin.';
@@ -4552,6 +4756,7 @@ function atlasSubShowOptions(r,index,draft=false){
  const a=atlasSubActions(b);
  atlasSubPending={r,draft,index,stage:'target',options:valid};
  for(const x of valid)a.append(atlasAtelierBtn(x.target.name,()=>{if(atlasSubActive(r,draft)&&atlasSubPending?.r===r)atlasSubOffer(r,index,x.target,draft)}));
+ if(valid.length&&manual.length)b.append(chefNode('p','atelier-muted','À adapter manuellement dans cette fiche : '+manual.slice(0,5).map(x=>x.target.name).join(', ')+'.'));
  a.append(atlasAtelierBtn(draft?'Corriger la fiche':'Modifier une copie manuellement',()=>atlasSubManual(r,draft)));
 }
 function atlasSubApplyDraft(d,p){
@@ -4581,10 +4786,24 @@ function atlasSubOffer(r,index,target,draft=false){
  if(!atlasSubActive(r,draft))return;
  if(!target){chefAppend('assistant','Quel aliment souhaites-tu utiliser à la place ?');return}
  if(draft&&atlasAtelierPreview?.atelierApply&&!atlasAtelierPreview.atelierApply())return;
+ const stateChoices=atlasSubClarifications38(target,r.ingredients[index]);
+ if(stateChoices.length){
+  const b=chefAppend('assistant','Pour « '+target.name+' », s’agit-il du produit sec ou déjà cuit ? Ce choix change les quantités, le temps de cuisson et les valeurs nutritionnelles.');
+  const a=atlasSubActions(b);atlasSubPending={r,draft,index,stage:'state38',stateChoices};
+  for(const choice of stateChoices)a.append(atlasAtelierBtn(choice.name,()=>{if(atlasSubPending?.stateChoices===stateChoices)atlasSubOffer(r,index,choice,draft)}));
+  return
+ }
+ const shapeChoices=atlasSubPastaChoices38(target,r.ingredients[index]);
+ if(shapeChoices.length){
+  const b=chefAppend('assistant','Quel type de pâtes '+target.name.toLowerCase()+' as-tu ? Le poids sec reste comparable, mais la cuisson et les valeurs nutritionnelles peuvent changer.');
+  const a=atlasSubActions(b);atlasSubPending={r,draft,index,stage:'shape38',shapeChoices};
+  for(const choice of shapeChoices)a.append(atlasAtelierBtn(choice.name,()=>{if(atlasSubPending?.shapeChoices===shapeChoices)atlasSubOffer(r,index,choice,draft)}));
+  return
+ }
  const plan=atlasSubPlan(r,index,target);
  if(!plan.ok){
   const n=atlasSubNorm(target.name);
-  const specific=n==='dinde'?'Filet de dinde':n==='poulet'?'Blanc de poulet':'';
+  const specific=n==='dinde'?'Filet de dinde':n==='poulet'?'Blanc de poulet':n==='pecorino'?'Pecorino romano':'';
   const b=chefAppend('assistant','Pour « '+r.ingredients[index].name+' » → « '+target.name+' » : '+plan.reason+(specific?' S’agit-il de '+specific.toLowerCase()+' ?':''));
   const a=atlasSubActions(b);atlasSubPending={r,draft,index,stage:'target',options:[]};
   if(specific)a.append(atlasAtelierBtn(specific,()=>atlasSubOffer(r,index,{...target,name:specific,kind:atlasSubKind(specific)},draft)));
@@ -4616,6 +4835,18 @@ function atlasSubAsk(r,q,draft=false){
   if(ids.length>1){atlasSubPick(r,draft,ids,target);return true}
   if(target)atlasSubOffer(r,ids[0],target,draft);else atlasSubShowOptions(r,ids[0],draft);
   return true
+ }
+ if(pending?.stage==='shape38'){
+  const selection=/\b(?:complete|completes|complet|complets)\b/.test(n)?'pastaComplete':/\bpois chiche[s]?\b/.test(n)?'pastaPois':/\blentille[s]?\b/.test(n)?'pastaLentille':/\bble dur\b/.test(n)?'pastaBle':'';
+  const chosen=selection?pending.shapeChoices.find(x=>x.kind===selection):null;
+  if(chosen){user();atlasSubOffer(r,pending.index,chosen,draft);return true}
+  const typed=atlasSubTarget(q);if(typed?.kind&&atlasSubGroups38.get(typed.kind)==='pasta'){user();atlasSubOffer(r,pending.index,typed,draft);return true}
+ }
+ if(pending?.stage==='state38'){
+  const state=/^(?:(?:ils|elles) sont |ce sont des lentilles |ce sont des haricots |c est du poids |du poids |je les ai |je les veux )?(?:sec|seche|secs|seches|cru|crue|crues|crus|poids sec)(?: s il te plait)?$/.test(n)?'dry':/^(?:(?:ils|elles) sont |ce sont des lentilles |ce sont des haricots |c est du poids |du poids |je les ai |je les veux )?(?:cuit|cuite|cuits|cuites|deja cuit|deja cuite|deja cuits|deja cuites|poids cuit)(?: s il te plait)?$/.test(n)?'cooked':'';
+  if(state){const choice=pending.stateChoices.find(x=>atlasSubPulse38(x.name)?.state===state);if(choice){user();atlasSubOffer(r,pending.index,choice,draft);return true}}
+  const chosen=atlasSubTarget(q);
+  if(chosen&&atlasSubPulse38(chosen.name)?.state){user();atlasSubOffer(r,pending.index,chosen,draft);return true}
  }
  if(pending?.stage==='ingredient'){
   const ids=atlasSubIngredientMatches(r,q).filter(i=>pending.indices.includes(i));

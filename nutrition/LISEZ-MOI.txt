@@ -1,6 +1,6 @@
 ATLAS 2027 — SPORT & NUTRITION
-V23.7.1 — Formes et préparations des aliments
-Mise à jour cumulative à installer sur la V23.7.
+V23.8 — Substitutions intelligentes enrichies
+Mise à jour cumulative à installer sur la V23.7.1.
 
 INSTALLATION
 1. Avant la mise à jour, sauvegarde tes créations depuis Mes créations >
@@ -9,55 +9,82 @@ INSTALLATION
 3. Extraire CE ZIP dans :
    C:\Users\Admin\Documents\GitHub\ATLAS-Sport-Nutrition\nutrition
    Remplacer uniquement index.html et LISEZ-MOI.txt.
-   Conserver tous les assets, illustrations et autres fichiers.
+   Conserver les dossiers assets, les illustrations et le catalogue existants.
 4. Vérifier les 2 fichiers modifiés.
-5. Summary : ATLAS 2027 Nutrition V23.7.1 - Formes et préparations des aliments
+5. Summary : ATLAS 2027 Nutrition V23.8 - Substitutions intelligentes enrichies
 6. Commit 2 files to main, puis Push origin. Attendre le déploiement et actualiser
    la page (Ctrl+F5). Pour retrouver les créations locales, ouvrir la même
    adresse GitHub Pages et le même navigateur qu'avant.
 
-NOUVEAUTÉS
-- 131 entrées supplémentaires dans le dictionnaire partagé (1 029 entrées
-  au total). Bisques, fumets, fonds de sauce, bouillons, coulis, sauces,
-  mélanges de légumes et de fruits, fruits de mer et autres préparations.
-- Reconnaissance de « cocktail de fruits de mer », « mélange de fruits de mer »
-  et « assortiment de fruits de mer » comme un même produit générique.
-  La famille « fruits de mer » reste plus large et ne constitue pas un
-  équivalent automatique du mélange du commerce.
-- Prise en compte de qualificatifs : crus, cuits, décortiqués, décoquillés,
-  surgelés, congelés, réfrigérés, égouttés, en conserve, etc. Les permutations
-  de qualificatifs reconnus et compatibles fonctionnent aussi.
-- Dictée sans virgules, y compris :
-  « 200 g de crevettes crues décortiquées 150 g de cocktail de fruits de mer
-  surgelés cuits 100 g de bisque de homard ».
-- Recherche et frigo : les aliments connus restent reconnus même sans
-  recette correspondante. Des formes compatibles mais différentes sont
-  signalées à vérifier, pas automatiquement considérées identiques.
-- Le bouton « Préciser le calcul » est renommé en
-  « Renseigner les valeurs nutritionnelles des aliments ».
+UTILISATION
+Ouvrir une recette, puis l'assistant culinaire. Demander par exemple :
+- « Par quoi puis-je remplacer les lentilles corail ? »
+  Dans Velouté de carottes et lentilles corail, essayer les lentilles vertes
+  sèches. Si l'état n'est pas indiqué, l'assistant demande sec ou cuit.
+- « Remplace les pâtes complètes par des pâtes 100 % pois chiches ».
+  Ou « Remplace les spaghetti par des tagliatelles », puis « complètes ».
+- Dans Pizza blanche au jambon cru, roquette et parmesan :
+  « Remplace le jambon cru par de la coppa ».
+  Puis « Remplace le parmesan par du pecorino romano ».
+- Dans Shakshuka matinale aux pois chiches :
+  « Remplace les pois chiches cuits par des haricots blancs cuits ».
+
+L'assistant vérifie le contexte, propose l'ingrédient, le poids de départ et
+les étapes modifiées, puis demande de préparer la variante. Une fois la copie
+ouverte dans l'atelier, tu peux effectuer d'autres changements, corriger la
+fiche et les valeurs nutritionnelles, cuisiner sans enregistrer ou enregistrer
+la nouvelle recette dans ta bibliothèque. La recette d'origine reste intacte.
+
+NOUVELLES RÈGLES LOCALES
+- Pâtes sèches complètes, enrichies en fibres, de lentilles, de pois chiches,
+  de blé dur, formes de pâtes reconnues. Seulement si la cuisson séparée
+  et l'égouttage ou l'eau de cuisson sont suffisamment clairs. Le temps est
+  à préciser selon les indications du paquet ; pas de conversion automatique
+  d'une pâte sèche en pâte fraîche, cuite ou farcie.
+- Lentilles sèches (corail, vertes, brunes, blondes, beluga). Contexte de
+  soupe/velouté ou cuisson séparée compatible, sans recette nécessitant
+  une structure particulière. Les corail se défont davantage : changement
+  de durée, de liquide et de texture à surveiller. Le moteur ne convertit
+  pas les poids secs en poids cuits.
+- Légumineuses déjà cuites (lentilles vertes, brunes, blondes, beluga,
+  pois chiches, haricots blancs, rouges, noirs). Même poids cuit égoutté
+  de départ dans des plats adaptés, pas une préparation liée ou mixée.
+- Parmesan, Grana Padano, Pecorino romano en râpé ou copeaux.
+  Adapter le sel, la texture et le goût ; pas d'équivalence universelle
+  dans les sauces et émulsions.
+- Jambon cru, coppa, bresaola, speck, mortadelle en garniture de finition
+  uniquement si le produit est prêt à consommer. La pancetta, le guanciale
+  et les lardons ne sont pas assimilés automatiquement à ces charcuteries :
+  leur traitement demande une adaptation spécifique.
+- Brocoli et chou-fleur frais en bouquets, si leur rôle et leur cuisson
+  sont compatibles. Ne pas remplacer une purée, un liant ou un légume
+  surgelé par un autre sans adapter la méthode.
+- Les règles précédentes (crème/skyr, volaille, poissons blancs, fruits,
+  riz, poivrons, aromates, huiles à froid et laitages) sont conservées.
 
 NUTRITION
-- CIQUAL 2025 : exemples de références proposées selon l'état explicitement
-  indiqué : crevette crue (10021), crue surgelée (10038), cuite (10007),
-  décortiquée cuite réfrigérée préemballée (10086), mélange de fruits de mer
-  surgelé cuit (10080).
-- Les références moyennes sont des estimations et ne remplacent pas
-  l'étiquette du produit. Le cru et le cuit restent distincts. Pour les
-  crustacés et coquillages, indiquer le poids comestible sans carapace ni coquille.
-- Une bisque de homard, un mélange dont l'état est inconnu, ou un produit
-  sans référence adaptée ne reçoit pas de valeur inventée. Renseigner
-  les données de l'étiquette par 100 g ou choisir une référence pertinente.
-- Bouillon déshydraté et bouillon déshydraté reconstitué restent distincts.
-- Si des données de CIQUAL manquent, le calcul reste signalé comme partiel.
+Le moteur recalcule les valeurs estimées de la copie à partir de ses
+ingrédients. Des correspondances CIQUAL présentes dans la base sont
+ajoutées pour les pâtes sèches au blé complet (9870) et standard (9810)
+avec état sec explicite, les haricots blancs/rouges cuits et égouttés
+(20502/20503, ou 20511/20524 si conserve explicite), les lentilles blondes
+cuites (20588). Pour les produits sans référence adéquate (par exemple des
+pâtes sèches 100 % lentilles ou pois chiches), utiliser l'étiquette par 100 g
+via « Renseigner les valeurs nutritionnelles des aliments ».
+Les produits, les portions, les allergènes et les valeurs nutritionnelles
+doivent être vérifiés. Aucune valeur ni équivalence d'IG n'est supposée.
+Le poids final et les temps de cuisson modifiés doivent être renseignés
+à nouveau lorsque nécessaires. L'avis et la photo d'origine ne sont pas
+automatiquement transférés à la variante.
 
-CONSERVATION ET LIMITES
-- Les 1089 recettes officielles, leurs illustrations et la table CIQUAL ont
-  été conservées à l'identique. Aucun changement de clés de stockage.
-- Les fonctionnalités de la V23.7 et des versions antérieures sont conservées.
-  L'assistant reste local : il ne comprend pas toutes les formulations et
-  ne garantit pas la composition, les allergènes ou les valeurs nutritionnelles.
-- Aucune nouvelle recette ni illustration n'est fournie dans cette mise à jour.
-- Contrôles automatisés : catalogue, recherche, création, nutrition,
-  substitutions, frigo, données personnelles et nouveaux cas dictés, dans
-  un environnement simulant les interactions DOM. Les essais réels du micro
-  et de l'affichage dans Chrome restent à effectuer.
+LIMITES ET TESTS
+Le moteur reste local et guidé par des règles, non une IA générative
+connectée. Les associations hors règles, une substitution structurelle ou
+un rôle ambigu restent à corriger manuellement dans une copie.
+Les 1089 recettes officielles, leurs illustrations et la table CIQUAL ont
+été conservées à l'identique. Aucun changement de clés de stockage.
+Contrôles automatisés : non-régression, recette d'origine conservée,
+copie temporaire/enregistrable, recherche, menus, courses, nutrition,
+nouveaux dialogues sec/cuit et forme des pâtes, substitutions contextuelles,
+refus des cas non fiables. Tests dans un environnement simulant le DOM :
+les essais réels en Chrome, avec la dictée vocale et en cuisine restent à faire.
